@@ -7,7 +7,7 @@ export type SourceTag = {
 
 export type ContentItem = {
   id: string;
-  kind: "heading" | "paragraph" | "label" | "link";
+  kind: "heading" | "paragraph" | "label" | "link" | "code" | "table";
   text: string;
   status: Status;
   source: SourceTag;

@@ -7,6 +7,7 @@ export const ui = {
   copied: "Copied",
   copyFailed: "Copy failed",
   codeExamples: "Code examples",
+  codeLanguage: "Text",
   breadcrumb: "Breadcrumb",
   contents: "On this page",
   theme: "Theme",
