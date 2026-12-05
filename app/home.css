@@ -188,9 +188,6 @@
   .home-section--hero .home-sub { animation-delay: calc(var(--motion-stagger) * 2); }
   .home-section--hero .home-actions { animation-delay: calc(var(--motion-stagger) * 3); }
 
-  /* Content pages: the title rises in. */
-  .page-band h1 { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
-
   /* An opened use case fades in. */
   .home-cases li.is-open > p { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
 
@@ -198,20 +195,11 @@
   .home-record__dot { animation: signal-pulse var(--motion-pulse) ease-in-out infinite; }
 
   /* Hover: tiles and cards lift a little. */
-  .home-tile, .page-cards > * { transition: transform var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
-  .home-tile:hover, .home-tile:focus-visible, .page-cards > *:hover { transform: translateY(var(--motion-lift)); }
+  .home-tile { transition: transform var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
+  .home-tile:hover, .home-tile:focus-visible { transform: translateY(var(--motion-lift)); }
   .home-actions .button svg { transition: transform var(--motion-duration) var(--motion-ease); }
   .home-actions .button:hover svg { transform: translate(0.125rem, -0.125rem); }
 
-  /* Scroll: sections rise in as they enter the screen, where the browser supports it. */
-  @supports (animation-timeline: view()) {
-    .home-section:not(.home-section--hero) .home-head,
-    .home-cell, .home-record, .home-cases, .home-tiles__row, .home-faq > *, .page-body > *, .page-cards > * {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
 }
 
 /* ---------- Sample product dashboard ---------- */

@@ -79,3 +79,10 @@ Still open, and not mine to close:
 - Owner: merge PR #22, then redeploy production; set the repo Website field on GitHub (the proxy refused it); close feat/t11-content-2, which PR #22 contains.
 - Owner and DUNIN7: choose the licence for this site's own code. LICENSE still holds the starter notice.
 - Heading font is still Outfit. Swap only if the owner names a font with clear rights.
+
+## Motion (T-14, branch feat/t14-motion)
+
+- Scroll reveal and stagger on home sections and content pages. components/Motion.tsx and app/motion.css.
+- Dashboard stats count up. Hero ledger drifts. Menus and FAQ answers fade in.
+- Reduced motion or no script: nothing is hidden.
+- Next: open the PR, merge, deploy to production.
