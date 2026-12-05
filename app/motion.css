@@ -1,0 +1,55 @@
+/* Scroll reveal and page motion. components/Motion.tsx adds .motion to <html> only when
+   motion is allowed, and .reveal / .is-in to each element. Without it, everything shows. */
+@keyframes ledger-drift { to { background-position: 0 var(--home-hero-pitch); } }
+@keyframes marquee-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes draw-box { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes label-dash { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.motion .reveal {
+  opacity: 0;
+  transform: translateY(var(--motion-rise));
+  transition: opacity var(--motion-enter) var(--motion-ease-out), transform var(--motion-enter) var(--motion-ease-out);
+  transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+}
+.motion .reveal.is-in { opacity: 1; transform: none; }
+
+/* Table rows and stat cards slide in from the side. */
+.motion .dash__row.reveal, .motion .home-cases.reveal { transform: translateX(calc(var(--motion-rise) * -1)); }
+.motion .dash__row.reveal.is-in, .motion .home-cases.reveal.is-in { transform: none; }
+
+/* The dashboard and record frame grow from slightly smaller. */
+.motion .dash.reveal { transform: translateY(var(--motion-rise)) scale(0.98); transform-origin: 50% 100%; }
+.motion .dash.reveal.is-in { transform: none; }
+
+/* Index cards lift on hover once they have arrived. */
+.motion .page-cards > .reveal.is-in { transition-delay: 0s; transition-duration: var(--motion-duration); }
+.page-cards > *:hover { transform: translateY(var(--motion-lift)); }
+.page-cards > * { transition: transform var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
+.page-cards > *:hover { border-color: var(--line-strong); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero's ledger lines drift slowly downward, like a running ledger. */
+  .home-section--hero > .ui-ledger { animation: fade-in calc(var(--motion-enter) * 2) var(--motion-ease-out) both, ledger-drift 6s linear infinite; }
+
+  /* The boxed second line of the hero title draws in. */
+  .home-boxed { animation: draw-box var(--motion-enter) var(--motion-ease-out) both; animation-delay: calc(var(--motion-stagger) * 3); }
+
+  /* Status pills pulse once they arrive. */
+  .dash__status--ok::before { animation: signal-pulse var(--motion-pulse) ease-in-out infinite; }
+
+  /* FAQ answers open with a fade. */
+  .ui-accordion details[open] .ui-accordion__answer { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
+
+  /* Menus fade in. */
+  .nav-dropdown { animation: rise-in calc(var(--motion-enter) / 2) var(--motion-ease-out) both; }
+  .mobile-dialog[open] { animation: fade-in calc(var(--motion-enter) / 2) var(--motion-ease-out) both; }
+
+  /* The theme button turns as it switches. */
+  .theme-switch svg { transition: transform calc(var(--motion-enter) / 2) var(--motion-ease-out); }
+  .theme-switch:hover svg { transform: rotate(25deg); }
+  .theme-switch:active svg { transform: rotate(90deg) scale(0.9); }
+
+  /* Links underline from the left. */
+  .page-body a, .site-footer__grid a { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size calc(var(--motion-enter) / 2) var(--motion-ease-out); }
+  .page-body a:hover, .site-footer__grid a:hover { background-size: 100% 1px; }
+}
