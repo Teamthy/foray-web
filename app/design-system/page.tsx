@@ -26,7 +26,7 @@ export default function DesignSystemPage() {
   const ds = site.designSystem;
 
   return (
-    <>
+    <main id="main">
       <PageIntro title={ds.title} intro={ds.intro} />
 
       <Section labelledBy="ds-colour">
@@ -160,6 +160,6 @@ export default function DesignSystemPage() {
           </div>
         </div>
       </Section>
-    </>
+    </main>
   );
 }

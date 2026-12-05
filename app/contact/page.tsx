@@ -11,7 +11,7 @@ export default function ContactPage() {
   const { title, intro, formNote, form, detailsHeading, details } = site.contact;
 
   return (
-    <>
+    <main id="main">
       <PageIntro title={title} intro={intro} />
 
       <Section>
@@ -53,6 +53,6 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
-    </>
+    </main>
   );
 }

@@ -1,25 +1,21 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { site } from "@/content/site";
 import "./globals.css";
+import "./shell.css";
 
-export const metadata: Metadata = {
-  title: site.meta.title,
-  description: site.meta.description,
-};
+const display = localFont({ src: "./fonts/display.ttf", variable: "--font-loaded-display", display: "swap" });
+const body = localFont({ src: "./fonts/body.ttf", variable: "--font-loaded-body", display: "swap" });
+const mono = localFont({ src: "./fonts/mono.ttf", variable: "--font-loaded-mono", display: "swap" });
+
+export const metadata: Metadata = { title: "FORAY" };
+
+const themeScript = `(function(){try{var t=localStorage.getItem('foray-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="en">
-      <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-      </body>
-    </html>
-  );
+  return <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <body><a className="skip-link" href="#main">Skip to content</a><Header />{children}<Footer /></body>
+  </html>;
 }

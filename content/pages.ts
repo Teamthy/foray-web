@@ -11,7 +11,10 @@ function placeholders(sourcePage: string): PageContent {
 }
 
 export const pages: Readonly<Record<string, PageContent>> = {
-  "/": placeholders("/"),
+  "/": [
+    ...placeholders("/"),
+    { id: "information-address", kind: "paragraph", text: "[INFORMATION ADDRESS]", status: "placeholder", source: { page: "/", capturedAt: "2026-12-05" } },
+  ],
   "/companion": placeholders("/companion"),
   "/trust-model": placeholders("/trust-model"),
   "/proofs": placeholders("/proofs"),

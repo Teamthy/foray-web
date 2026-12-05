@@ -12,7 +12,7 @@ export default function ServicesPage() {
   const { title, intro, items, process, faq } = site.services;
 
   return (
-    <>
+    <main id="main">
       <PageIntro title={title} intro={intro} />
 
       <Section labelledBy="services-list">
@@ -59,6 +59,6 @@ export default function ServicesPage() {
           ))}
         </div>
       </Section>
-    </>
+    </main>
   );
 }

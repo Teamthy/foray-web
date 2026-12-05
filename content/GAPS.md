@@ -6,6 +6,7 @@ All entries await permission to reuse the current site text and approval of the 
 | --- | --- | --- |
 | `/` | `title` | `[TITLE]` |
 | `/` | `body` | `[BODY]` |
+| `/` | `information-address` | `[INFORMATION ADDRESS]` |
 | `/companion` | `title` | `[TITLE]` |
 | `/companion` | `body` | `[BODY]` |
 | `/trust-model` | `title` | `[TITLE]` |
@@ -76,3 +77,48 @@ All entries await permission to reuse the current site text and approval of the 
 | `/guides/energy` | `body` | `[BODY]` |
 | `/licence` | `title` | `[TITLE]` |
 | `/licence` | `body` | `[BODY]` |
+
+## Pages not built
+
+| Route | Status |
+| --- | --- |
+| `/companion` | page not built |
+| `/trust-model` | page not built |
+| `/proofs` | page not built |
+| `/about` | page not built |
+| `/glossary` | page not built |
+| `/specification` | page not built |
+| `/specs/custody-model` | page not built |
+| `/specs/verifier` | page not built |
+| `/docs` | page not built |
+| `/docs/api-reference` | page not built |
+| `/docs/client-credentials` | page not built |
+| `/docs/custody-receiver` | page not built |
+| `/docs/onboarding` | page not built |
+| `/docs/auditor-verification-walk` | page not built |
+| `/docs/custody-payload-example` | page not built |
+| `/docs/custody-receiver-example` | page not built |
+| `/implementers` | page not built |
+| `/examples` | page not built |
+| `/examples/cash-sale` | page not built |
+| `/examples/depreciation` | page not built |
+| `/examples/batch-payment` | page not built |
+| `/examples/auto-loan` | page not built |
+| `/examples/energy-p-p-a` | page not built |
+| `/examples/fx-spot` | page not built |
+| `/examples/manufacturing` | page not built |
+| `/examples/overnight-repo` | page not built |
+| `/examples/salesforce-opportunity` | page not built |
+| `/examples/payroll` | page not built |
+| `/examples/governance-agent-activity` | page not built |
+| `/guides` | page not built |
+| `/guides/defense-contractors` | page not built |
+| `/guides/financial-services` | page not built |
+| `/guides/manufacturing-supply-chain` | page not built |
+| `/guides/energy` | page not built |
+| `/licence` | page not built |
+
+## Tasks
+
+- StubPage removal: replace the temporary wrapper with the real templates in T-08.
+- Try it URL taken from the current site. Marvin to confirm it stays the live demo address.
