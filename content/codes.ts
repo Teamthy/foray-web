@@ -22,9 +22,17 @@ export const codeMeanings: Readonly<Record<string, string>> = {
   F22: "Arrangement references. Points back to the Arrangements this component comes from.",
   F23: "Accrual references. Points back to the Accruals this component builds on.",
   F24: "Anticipation references. Points back to the Anticipations this component settles.",
-  F25: "Free context. Extra detail that is hashed with the record but sits outside the core checks.",
+  F25: "Free context, also called residue. Extra detail that is hashed with the record but sits outside the core checks.",
   F26: "Transaction type.",
   F27: "Scheduled date. When an Anticipation expects the payment.",
   F28: "Probability factor. How likely the expected event is.",
   F29: "Artifact references. Digests of the documents or other artifacts attached to the record.",
+};
+
+// The four parts of a record, explained the first time each appears in a paragraph.
+export const termMeanings: Readonly<Record<string, string>> = {
+  Arrangement: "An agreement, such as a contract or a loan.",
+  Accrual: "An obligation or amount worked out, such as interest or depreciation.",
+  Anticipation: "A schedule: a payment or event that is expected.",
+  Action: "A settlement: value actually moving.",
 };

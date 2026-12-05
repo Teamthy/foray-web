@@ -21,17 +21,17 @@ function Band({ title }: { title: string }) {
 // A whole JSON record, formatted or on one line.
 const isRecord = (text: string) => /^\{\s*"F\d/.test(text) && text.trimEnd().endsWith("}");
 
-function BodyItem({ item, caption }: { item: ContentItem; caption: string }) {
+function BodyItem({ item, caption, terms }: { item: ContentItem; caption: string; terms: boolean }) {
   switch (item.kind) {
     case "heading": return <h2 id={item.id}>{item.text}</h2>;
     case "code": case "paragraph": if (isRecord(item.text)) return <RecordBox text={item.text} label={item.text.includes("\n") ? ui.recordFormatted : ui.recordCanonical} />;
-      if (item.kind === "paragraph") return <p><CodeText text={item.text} idPrefix={item.id} /></p>;
+      if (item.kind === "paragraph") return <p><CodeText text={item.text} idPrefix={item.id} terms={terms} /></p>;
       return <CodeBlock samples={[{ language: ui.codeLanguage, code: item.text }]} />;
     case "table": {
       const [head, ...rows] = item.text.split("\n").map((line) => line.split("\t"));
       return <Table caption={caption} headers={head} rows={rows} />;
     }
-    default: return <p className={item.kind === "label" ? "eyebrow" : undefined}>{item.kind === "label" ? item.text : <CodeText text={item.text} idPrefix={item.id} />}</p>;
+    default: return <p className={item.kind === "label" ? "eyebrow" : undefined}>{item.kind === "label" ? item.text : <CodeText text={item.text} idPrefix={item.id} terms={terms} />}</p>;
   }
 }
 
@@ -40,7 +40,7 @@ function Body({ items, route }: { items: readonly ContentItem[]; route: string }
   // Each table is captioned with the heading above it.
   const captions = items.map((_, index) => items.slice(0, index + 1).reverse().find((item) => item.kind === "heading")?.text ?? "");
   return <div className="page-body">
-    {items.map((item, index) => <BodyItem key={item.id} item={item} caption={captions[index]} />)}
+    {items.map((item, index) => <BodyItem key={item.id} item={item} caption={captions[index]} terms={route.startsWith("/examples")} />)}
     {unbuilt && <p className="hint">{ui.notBuilt}</p>}
     {(downloads[route] ?? []).map((group) => <section key={group.heading} className="page-downloads">
       <h2>{group.heading}</h2>

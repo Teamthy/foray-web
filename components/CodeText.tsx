@@ -1,11 +1,15 @@
 import { Fragment } from "react";
-import { codeMeanings } from "@/content/codes";
+import { codeMeanings, termMeanings } from "@/content/codes";
 
 // Shows catalog codes such as F23 with a short meaning on hover, focus or tap.
-export function CodeText({ text, idPrefix }: { text: string; idPrefix: string }) {
-  const parts = text.split(/\b(F\d{1,2})\b/);
+// With terms on, the first use of Arrangement, Accrual, Anticipation or Action in a paragraph does the same.
+export function CodeText({ text, idPrefix, terms = false }: { text: string; idPrefix: string; terms?: boolean }) {
+  const parts = text.split(/\b(F\d{1,2}|Arrangements?|Accruals?|Anticipations?|Actions?)\b/);
+  const seen = new Set<string>();
   return <>{parts.map((part, i) => {
-    const meaning = codeMeanings[part];
+    const term = part.replace(/s$/, "");
+    let meaning = codeMeanings[part];
+    if (!meaning && terms && termMeanings[term] && !seen.has(term)) { meaning = termMeanings[term]; seen.add(term); }
     if (!meaning) return <Fragment key={i}>{part}</Fragment>;
     const id = `${idPrefix}-${i}`;
     return <span className="fcode" key={i}>
