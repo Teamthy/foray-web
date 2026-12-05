@@ -121,6 +121,8 @@
   --ui-toc-top: 6rem;
   --ui-toc-active-offset: 7.5rem;
   --ui-motion-tabs: 200ms;
+  --ui-code-action-space: 10rem;
+  --ui-code-top-space: 4rem;
 
   /* ---------- Motion ---------- */
   --motion-duration: 150ms;
