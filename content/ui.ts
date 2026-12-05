@@ -1,4 +1,7 @@
 export const ui = {
+  match: "Match",
+  noMatch: "No match",
+  wordmark: "FORAY",
   copyCode: "Copy code",
   copyFingerprint: "Copy fingerprint",
   copied: "Copied",

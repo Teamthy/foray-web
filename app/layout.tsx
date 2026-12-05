@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
+import { Frame } from "@/components/Frame";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import "./shell.css";
@@ -17,6 +18,6 @@ const themeScript = `(function(){try{var t=localStorage.getItem('foray-theme');i
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-    <body><a className="skip-link" href="#main">Skip to content</a><Header />{children}<Footer /></body>
+    <body><a className="skip-link" href="#main">Skip to content</a><Frame variant="edges" /><Header />{children}<Footer /></body>
   </html>;
 }

@@ -6,9 +6,11 @@ export const designSystem = {
   sections: {
     button: "Button", link: "Link", card: "Card", code: "Code block", inlineCode: "Inline code",
     callout: "Callout", table: "Table", fingerprint: "Fingerprint", status: "Status badge",
+    frame: "Frame", ledger: "Ledger rules", wordmark: "Footer wordmark", accordion: "Accordion", product: "Product panel",
     tabs: "Tabs", contents: "Table of contents", theme: "Theme switch", breadcrumb: "Breadcrumb", copy: "Copy button",
   },
   sample: "Sample",
+  accordionItems: [{ question: "Sample question", answer: "Sample answer" }],
   button: "Button",
   link: "Link",
   inlineLabel: "Inline",
