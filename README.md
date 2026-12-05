@@ -6,7 +6,7 @@ This repo is the rebuild of the current site at foray.dunin7.com. The words stay
 
 **Live site (Vercel production):** https://foray-web-eight.vercel.app
 
-**Status:** under construction. The shell, the 36 planned routes (most are stubs), the component library and CI are in. The page templates, the home page and the content are still to come. See `docs/BUILD-PLAN.md`.
+**Status:** built, awaiting approval. Every route has its page and text. The home page, the FAQ and the rewritten page copy are drafts (`content/rewrite*.ts`, `content/home.ts`, `content/faq.ts`) that Marvin approves before launch. See `docs/BUILD-PLAN.md` and the newest note in `docs/handoff/`.
 
 ## What it is built with
 
@@ -52,9 +52,9 @@ CI runs lint, typecheck, the three checks, the tests and the build on every pull
 |---|---|
 | Colours, fonts, sizes, spacing | `app/tokens.css` |
 | Layout and component styles | `app/globals.css`, `app/shell.css`, `app/components.css` |
-| Pages (36 planned routes) | `app/` |
+| Pages (37 routes) | `app/` |
 | Shared components | `components/` |
-| All page words, navigation and gaps | `content/` |
+| All page words, navigation and gaps | `content/` (edited drafts in `content/rewrite*.ts`) |
 | The saved text of the current site (read only) | `content/source/` |
 | Open content gaps | `content/GAPS.md` |
 | The component showcase (not indexed) | `/design-system` |
@@ -88,7 +88,7 @@ Rules that apply to everyone:
 - Never force-push or rewrite pushed history. Never merge your own pull request.
 - Every session ends with a handoff note in `docs/handoff/`, from `docs/handoff/TEMPLATE.md`. Write it even when little got done.
 - Colours, sizes and fonts come from `app/tokens.css` only.
-- Page words come from `content/`, with a source tag on every claim. A missing fact stays a visible `[BRACKET]` and goes in `content/GAPS.md`. Never invent facts, numbers, prices, customers or testimonials.
+- Page words come from `content/`, with a source tag on every claim. Edited copy is marked "draft" until Marvin approves it. A missing fact stays a visible `[BRACKET]` and goes in `content/GAPS.md`. Never invent facts, numbers, prices, customers or testimonials.
 - Anything shown as an example is labelled "Sample".
 - Never call FORAY's anchor route from development, tests or CI. Reads and the free validator are allowed.
 - No secrets in code, tests, logs or chat.
