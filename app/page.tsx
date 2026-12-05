@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { HomeGrid, HomeHead, HomeSection } from "@/components/HomeSection";
 import { HomeUseCases } from "@/components/HomeUseCases";
 import { LedgerRules } from "@/components/LedgerRules";
-import { ProductPanel } from "@/components/ProductPanel";
+import { RecordCard } from "@/components/RecordCard";
 import { Accordion } from "@/components/Accordion";
 import { ArrowUpRightIcon, HomeIcon, PlusIcon, tileMarks, type homeIcons } from "@/components/icons";
 import { h } from "@/content/home";
@@ -67,13 +67,7 @@ export default function HomePage() {
           <div className="home-showcase">
             <HomeUseCases items={cases.map((icon, i) => ({ title: h(`who-${i + 1}-title`), body: h(`who-${i + 1}`), icon: <HomeIcon name={icon} /> }))} />
             <div className="home-stage">
-              <div className="home-window">
-                <nav className="home-window__nav" aria-hidden="true">
-                  <span className="home-window__brand">foray</span>
-                  {homeUi.windowNav.map((label, i) => <span key={label} className={i === 0 ? "is-active" : undefined}>{label}</span>)}
-                </nav>
-                <div className="home-window__main"><ProductPanel only={[0]} /></div>
-              </div>
+              <RecordCard />
             </div>
           </div>
         </div>
