@@ -21,7 +21,7 @@ test("every stub is listed as not built and has an intended template", () => {
   const gap = readFileSync(new URL("./GAPS.md", import.meta.url), "utf8");
   for (const [path, item] of Object.entries(routes)) {
     assert.ok(["home", "article", "reference", "example", "index", "legal"].includes(item.template));
-    const built = pages[path].every((item) => item.status === "approved" || item.id === "information-address");
+    const built = pages[path].every((item) => item.status === "approved");
     if (path !== "/" && !built) {
       assert.ok(gap.includes("| `" + path + "` | page not built |"), path);
     }

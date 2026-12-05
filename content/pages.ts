@@ -15,7 +15,6 @@ function placeholders(sourcePage: string): PageContent {
 export const pages: Readonly<Record<string, PageContent>> = {
   "/": [
     ...homeItems,
-    { id: "information-address", kind: "paragraph", text: "[INFORMATION ADDRESS]", status: "placeholder", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
   "/companion": pageText["/companion"],
   "/trust-model": pageText["/trust-model"],
@@ -51,5 +50,8 @@ export const pages: Readonly<Record<string, PageContent>> = {
   "/guides/financial-services": placeholders("/guides/financial-services"),
   "/guides/manufacturing-supply-chain": placeholders("/guides/manufacturing-supply-chain"),
   "/guides/energy": placeholders("/guides/energy"),
-  "/licence": placeholders("/"),
+  "/licence": [
+    { id: "title", kind: "heading", text: "[TITLE]", status: "placeholder", source: { page: "/", capturedAt: "2026-12-05" } },
+    { id: "body", kind: "paragraph", text: homeItems.find((item) => item.id === "licence")!.text, status: "approved", source: { page: "/", capturedAt: "2026-12-05" } },
+  ],
 };

@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 test("contrast check covers text over the 40 percent rule in both themes", () => {
   const output = execFileSync(process.execPath, ["scripts/check-contrast.mjs"], { encoding: "utf8" });
   assert.match(output, /ok\s+light text on rule-strong over bg: 9\.63 \(min 4\.5\)/);
-  assert.match(output, /ok\s+dark text on rule-strong over bg: 5\.78 \(min 4\.5\)/);
+  assert.match(output, /ok\s+dark text on rule-strong over bg: 6\.14 \(min 4\.5\)/);
 });
 
 test("contrast check rejects a changed rule formula and low-contrast text", async () => {

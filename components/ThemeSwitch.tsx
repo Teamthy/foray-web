@@ -5,11 +5,11 @@ import { useSyncExternalStore } from "react";
 
 const themeKey = "foray-theme";
 type Theme = "system" | "light" | "dark";
-let fallbackTheme: Theme = "system";
+let fallbackTheme: Theme = "dark";
 function getTheme(): Theme {
   try {
     const value = localStorage.getItem(themeKey);
-    return value === "light" || value === "dark" ? value : "system";
+    return value === "light" || value === "system" ? value : "dark";
   } catch { return fallbackTheme; }
 }
 function subscribeTheme(update: () => void) {
@@ -18,10 +18,10 @@ function subscribeTheme(update: () => void) {
   return () => { window.removeEventListener("storage", update); window.removeEventListener("foray-theme-change", update); };
 }
 export function ThemeSwitch({ preview }: { preview?: "hover" | "focus" | "active" } = {}) {
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "system");
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "dark");
   function change(value: Theme) {
     fallbackTheme = value;
-    try { if (value === "system") localStorage.removeItem(themeKey); else localStorage.setItem(themeKey, value); } catch { /* The choice remains active for this page. */ }
+    try { localStorage.setItem(themeKey, value); } catch { /* The choice remains active for this page. */ }
     if (value === "system") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = value;
     window.dispatchEvent(new Event("foray-theme-change"));

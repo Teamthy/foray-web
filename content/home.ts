@@ -62,7 +62,9 @@ export const homeItems: readonly ContentItem[] = [
   item("real-title", "heading", "Two records you can check right now"),
   item("real", "paragraph", "Two real records sit anchored on Kaspa right now — one finance, one governance. We publish everything you need to check them. The proofs page shows each one checked, end to end."),
   item("real-link", "link", "See a record checked →"),
-]
+  item("information-address", "paragraph", "FORAY Information — foray@dunin7.com"),
+  item("licence", "paragraph", "The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved."),
+];
 
 const byId = new Map(homeItems.map((entry) => [entry.id, entry.text]));
 

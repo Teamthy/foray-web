@@ -15,10 +15,10 @@ const mono = localFont({ src: "./fonts/mono.ttf", variable: "--font-loaded-mono"
 
 export const metadata: Metadata = { title: "FORAY" };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('foray-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();`;
+const themeScript = `(function(){document.documentElement.dataset.theme='dark';try{var t=localStorage.getItem('foray-theme');if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+  return <html lang="en" data-theme="dark" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
     <body><a className="skip-link" href="#main">Skip to content</a><Frame variant="edges" /><Header />{children}<Footer /></body>
   </html>;

@@ -4,7 +4,6 @@ The owner approved committing the site text on 2026-12-05 (`content/source/`). T
 
 | Route | Item ID | Placeholder |
 | --- | --- | --- |
-| `/` | `information-address` | `[INFORMATION ADDRESS]` |
 | `/specification` | `title` | `[TITLE]` |
 | `/specification` | `body` | `[BODY]` |
 | `/specs/custody-model` | `title` | `[TITLE]` |
@@ -64,7 +63,6 @@ The owner approved committing the site text on 2026-12-05 (`content/source/`). T
 | `/guides/energy` | `title` | `[TITLE]` |
 | `/guides/energy` | `body` | `[BODY]` |
 | `/licence` | `title` | `[TITLE]` |
-| `/licence` | `body` | `[BODY]` |
 
 ## Pages not built
 
