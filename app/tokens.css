@@ -36,15 +36,15 @@
   --color-focus: var(--accent);
 
   /* ---------- Fonts ---------- */
-  /* Newsreader, Inter and JetBrains Mono load through next/font in T-06. */
-  --font-display: var(--font-loaded-display), Georgia, serif;
+  /* The font files load through next/font. */
+  --font-display: var(--font-loaded-display), system-ui, sans-serif;
   --font-body: var(--font-loaded-body), system-ui, sans-serif;
   --font-mono: var(--font-loaded-mono), ui-monospace, monospace;
   --font-weight-body: 400;
   --font-weight-display: 500;
   --line-height-body: 1.6;
   --line-height-display: 1.15;
-  --letter-spacing-display: 0;
+  --letter-spacing-display: -0.02em;
 
   /* ---------- Type scale (fluid, 360px to 1440px wide) ---------- */
   --text-xs: 0.8125rem;

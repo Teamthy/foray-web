@@ -6,7 +6,7 @@ import "./globals.css";
 import "./shell.css";
 import "./components.css";
 
-const display = localFont({ src: "./fonts/display.ttf", variable: "--font-loaded-display", display: "swap" });
+const display = localFont({ src: "./fonts/display.ttf", weight: "100 900", variable: "--font-loaded-display", display: "swap" });
 const body = localFont({ src: "./fonts/body.ttf", variable: "--font-loaded-body", display: "swap" });
 const mono = localFont({ src: "./fonts/mono.ttf", variable: "--font-loaded-mono", display: "swap" });
 
