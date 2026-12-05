@@ -97,3 +97,9 @@ Still open, and not mine to close:
 - Home: new sections The problem, Where to start, and Why it is built this way (protocol, demand, Why Kaspa first). Proof cards cut to three to avoid repeats.
 - /proofs links the proof material downloads. /specification links the Batch Anchoring Amendment and the 4.1 spec. /trust-model links the 4.1-era page. All on foray.dunin7.com, each checked to return 200.
 - All new copy is draft for Marvin.
+
+## Example icons (T-17)
+
+- The home Worked examples tiles are now one line icon per example, each with its name, linking to that example page. exampleIcons in components/icons.tsx.
+- The old generic marks are gone. Guides and proofs tiles dropped (they were not examples).
+- Status: pushed on feat/t17-example-icons. Not merged or deployed yet.

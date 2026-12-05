@@ -60,22 +60,28 @@ export function HomeIcon({ name, ...props }: { name: keyof typeof homeIcons } & 
   return <svg {...icon} {...props}>{homeIcons[name]}</svg>;
 }
 
-// Filled geometric marks for the example tiles. Decoration only.
-export const tileMarks: readonly ReactNode[] = [
-  <><circle cx="9" cy="12" r="5" /><circle cx="17" cy="12" r="3" /></>,
-  <><path d="M4 4h16v6H10v10H4z" /></>,
-  <><path d="M4 4h7v7H4zM13 13h7v7h-7z" /><path d="M13 4h7v7h-7z" opacity=".45" /></>,
-  <><path d="M12 3a9 9 0 1 0 0 18V3z" /><path d="M14 7h3v10h-3z" /></>,
-  <><path d="M5 4h6v16H5zM13 4a8 8 0 0 1 0 16z" /></>,
-  <><path d="M12 2 4 7v10l8 5 8-5V7z" opacity=".5" /><path d="M12 7 8 9.5v5L12 17l4-2.5v-5z" /></>,
-  <><path d="M4 12a8 8 0 0 1 16 0z" /><path d="M8 14h8v6H8z" /></>,
-  <><rect x="4" y="4" width="7" height="7" rx="1" /><rect x="13" y="4" width="7" height="7" rx="1" /><rect x="4" y="13" width="7" height="7" rx="1" /><rect x="13" y="13" width="7" height="7" rx="1" /></>,
-  <><path d="M5 5h5l2 4 2-4h5l-4 7 4 7h-5l-2-4-2 4H5l4-7z" /></>,
-  <><path d="M3 14h6v6H3zM9 8h6v6H9zM15 14h6v6h-6z" /></>,
-  <><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" strokeWidth="2.5" /></>,
-  <><path d="M6 4h3v16H6zM11 4h7a4 4 0 0 1 0 8h-7z" /></>,
-  <><circle cx="12" cy="12" r="8" /><path d="M12 4v16" stroke="var(--surface)" strokeWidth="2" /></>,
-  <><path d="M4 20 12 4l8 16z" opacity=".5" /><path d="M8 20l4-8 4 8z" /></>,
-  <><path d="M4 9a5 5 0 0 1 10 0v11h-4V9a1 1 0 0 0-2 0v11H4z" /><circle cx="18" cy="17" r="3" /></>,
-  <><path d="M12 4a8 8 0 1 0 8 8h-8z" /></>,
-];
+// One line icon per worked example, keyed by route. Drawn here, not copied from anywhere.
+export const exampleIcons: Readonly<Record<string, ReactNode>> = {
+  // Banknote
+  "/examples/cash-sale": <><rect x="3" y="7" width="18" height="10" rx="1" /><circle cx="12" cy="12" r="2.5" /><path d="M6 10v.01M18 14v.01" /></>,
+  // Falling bars
+  "/examples/depreciation": <><path d="M5 5v4M5 9h3v10H5zM11 9h3v10h-3zM17 13h3v6h-3zM4 20h17" /><path d="M4 5l5 3 4-1 6 5" /></>,
+  // One payment split across two invoices
+  "/examples/batch-payment": <><circle cx="5" cy="12" r="2" /><path d="M7 12h4l5-5M11 12l5 5" /><rect x="16" y="4" width="5" height="5" rx="1" /><rect x="16" y="15" width="5" height="5" rx="1" /></>,
+  // Car
+  "/examples/auto-loan": <><path d="M4 16v-3l2-5h12l2 5v3zM4 16v2M20 16v2M4 13h16" /><circle cx="8" cy="15.5" r=".5" /><circle cx="16" cy="15.5" r=".5" /></>,
+  // Sun
+  "/examples/energy-p-p-a": <><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></>,
+  // Two currencies, two directions
+  "/examples/fx-spot": <><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></>,
+  // Factory
+  "/examples/manufacturing": <><path d="M3 20V10l6 4v-4l6 4V5h3v15zM7 20v-3M11 20v-3M15 20v-3" /></>,
+  // Overnight: a moon
+  "/examples/overnight-repo": <><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /><path d="M16 4v3M14.5 5.5h3" /></>,
+  // Sales funnel
+  "/examples/salesforce-opportunity": <><path d="M4 5h16l-6 7v6l-4 2v-8z" /></>,
+  // Person and coin
+  "/examples/payroll": <><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0" /><circle cx="18" cy="15" r="3" /><path d="M18 14v2" /></>,
+  // Shield with a tick: policy checked
+  "/examples/governance-agent-activity": <><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /><path d="M9 12l2 2 4-4" /></>,
+};

@@ -7,7 +7,7 @@ import { HomeUseCases } from "@/components/HomeUseCases";
 import { LedgerRules } from "@/components/LedgerRules";
 import { ProductDashboard } from "@/components/ProductDashboard";
 import { Accordion } from "@/components/Accordion";
-import { ArrowUpRightIcon, HomeIcon, PlusIcon, tileMarks, type homeIcons } from "@/components/icons";
+import { ArrowUpRightIcon, HomeIcon, PlusIcon, exampleIcons, type homeIcons } from "@/components/icons";
 import { h } from "@/content/home";
 import { faq } from "@/content/faq";
 import { homeUi } from "@/content/ui";
@@ -20,19 +20,14 @@ const chips: [string, IconName][] = [["chip-1", "spec"], ["chip-2", "licence"], 
 const startPages = ["/companion", "/trust-model", "/proofs"];
 const steps: IconName[] = ["record", "fingerprint", "anchor", "lock", "check", "diff"];
 const cases: IconName[] = ["audit", "systems", "agent", "sector"];
-const tilePaths = [
-  "/examples/cash-sale", "/examples/depreciation", "/examples/batch-payment", "/examples/auto-loan", "/examples/energy-p-p-a",
-  "/examples/fx-spot", "/examples/manufacturing", "/examples/overnight-repo", "/examples/salesforce-opportunity", "/examples/payroll", "/examples/governance-agent-activity",
-  "/guides/defense-contractors", "/guides/financial-services", "/guides/manufacturing-supply-chain", "/guides/energy", "/proofs",
-];
-const tileRows = [tilePaths.slice(0, 5), tilePaths.slice(5, 11), tilePaths.slice(11)];
+const examplePaths = Object.keys(exampleIcons);
+const tileRows = [examplePaths.slice(0, 4), examplePaths.slice(4, 8), examplePaths.slice(8)];
 
 function Chip({ id, icon }: { id: string; icon: IconName }) {
   return <li><HomeIcon name={icon} />{h(id)}</li>;
 }
 
 export default function HomePage() {
-  let tile = 0;
   return (
     <main id="main" className="home">
       <HomeSection id="hero" labelledBy="hero-title" variant="hero" ledger={<LedgerRules />}>
@@ -100,8 +95,8 @@ export default function HomePage() {
           </HomeHead>
           <nav className="home-tiles" aria-label={homeUi.examplesLabel}>
             {tileRows.map((row, r) => <div className="home-tiles__row" key={r}>
-              {row.map((path) => <Link key={path} href={path} className="home-tile" aria-label={routes[path].label} title={routes[path].label}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{tileMarks[tile++ % tileMarks.length]}</svg>
+              {row.map((path) => <Link key={path} href={path} className="home-tile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{exampleIcons[path]}</svg><span>{routes[path].label}</span>
               </Link>)}
             </div>)}
           </nav>
