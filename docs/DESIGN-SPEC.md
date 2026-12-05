@@ -215,8 +215,12 @@ Every component has default, hover, focus, active, disabled and (where relevant)
 - **Contrast.** An automated check covers every text and token pair in both themes.
 - **Phone check.** Pages are also looked at on a real phone before launch.
 
-## 11. Open points for the human owner
+## 11. Decisions
 
-1. Approve or change the three fonts and the accent colour.
-2. Approve the header menu names (Understand, Standard, Docs, Examples, Guides).
-3. Decide whether the primary header button is "Try it" or "Read the companion".
+Approved by the human owner on 5 December 2026. Changes can be made later through the lead agent.
+
+1. Fonts (Newsreader, Inter, JetBrains Mono) and the teal accent: approved.
+2. Header menu names (Understand, Standard, Docs, Examples, Guides): approved.
+3. Primary header button is "Try it": approved.
+
+Where things sit on each page is in `docs/LAYOUT-WIREFRAMES.md`.
