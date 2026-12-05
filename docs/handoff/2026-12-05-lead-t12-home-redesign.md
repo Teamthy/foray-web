@@ -66,3 +66,16 @@ Next:
 
 Blocked:
 - Launch waits on Marvin's approval of the drafts.
+
+## Close of session
+
+Done:
+- Motion added (tokens in app/tokens.css, rules at the end of app/home.css). All of it is off under reduced motion.
+- README links the production site and describes the current status.
+- PR #22 is open and watched for CI.
+
+Still open, and not mine to close:
+- Marvin: approve every draft item; confirm the specs decision; confirm the Try it address.
+- Owner: merge PR #22, then redeploy production; set the repo Website field on GitHub (the proxy refused it); close feat/t11-content-2, which PR #22 contains.
+- Owner and DUNIN7: choose the licence for this site's own code. LICENSE still holds the starter notice.
+- Heading font is still Outfit. Swap only if the owner names a font with clear rights.

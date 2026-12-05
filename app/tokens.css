@@ -168,6 +168,13 @@
 
   --motion-duration: 150ms;
   --motion-ease: ease-out;
+  /* Entrance and scroll motion. */
+  --motion-enter: 700ms;
+  --motion-stagger: 90ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-rise: 1rem;
+  --motion-lift: -0.1875rem;
+  --motion-pulse: 2.4s;
 }
 
 :root[data-theme="dark"] {
