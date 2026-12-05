@@ -7,7 +7,7 @@ import { useEffect } from "react";
 // Content stays visible without JavaScript, and nothing moves under reduced motion.
 const targets = [
   ".home-section:not(.home-section--hero) .home-head", ".home-strip__row", ".home-cell", ".home-cases",
-  ".dash", ".dash__stats li", ".dash__row", ".home-tiles__row", ".home-faq > *", ".home-section--cta .home-head",
+  ".dash", ".flow__box", ".flow__verdict", ".flow__note", ".dash__stats li", ".dash__row", ".home-tiles__row", ".home-faq > *", ".home-section--cta .home-head",
   ".page-band h1", ".page-body > *", ".page-cards > *", ".page-toc", ".site-footer__top > *", ".ui-footer-wordmark",
 ].join(",");
 

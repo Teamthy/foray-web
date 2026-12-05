@@ -23,6 +23,14 @@ export const ui = {
 } as const;
 
 export const homeUi = {
+  flow: {
+    caption: "How a change shows",
+    path: [["An event", "a payment, a decision"], ["FORAY record", "what happened, written down"], ["Fingerprint", "unique to these exact bytes"], ["Public entry", "a blockchain nobody can edit"]],
+    match: "Match",
+    change: [["Changed copy", "one character different"], ["Different", "fingerprint"]],
+    noMatch: "No match",
+    note: "The match breaks. The change shows.",
+  },
   tryIt: "Try it",
   readCompanion: "Read the companion",
   windowNav: ["Records", "Anchors", "Proofs", "Validator", "Settings"],

@@ -1,3 +1,4 @@
+import { FlowDiagram } from "@/components/FlowDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -53,6 +54,7 @@ export default function HomePage() {
 
       <HomeSection id="how" labelledBy="how-title" variant="grid">
         <HomeHead label={h("how-label")} id="how-title" title={h("how-title")} />
+        <FlowDiagram />
         <HomeGrid columns={2}>
           {steps.map((icon, i) => <div className="home-cell" key={icon}>
             <h3><HomeIcon name={icon} />{h(`how-${i + 1}-title`)}</h3>
