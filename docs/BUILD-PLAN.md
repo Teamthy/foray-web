@@ -21,14 +21,19 @@ A new FORAY website, built from scratch with Next.js and TypeScript. It should l
 | **Human owner (Olusanya)** | Sets priorities, merges, carries questions to Marvin. |
 | **Marvin Percival** | Approves facts and claims, hosting, domain, version choices. |
 
-## 3. Open decisions (Wave 0, before any page is built)
+## 3. Decisions
 
-1. Next.js version: the imported starter is on 16.5.0, DUNIN7's standard says 15. Marvin decides.
-2. Hosting and domain, and whether old URLs need redirects.
-3. Where the words come from, and who approves each claim.
-4. Colour direction (dark, light, or both) and fonts. Lead proposes, human decides.
-5. Whether a "try it" validator is wanted on the site, and how the rate limit (10 per 60 s per IP) is handled.
-6. Which pages are in the first launch and which wait.
+**Made (5 December 2026, by the human owner):**
+1. **Next.js 16.** The imported starter's version is kept.
+2. **Hosting: Vercel, for now.** Domain and redirects are still to be decided.
+3. **Words come from the existing FORAY website, without drift.** Each piece of text is copied verbatim with its source page and capture date. Any change of wording needs Marvin's approval. Where the existing pages contradict each other (for example wire version or field names), the contradiction goes to `content/GAPS.md` and Marvin settles it before we publish either wording. The lead agent acts as product manager, product designer and marketer: it decides the order, the structure and which existing words lead, and never invents new claims.
+4. **Dark theme and light theme,** both built from the same tokens, with a switch and respect for the visitor's system setting.
+
+**Still open:**
+5. Domain, and whether old URLs need redirects.
+6. Who approves each claim (Marvin, through the human owner).
+7. Whether a "try it" validator is wanted on the site, and how the rate limit (10 per 60 s per IP) is handled.
+8. Which pages are in the first launch and which wait.
 
 ## 4. Sitemap (41 pages plus system routes)
 
@@ -64,7 +69,7 @@ There is no pricing page: none is published. `/get-started` covers onboarding on
 
 | Wave | What | Done when |
 |---|---|---|
-| 0 | Decisions in section 3 | Written in `DECISIONS.md`, approved |
+| 0 | Open decisions in section 3 (items 5 to 8) | Written in `DECISIONS.md`, approved |
 | 1 | Foundation: merge the starter import, replace `CLAUDE.md` with our rules, remove the starter author's details, CI (lint, typecheck, build, link check) | CI green on main |
 | 2 | Design spec and tokens (colour, type, spacing, grid, borders), then the component library | `/design-system` shows every component; no hard-coded colours anywhere |
 | 3 | Layout shell: header with menus, footer, doc layout with sidebar and table of contents, API layout with code panels, page templates (doc, API, use case, legal) | Every template renders with sample content at 375, 768 and 1440 px |
@@ -96,15 +101,15 @@ Each later page batch gets its own cards from the lead.
 - Lint, typecheck and build pass. Tests are written first and pass.
 - Colours, spacing and type come from tokens only.
 - No outside names, links or copied material. No placeholder text visible on a live page.
-- Every factual claim has a source tag and has been approved.
+- Every factual claim has a source tag and has been approved. A check compares each quoted string with the stored source text, so wording cannot drift.
 - Keyboard use and contrast meet WCAG AA. Checked at 375 px and 1440 px.
-- Visual baselines for each page at 375, 768 and 1440 px; a change needs a stated reason.
+- Visual baselines for each page at 375, 768 and 1440 px, in both themes; a change needs a stated reason.
 - Performance budget set in T-04 and tracked.
 - The description says what changed, why, and how it was checked.
 
 ## 9. Risks
 
-- Content depends on Marvin's approval and could stall pages. Mitigation: build templates and the home page first.
+- Content depends on Marvin's approval and on the existing site's wording being consistent and could stall pages. Mitigation: build templates and the home page first.
 - The 10 per 60 s rate limit makes a live validator on the site fragile. Mitigation: optional, behind a decision.
 - Two agents editing the same files. Mitigation: task cards own files; one branch per task; the lead sequences merges.
 - "Pixel perfect" needs a fixed target. Mitigation: the design spec and visual baselines are the target.
