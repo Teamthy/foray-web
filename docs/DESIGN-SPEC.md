@@ -144,6 +144,18 @@ Sizes are in px for the spec and in `rem` in code. Line length for reading text 
 - Radius: 6 px for controls, 10 px for cards and code blocks. No pill shapes.
 - Lines: 1 px solid `--line`. Sections are separated by a full-width hairline.
 
+#### Full-bleed sections
+
+Every section on every page is edge to edge and fills the screen, on desktop and on phone. The owner decided this on 5 December.
+
+- A section's background, its separator and any decoration run the full width of the screen, from the left edge to the right edge. They never stop at the 1200 px column.
+- Only the content sits inside the 1200 px container and its gutters. Text keeps its reading width.
+- A section is at least one screen tall: `min-height: 100svh`, with the content centred vertically. Use `svh`, not `vh`, so a phone's address bar does not hide the bottom. A section whose content is taller than the screen grows. Nothing is cut off or scrolled inside the section.
+- Use `width: 100%` for the full width, never `100vw`, so a scrollbar cannot cause sideways scroll. No horizontal scroll at any width.
+- On the home page every one of the ten sections follows this. On other pages it applies to the title band at the top. Long article and reference text is not forced to a screen height.
+- The header and footer are full width too. The footer is not forced to a screen height.
+- At 375 px the sections are still one column, 16 px gutters, and at least one screen tall. If that leaves empty space, the content is centred. Do not add filler.
+
 ### 5.2 Header
 
 - Height 72 px, `--bg` background, 1px `--line` underline, sticky.
@@ -173,7 +185,7 @@ Sizes are in px for the spec and in `rem` in code. Line length for reading text 
 Every page's content sits inside one centred column with hairline edges.
 
 - The column is the 1200 px container. Its left and right edges are 1px dashed lines in `--line`, full page height, behind the header and footer too.
-- Each section is separated by a full-width 1px dashed line in `--line`. Where a separator meets a column edge, a small solid triangle marker (8 px wide, pointing down) in `--line-strong` sits on the edge.
+- Each section is separated by a 1px dashed line in `--line` that runs edge to edge across the full screen width. Where a separator meets a column edge, a small solid triangle marker (8 px wide, pointing down) in `--line-strong` sits on the edge.
 - Content inside a section keeps 48 px padding from the edge lines at desktop and 16 px at phone.
 - Below 768 px the edge lines and markers are removed. Section separators stay.
 - Grids inside sections (the two-column "problem" grid, the audience tabs) use 1px dashed `--line` between cells and no outer box.
@@ -183,7 +195,7 @@ Every page's content sits inside one centred column with hairline edges.
 
 A pattern of thin vertical lines fills two bands: the hero and the closing call-to-action band (sections 1 and 10). It stands for the columns of a ledger.
 
-- Lines are 1 px wide, spaced 32 px apart, inside the frame and the full height of the band. No glow, no blur, no fade, no animation.
+- Lines are 1 px wide, spaced 32 px apart, across the full screen width of the band (edge to edge) and the full height of the band. No glow, no blur, no fade, no animation.
 - Every line is `--rule-soft`. Every fourth line is `--rule-strong`. Nothing else is drawn.
 - Drawn as a hard-stop CSS background or SVG, behind the content, `aria-hidden`.
 - Under the headline and body text the lines stay. The worst case is text on a `--rule-strong` line. Measured: 5.78 in dark and 9.63 in light, above the 4.5 minimum. The contrast check must keep this pair (see section 10).
@@ -199,7 +211,7 @@ A pattern of thin vertical lines fills two bands: the hero and the closing call-
 
 ## 6. Home page sections
 
-Ten sections. Each: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`). The page sits inside the frame (5.5). Sections 1 and 10 carry ledger rules (5.6).
+Ten sections. Each: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`). The page sits inside the frame (5.5). Every section is full-bleed and at least one screen tall (5.1). Sections 1 and 10 carry ledger rules (5.6).
 
 1. **Hero.** Centred, over ledger rules. Label "FORAY", `display` headline, two sentences of text, two buttons (primary "Read the companion", secondary "Try it"). Below, a thin facts line.
 2. **The problem.** Title "Transaction evidence you can't take outside the building", then a 2 by 2 grid with dashed hairlines between cells: fragmented records, records that can be revised, late detection, privacy against transparency.
