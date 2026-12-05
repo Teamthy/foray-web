@@ -103,3 +103,8 @@ Still open, and not mine to close:
 - The home Worked examples tiles are now one line icon per example, each with its name, linking to that example page. exampleIcons in components/icons.tsx.
 - The old generic marks are gone. Guides and proofs tiles dropped (they were not examples).
 - Status: pushed on feat/t17-example-icons. Not merged or deployed yet.
+
+## Tile layout restored (T-18)
+
+- Worked examples tiles are back to the original look: 5rem square icon-only tiles, centred rows, same hover. Rows of 4, 3 and 4 so all eleven show. Names are on hover and for screen readers.
+- Status: pushed on feat/t18-tile-layout. Not merged or deployed yet.

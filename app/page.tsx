@@ -21,7 +21,7 @@ const startPages = ["/companion", "/trust-model", "/proofs"];
 const steps: IconName[] = ["record", "fingerprint", "anchor", "lock", "check", "diff"];
 const cases: IconName[] = ["audit", "systems", "agent", "sector"];
 const examplePaths = Object.keys(exampleIcons);
-const tileRows = [examplePaths.slice(0, 4), examplePaths.slice(4, 8), examplePaths.slice(8)];
+const tileRows = [examplePaths.slice(0, 4), examplePaths.slice(4, 7), examplePaths.slice(7)];
 
 function Chip({ id, icon }: { id: string; icon: IconName }) {
   return <li><HomeIcon name={icon} />{h(id)}</li>;
@@ -95,8 +95,8 @@ export default function HomePage() {
           </HomeHead>
           <nav className="home-tiles" aria-label={homeUi.examplesLabel}>
             {tileRows.map((row, r) => <div className="home-tiles__row" key={r}>
-              {row.map((path) => <Link key={path} href={path} className="home-tile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{exampleIcons[path]}</svg><span>{routes[path].label}</span>
+              {row.map((path) => <Link key={path} href={path} className="home-tile" aria-label={routes[path].label} title={routes[path].label}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{exampleIcons[path]}</svg>
               </Link>)}
             </div>)}
           </nav>
