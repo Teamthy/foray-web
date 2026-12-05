@@ -161,7 +161,7 @@ Sizes are in px for the spec and in `rem` in code. Line length for reading text 
 
 | Template | Used by | Layout |
 |---|---|---|
-| Home | `/` | Eight full-width sections inside the frame, section 6 |
+| Home | `/` | Ten full-width sections inside the frame, section 6 |
 | Article | companion, trust model, proofs, about, implementers, guides | One column, 720 px reading width, optional table of contents on the right at 1024+ |
 | Reference | specification, specs, API reference, glossary | Left navigation 260 px, content 720 px, table of contents 220 px. Code panels span the content column |
 | Example | the 11 examples | Article layout with a record panel (JSON) beside or below the text |
@@ -181,7 +181,7 @@ Every page's content sits inside one centred column with hairline edges.
 
 ### 5.6 Ledger rules
 
-A pattern of thin vertical lines fills two bands: the hero and the closing call-to-action band. It stands for the columns of a ledger.
+A pattern of thin vertical lines fills two bands: the hero and the closing call-to-action band (sections 1 and 10). It stands for the columns of a ledger.
 
 - Lines are 1 px wide, spaced 32 px apart, inside the frame and the full height of the band. No glow, no blur, no fade, no animation.
 - Every line is `--rule-soft`. Every fourth line is `--rule-strong`. Nothing else is drawn.
@@ -199,16 +199,18 @@ A pattern of thin vertical lines fills two bands: the hero and the closing call-
 
 ## 6. Home page sections
 
-Each section: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`). The page sits inside the frame (5.5). Sections 1 and 7 carry ledger rules (5.6).
+Ten sections. Each: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`). The page sits inside the frame (5.5). Sections 1 and 10 carry ledger rules (5.6).
 
 1. **Hero.** Centred, over ledger rules. Label "FORAY", `display` headline, two sentences of text, two buttons (primary "Read the companion", secondary "Try it"). Below, a thin facts line.
-2. **The problem.** Title, then a 2 by 2 grid with dashed hairlines between cells. Each cell has a `h3` and a short paragraph.
-3. **What FORAY does.** Title and paragraph on the left. On the right, the five-step diagram (event, record, fingerprint, public entry, changed copy) drawn as SVG from tokens. The changed-copy branch uses `--bad`, the matching path uses `--ok`.
-4. **Why a protocol, not a product.** Two text blocks side by side, with the line "You don't buy FORAY. You require it, or you implement it." set in `h3` between them.
-5. **What an anchor proves.** Text on the left, a short "Why Kaspa first?" card on the right.
-6. **Who relies on it.** Title "Enterprise audit today. AI-agent oversight next." Below it, tabs on the left and a product panel on the right (see 6.1). Three tabs: "Auditors and regulators", "Companies whose systems differ", "Software agents". Each tab has one short sentence taken from the current site.
-7. **Real today.** Two record cards, each showing a truncated fingerprint in mono and a link "See a record checked". A "Where to start" row with three links below. The section ends in a call-to-action band over ledger rules, with the primary button.
-8. **FAQ.** Two columns. Left: label "FAQ" and title. Right: an accordion of questions with answers, separated by hairlines. Built with native `<details>` and `<summary>`, no script. Only one question is open by default: none. **The current FORAY site has no FAQ.** Every question and answer needs an approved source. Until Marvin supplies them, the section holds bracketed placeholders and is hidden from the live site. Questions are never invented.
+2. **The problem.** Title "Transaction evidence you can't take outside the building", then a 2 by 2 grid with dashed hairlines between cells: fragmented records, records that can be revised, late detection, privacy against transparency.
+3. **The solution.** "Records that prove themselves". Title and paragraph on the left. On the right, the five-step diagram (event, record, fingerprint, public entry, changed copy) drawn as SVG from tokens. The changed-copy branch uses `--bad`, the matching path uses `--ok`.
+4. **Why a protocol, not a product.** Two text blocks side by side ("Why a protocol, not a product" and "Adopted by demand, not sold by integration"), with the line "You don't buy FORAY. You require it, or you implement it." set in `h3` between them.
+5. **What an anchor proves.** Text on the left, a short statement of what an anchor does and does not prove on the right, linking to the trust model.
+6. **Why Kaspa first.** Its own section. Text on the left. On the right, a short entry card: fingerprint in, public entry out, "reveals nothing about the record". Closes with the line "The evidence layer has to outlive the systems it evidences".
+7. **Who relies on it.** Title "Enterprise audit today. AI-agent oversight next." Below it, tabs on the left and a product panel on the right (see 6.1). Three tabs: "Auditors and regulators", "Companies whose systems differ", "Software agents". Each tab has one short sentence taken from the current site.
+8. **Real today.** "Two records you can check right now". Two record cards, each showing a truncated fingerprint in mono and a link "See a record checked".
+9. **FAQ.** Two columns. Left: label "FAQ" and title. Right: an accordion of questions and answers, separated by hairlines. Built with native `<details>` and `<summary>`, no script. None open by default. The questions and answers are in `docs/FAQ-DRAFT.md`: each answer is the current site's own wording, with its source page. Nothing goes live until Marvin approves each answer.
+10. **Where to start.** "Three pages tell the story": companion, trust model, proofs, plus the industry guides. Ends in a call-to-action band over ledger rules, with the primary button.
 
 ### 6.1 Product panel
 
@@ -254,7 +256,7 @@ Every component has default, hover, focus, active, disabled and (where relevant)
 | Theme switch | Three-way (system, light, dark), keyboard operable, labelled. |
 | Breadcrumb | On every page below the top level. |
 | Frame | Section 5.5. Decorative, `aria-hidden`. |
-| LedgerRules | Section 5.6. Decorative, `aria-hidden`. Used twice on the home page. |
+| LedgerRules | Section 5.6. Decorative, `aria-hidden`. Used twice on the home page (hero and closing band). |
 | FooterWordmark | Section 5.7. Decorative, `aria-hidden`. |
 | Accordion | Native `<details>` and `<summary>`. Chevron icon rotates 180 degrees open, 150 ms. 44 px minimum row height. Hairline between rows. No script. |
 | ProductPanel | Section 6.1. Panels A, B and C. Always carries the "Sample" tag. |
@@ -289,6 +291,7 @@ Approved by the human owner on 5 December 2026. Changes can be made later throug
 2. Header menu names (Understand, Standard, Docs, Examples, Guides): approved.
 3. Primary header button is "Try it": approved.
 4. 5 December: the owner asked for a framed layout, ledger rules, an outlined footer wordmark, a geometric sans, an FAQ and a product panel. The never rules in section 2 were relaxed to allow them in three named places only.
-5. The FAQ has no source on the current site. It stays hidden until Marvin supplies questions and answers.
+5. The FAQ is drafted from the current site's own words in `docs/FAQ-DRAFT.md`. It goes live when Marvin approves each answer.
+6. Home has ten sections: hero, problem, solution, protocol, anchor, Kaspa, who relies, real today, FAQ, where to start.
 
 Where things sit on each page is in `docs/LAYOUT-WIREFRAMES.md`.

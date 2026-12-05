@@ -40,7 +40,7 @@ Edges and markers are decoration only and disappear below 768 px.
  - - - - - - - - - - - - - - - - - - - - - -
  | h3 + text          : h3 + text          |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-3 WHAT FORAY DOES
+3 THE SOLUTION
  | label / h2 / text  |  [ diagram: event > record > fingerprint > public entry ] |
  |                    |  [ changed copy: no match (bad)  /  match (ok) ]          |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -49,9 +49,12 @@ Edges and markers are decoration only and disappear below 768 px.
          "You don't buy FORAY. You require it, or you implement it." (h3, centred)
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 5 WHAT AN ANCHOR PROVES
- | label / h2 / text  |  [card: Why Kaspa first?] |
+ | label / h2 / text  |  statement of what it proves and its limits, link to trust model |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-6 WHO RELIES ON IT
+6 WHY KASPA FIRST
+ | label / h2 / text  |  [entry card: fingerprint in > public entry out] |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+7 WHO RELIES ON IT
  label / h2
  | tabs 40%                              | product panel 60%                  |
  | > Auditors and regulators   (active)  | [Record check            Sample]   |
@@ -59,23 +62,25 @@ Edges and markers are decoration only and disappear below 768 px.
  | > Companies whose systems differ      | [ stored fp  | Match / No match ]  |
  | > Software agents                     | [ caption ]                        |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-7 REAL TODAY
+8 REAL TODAY
  | [record card + fingerprint] | [record card + fingerprint] |
- Where to start:  link   link   link
- band (ledger rules behind):  closing headline   [primary button]
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-8 FAQ (hidden until approved questions exist)
+9 FAQ
  | label / h2         | question 1                              v |
  |                    | ----------------------------------------- |
  |                    | question 2                              v |
  |                    | ----------------------------------------- |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+10 WHERE TO START (ledger rules behind)
+ Three pages tell the story:  companion   trust model   proofs   guides
+              closing headline   [primary button]
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 FOOTER: 4 columns of links, licence line, information address
         outlined FORAY wordmark behind the columns, bottom right, cropped by the edge
 ```
-At 768 px: two-column rows keep two columns until 768, then stack. In section 6 the tabs sit above the panel below 1024 px. At 375 px: everything stacks, one column, 16 px gutters, frame edges removed.
+At 768 px: two-column rows keep two columns until 768, then stack. In section 7 the tabs sit above the panel below 1024 px. At 375 px: everything stacks, one column, 16 px gutters, frame edges removed.
 
-## Product panel (section 6)
+## Product panel (section 7)
 
 ```
  +------------------------------------------------------+
