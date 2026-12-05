@@ -97,12 +97,10 @@
 
 /* ---------- Examples: text and tiles ---------- */
 .home-split { display: grid; grid-template-columns: 1fr; gap: var(--space-7); width: 100%; max-width: var(--home-frame); text-align: left; align-items: center; }
-.home-tiles { display: grid; gap: var(--space-3); }
-.home-tiles__row { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
-.home-tile { display: grid; place-items: center; align-content: center; gap: var(--space-2); width: var(--home-tile-w); height: var(--home-tile); padding: var(--space-2); flex: none; border: var(--ui-line) solid var(--line); border-radius: var(--home-tile-radius); background: var(--surface); color: var(--text-muted); transition: color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
+.home-tiles { display: grid; gap: var(--space-3); overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); }
+.home-tiles__row { display: flex; gap: var(--space-3); justify-content: center; }
+.home-tile { display: grid; place-items: center; width: var(--home-tile); height: var(--home-tile); flex: none; border: var(--ui-line) solid var(--line); border-radius: var(--home-tile-radius); background: var(--surface); color: var(--text-muted); transition: color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
 .home-tile svg { width: 2rem; height: 2rem; }
-.home-tile { text-decoration: none; }
-.home-tile span { font-size: var(--ui-font-label); line-height: 1.2; text-align: center; text-wrap: balance; }
 .home-tile:hover, .home-tile:focus-visible { color: var(--text); border-color: var(--line-strong); }
 
 /* ---------- FAQ ---------- */
@@ -153,8 +151,8 @@
 
 /* Phones: every band runs edge to edge. */
 @media (max-width: 47.999rem) {
-  .home-tiles { display: flex; flex-wrap: wrap; justify-content: center; }
-  .home-tiles__row { display: contents; }
+  .home-tiles { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .home-tiles__row { justify-content: flex-start; }
   .home-section > .ui-ledger, .home-section--hero > .ui-ledger { left: 0; width: 100%; }
   .home-split, .home-wide, .home-faq { max-width: none; }
 }
