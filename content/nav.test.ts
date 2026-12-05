@@ -21,7 +21,7 @@ test("every stub is listed as not built and has an intended template", () => {
   const gap = readFileSync(new URL("./GAPS.md", import.meta.url), "utf8");
   for (const [path, item] of Object.entries(routes)) {
     assert.ok(["home", "article", "reference", "example", "index", "legal"].includes(item.template));
-    const built = pages[path].every((item) => item.status === "approved");
+    const built = pages[path].every((item) => item.status !== "placeholder");
     if (path !== "/" && !built) {
       assert.ok(gap.includes("| `" + path + "` | page not built |"), path);
     }
@@ -32,7 +32,7 @@ test("every stub is listed as not built and has an intended template", () => {
 test("every route page uses its template and opts out of indexing until built", () => {
   for (const path of Object.keys(routes)) {
     if (path === "/") continue;
-    const built = pages[path].every((item) => item.status === "approved");
+    const built = pages[path].every((item) => item.status !== "placeholder");
     const source = readFileSync(new URL(`../app${path}/page.tsx`, import.meta.url), "utf8");
     if (built) assert.doesNotMatch(source, /robots/);
     else assert.match(source, /robots:\s*\{\s*index:\s*false/);

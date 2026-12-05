@@ -7,7 +7,7 @@ import { ui } from "@/content/ui";
 import { Card } from "./Card";
 import { TableOfContents } from "./TableOfContents";
 
-function Band({ route, title }: { route: string; title: string }) {
+function Band({ title }: { title: string }) {
   return <header className="page-band"><div className="container"><div className="text-width">
     <h1>{title}</h1>
   </div></div></header>;
@@ -56,7 +56,7 @@ export function RoutePage({ route }: { route: string }) {
   const meta = routes[route];
   if (!meta) throw new Error(`Unknown route: ${route}`);
   const items = loadPage(route).filter((item) => item.id !== "title");
-  const band = <Band route={route} title={meta.label} />;
+  const band = <Band title={meta.label} />;
   switch (meta.template) {
     case "article":
       return <main id="main">{band}<Frame className="page-article"><Body items={items} /><Contents items={items} /></Frame></main>;
