@@ -1,6 +1,6 @@
 # FAQ draft (v0.1)
 
-**Status:** draft for Marvin's approval. Every answer is taken word for word from the current FORAY site, so the wording cannot drift. The questions are ours. Nothing here goes live until Marvin approves each answer. Source: foray.dunin7.com, captured 2026-12-05. Wording belongs to DUNIN7.
+**Status:** the owner agreed on 5 December 2026 to build the FAQ into the site now and to keep this wording in the repo. Marvin's approval of each answer is still needed before the public launch. Every answer is taken word for word from the current FORAY site, so the wording cannot drift. The questions are ours. The FAQ is built and visible in development and preview builds. It is not published on the public domain until Marvin approves each answer. Source: foray.dunin7.com, captured 2026-12-05. Wording belongs to DUNIN7.
 
 Each item: question, answer (verbatim), source page.
 

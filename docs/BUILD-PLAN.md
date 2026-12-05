@@ -73,7 +73,7 @@ Each section uses the words of the matching part of the current home page, in th
 6. **Why Kaspa first.**
 7. **Who relies on it:** "Enterprise audit today. AI-agent oversight next.", with the product panel.
 8. **Real today:** "Two records you can check right now".
-9. **FAQ:** drafted from the site's own words in `docs/FAQ-DRAFT.md`. Live only when Marvin approves each answer.
+9. **FAQ:** drafted from the site's own words in `docs/FAQ-DRAFT.md`. Built in now by the owner's decision of 5 December. Public only when Marvin approves each answer.
 10. **Where to start:** "Three pages tell the story", then the closing call to action.
 
 ## 6. Waves

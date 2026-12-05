@@ -209,7 +209,7 @@ Ten sections. Each: 128 px vertical padding, a small-caps label, a title, then t
 6. **Why Kaspa first.** Its own section. Text on the left. On the right, a short entry card: fingerprint in, public entry out, "reveals nothing about the record". Closes with the line "The evidence layer has to outlive the systems it evidences".
 7. **Who relies on it.** Title "Enterprise audit today. AI-agent oversight next." Below it, tabs on the left and a product panel on the right (see 6.1). Three tabs: "Auditors and regulators", "Companies whose systems differ", "Software agents". Each tab has one short sentence taken from the current site.
 8. **Real today.** "Two records you can check right now". Two record cards, each showing a truncated fingerprint in mono and a link "See a record checked".
-9. **FAQ.** Two columns. Left: label "FAQ" and title. Right: an accordion of questions and answers, separated by hairlines. Built with native `<details>` and `<summary>`, no script. None open by default. The questions and answers are in `docs/FAQ-DRAFT.md`: each answer is the current site's own wording, with its source page. Nothing goes live until Marvin approves each answer.
+9. **FAQ.** Two columns. Left: label "FAQ" and title. Right: an accordion of questions and answers, separated by hairlines. Built with native `<details>` and `<summary>`, no script. None open by default. The questions and answers are in `docs/FAQ-DRAFT.md`: each answer is the current site's own wording, with its source page. The owner agreed on 5 December to build it in now. It is hidden from the public launch until Marvin approves each answer (a single flag in `content/`).
 10. **Where to start.** "Three pages tell the story": companion, trust model, proofs, plus the industry guides. Ends in a call-to-action band over ledger rules, with the primary button.
 
 ### 6.1 Product panel
@@ -291,7 +291,7 @@ Approved by the human owner on 5 December 2026. Changes can be made later throug
 2. Header menu names (Understand, Standard, Docs, Examples, Guides): approved.
 3. Primary header button is "Try it": approved.
 4. 5 December: the owner asked for a framed layout, ledger rules, an outlined footer wordmark, a geometric sans, an FAQ and a product panel. The never rules in section 2 were relaxed to allow them in three named places only.
-5. The FAQ is drafted from the current site's own words in `docs/FAQ-DRAFT.md`. It goes live when Marvin approves each answer.
+5. The FAQ is drafted from the current site's own words in `docs/FAQ-DRAFT.md`. The owner approved building it in on 5 December. Marvin approves each answer before the public launch.
 6. Home has ten sections: hero, problem, solution, protocol, anchor, Kaspa, who relies, real today, FAQ, where to start.
 
 Where things sit on each page is in `docs/LAYOUT-WIREFRAMES.md`.
