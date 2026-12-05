@@ -177,3 +177,7 @@
     color-scheme: dark;
   }
 }
+
+.ui-footer-wordmark {
+  --font-wordmark: var(--font-loaded-wordmark, var(--font-display));
+}

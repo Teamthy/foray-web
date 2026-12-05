@@ -76,7 +76,7 @@ body { position: relative; }
 .ui-ledger__line--strong { stroke: var(--rule-strong); }
 .site-footer { position: relative; overflow: hidden; }
 .site-footer > .container { position: relative; z-index: 1; }
-.ui-footer-wordmark { position: absolute; right: 0; bottom: var(--wordmark-bottom); font-family: var(--font-display); font-size: min(var(--wordmark-desktop), var(--wordmark-max)); font-weight: var(--wordmark-weight); line-height: 1; -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--ui-line) var(--line); user-select: none; pointer-events: none; white-space: nowrap; }
+.ui-footer-wordmark { position: absolute; right: 0; bottom: var(--wordmark-bottom); font-family: var(--font-wordmark); font-size: min(var(--wordmark-desktop), var(--wordmark-max)); font-weight: var(--wordmark-weight); line-height: 1; -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--ui-line) var(--line); user-select: none; pointer-events: none; white-space: nowrap; }
 .ui-accordion details { border-bottom: var(--ui-line) solid var(--line); }
 .ui-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--touch-target); cursor: pointer; list-style: none; }
 .ui-accordion summary::-webkit-details-marker { display: none; }
