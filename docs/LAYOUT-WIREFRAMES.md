@@ -10,44 +10,96 @@ Companion to `docs/DESIGN-SPEC.md`. These show where things sit. Sizes and colou
 ```
 Below 1024 px: wordmark left, `[theme] [menu]` right. Menu opens a full-screen sheet.
 
+## Frame (all pages, desktop)
+
+```
+          :  content column, 1200 px, dashed hairline edges  :
+          :                                                  :
+ header --:--------------------------------------------------:-- 72 px
+          :                                                  :
+ section  :  48 px padding                                    :
+          :                                                  :
+ ---------v--------------------------------------------------v---------
+   dashed separator, small down-pointing marker where it meets each edge
+```
+Edges and markers are decoration only and disappear below 768 px.
+
 ## Home
 
 ```
-HERO (centred, 128 px padding)
+1 HERO (ledger rules behind: | | | |# | | | |# every 32 px, every 4th stronger)
                        FORAY (label)
               Headline (display, max 2 lines)
          Two sentences of text (max 640 px wide)
               [Read the companion]  [Try it]
               facts line (small, faint)
----------------------------------------------------------------------------------
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 2 THE PROBLEM
  label / h2
- | h3 + text          | h3 + text          |
- ---------------------------------------------
- | h3 + text          | h3 + text          |
----------------------------------------------------------------------------------
-3 WHAT FORAY DOES
+ | h3 + text          : h3 + text          |
+ - - - - - - - - - - - - - - - - - - - - - -
+ | h3 + text          : h3 + text          |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+3 THE SOLUTION
  | label / h2 / text  |  [ diagram: event > record > fingerprint > public entry ] |
  |                    |  [ changed copy: no match (bad)  /  match (ok) ]          |
----------------------------------------------------------------------------------
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 4 WHY A PROTOCOL
  | text block A       | text block B       |
          "You don't buy FORAY. You require it, or you implement it." (h3, centred)
----------------------------------------------------------------------------------
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 5 WHAT AN ANCHOR PROVES
- | label / h2 / text  |  [card: Why Kaspa first?] |
----------------------------------------------------------------------------------
-6 WHO RELIES ON IT
+ | label / h2 / text  |  statement of what it proves and its limits, link to trust model |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+6 WHY KASPA FIRST
+ | label / h2 / text  |  [entry card: fingerprint in > public entry out] |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+7 WHO RELIES ON IT
  label / h2
- | [card] | [card] | [card] |
----------------------------------------------------------------------------------
-7 REAL TODAY
+ | tabs 40%                              | product panel 60%                  |
+ | > Auditors and regulators   (active)  | [Record check            Sample]   |
+ |   one sentence                        | [ text area | recomputed fp ]      |
+ | > Companies whose systems differ      | [ stored fp  | Match / No match ]  |
+ | > Software agents                     | [ caption ]                        |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+8 REAL TODAY
  | [record card + fingerprint] | [record card + fingerprint] |
- Where to start:  link   link   link
----------------------------------------------------------------------------------
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+9 FAQ
+ | label / h2         | question 1                              v |
+ |                    | ----------------------------------------- |
+ |                    | question 2                              v |
+ |                    | ----------------------------------------- |
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+10 WHERE TO START (ledger rules behind)
+ Three pages tell the story:  companion   trust model   proofs   guides
+              closing headline   [primary button]
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 FOOTER: 4 columns of links, licence line, information address
+        outlined FORAY wordmark behind the columns, bottom right, cropped by the edge
 ```
-At 768 px: two-column rows keep two columns until 768, then stack. At 375 px: everything stacks, one column, 16 px gutters.
+At 768 px: two-column rows keep two columns until 768, then stack. In section 7 the tabs sit above the panel below 1024 px. At 375 px: everything stacks, one column, 16 px gutters, frame edges removed.
+
+## Product panel (section 7)
+
+```
+ +------------------------------------------------------+
+ | Record check                              [ Sample ] |
+ |------------------------------------------------------|
+ | Sample record (editable)        Recomputed fingerprint|
+ | [ text area, mono 14      ]     3f9c a1b2 ...         |
+ |                                                      |
+ | Stored fingerprint                                   |
+ | 3f9c a1b2 ...                                        |
+ |------------------------------------------------------|
+ | [check] Match      (or [cross] No match)             |
+ | Change one character and the fingerprint no longer   |
+ | matches.                                             |
+ | Demonstration only. A real fingerprint is defined by |
+ | the specification.                                   |
+ +------------------------------------------------------+
+```
+Panel B shows two small code blocks (System A, System B) with arrows to one common-form block. Panel C shows a three-row table of sample entries. All values are labelled sample.
 
 ## Article (companion, trust model, proofs, about, implementers, guides, licence)
 
