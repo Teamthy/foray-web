@@ -4,8 +4,6 @@ The owner approved committing the site text on 2026-12-05 (`content/source/`). T
 
 | Route | Item ID | Placeholder |
 | --- | --- | --- |
-| `/` | `title` | `[TITLE]` |
-| `/` | `body` | `[BODY]` |
 | `/` | `information-address` | `[INFORMATION ADDRESS]` |
 | `/companion` | `title` | `[TITLE]` |
 | `/companion` | `body` | `[BODY]` |

@@ -19,3 +19,12 @@ export const ui = {
   summaryPlaceholder: "[SUMMARY]",
   sectionNav: "In this section",
 } as const;
+
+export const homeUi = {
+  readCompanion: "Read the companion",
+  tryIt: "Try it",
+  faqTitle: "Questions",
+  faqNote: "Preview. These answers are not published until they are approved.",
+  who: ["Auditors and regulators", "Companies whose systems differ", "Software agents"],
+  recordSampleNote: "Sample",
+} as const;
