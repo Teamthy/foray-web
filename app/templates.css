@@ -32,4 +32,6 @@
   .page-article, .page-reference, .page-example, .page-legal { padding-block: var(--space-6); }
   .page-cards { grid-template-columns: minmax(0, 1fr); }
 }
-.page-body p { white-space: pre-line; overflow-wrap: anywhere; }
+.page-body p { white-space: pre-line; }
+.page-body { min-width: 0; }
+.page-toc, .page-body h2, .page-body p { overflow-wrap: anywhere; }

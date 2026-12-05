@@ -17,9 +17,11 @@ function items(route) {
     const multi = block.includes("\n");
     let kind = "paragraph";
     if (i === 0) kind = "heading";
+    else if (multi && block.split("\n").every((l) => l.includes("\t"))) kind = "table";
+    else if (/^[{[]/.test(block) && /[}\]]$/.test(block)) kind = "code";
     else if (!multi && labelRe.test(block) && block.length < 60 && /[A-Z]{3}/.test(block)) kind = "label";
     else if (!multi && block.length <= 110 && !/[.:;,→]$/.test(block) && !block.includes("→") && i > 1) kind = "heading";
-    out.push({ id: i === 0 ? "title" : `${kind === "heading" ? "s" : kind === "label" ? "l" : "p"}${++n}`, kind, text: block });
+    out.push({ id: i === 0 ? "title" : `${{ heading: "s", label: "l", code: "c", table: "t" }[kind] ?? "p"}${++n}`, kind, text: block });
   });
   return out;
 }
