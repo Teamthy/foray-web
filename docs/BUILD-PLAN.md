@@ -1,0 +1,115 @@
+# FORAY website: build plan (v0.1, working draft)
+
+**Date:** 5 December 2026 · **Status:** for review by the human owner and the second agent. No page content is final until Marvin approves it.
+
+## 1. Goal and ground rules
+
+A new FORAY website, built from scratch with Next.js and TypeScript. It should look mature and developer friendly, with 30+ routed pages, designed as one system and then built.
+
+- **Nothing references any outside site or template.** No names, links, comments, filenames or copied code or images. The design is our own, written down in `docs/DESIGN-SPEC.md` (task T-02) and checked against that document only.
+- **No invented content.** No testimonials, customer logos, prices, numbers or API behaviour that we cannot source. Gaps stay as `[BRACKETS]` and are tracked in `content/GAPS.md`.
+- **No FORAY anchor call from development, tests or CI.** Reads and the free validator may be used. Anything that anchors needs Marvin's approval.
+- **Secrets never enter the repo, logs or chat.**
+- **Reviews:** every change is a branch and a pull request. Nobody merges their own pull request. The lead agent reviews every pull request of the builder agent. The builder reviews the lead's. The human owner merges.
+
+## 2. Roles
+
+| Who | Does |
+|---|---|
+| **Lead agent (Claude, this session)** | Architecture, design spec, content model, task cards, reviews every pull request, final checks. Writes only the pieces that set the pattern for others (the layout shell, the content schema, CI). |
+| **Builder agent** | Writes most of the code: components, pages, tests, from task cards. |
+| **Human owner (Olusanya)** | Sets priorities, merges, carries questions to Marvin. |
+| **Marvin Percival** | Approves facts and claims, hosting, domain, version choices. |
+
+## 3. Decisions
+
+**Made (5 December 2026, by the human owner):**
+1. **Next.js 16.** The imported starter's version is kept.
+2. **Hosting: Vercel, for now.** Domain and redirects are still to be decided.
+3. **Words come from the existing FORAY website, without drift.** Each piece of text is copied verbatim with its source page and capture date. Any change of wording needs Marvin's approval. Where the existing pages contradict each other (for example wire version or field names), the contradiction goes to `content/GAPS.md` and Marvin settles it before we publish either wording. The lead agent acts as product manager, product designer and marketer: it decides the order, the structure and which existing words lead, and never invents new claims.
+4. **Dark theme and light theme,** both built from the same tokens, with a switch and respect for the visitor's system setting.
+
+**Still open:**
+5. Domain, and whether old URLs need redirects.
+6. Who approves each claim (Marvin, through the human owner).
+7. Whether a "try it" validator is wanted on the site, and how the rate limit (10 per 60 s per IP) is handled.
+8. Which pages are in the first launch and which wait.
+
+## 4. Sitemap (41 pages plus system routes)
+
+**Home (1):** `/`
+
+**Protocol (9):** `/protocol`, `/protocol/how-it-works`, `/protocol/record-format`, `/protocol/anchoring`, `/protocol/verification`, `/protocol/privacy`, `/protocol/what-it-proves`, `/protocol/versions`, `/protocol/specification`
+
+**Docs (10):** `/docs`, `/docs/quickstart`, `/docs/concepts`, `/docs/batched-mode`, `/docs/direct-mode`, `/docs/statuses`, `/docs/errors-and-retries`, `/docs/proof-material`, `/docs/verifying-offline`, `/docs/glossary`
+
+**API reference (7):** `/api`, `/api/anchor`, `/api/anchor-status`, `/api/validate`, `/api/batch-records`, `/api/lanes`, `/api/limits-and-errors`
+
+**Verify (2):** `/verify`, `/verify/walkthrough`
+
+**Use cases (5):** `/use-cases`, `/use-cases/transaction-records`, `/use-cases/audit-trails`, `/use-cases/ai-agent-test-evidence`, `/use-cases/financial-systems`
+
+**Get started and company (7):** `/get-started`, `/security`, `/about`, `/contact`, `/legal/licence`, `/legal/privacy`, `/legal/terms`
+
+**System:** `not-found` (404), `/sitemap.xml`, `/robots.txt`, `/design-system` (internal, noindex).
+
+There is no pricing page: none is published. `/get-started` covers onboarding only.
+
+## 5. Home page: seven sections
+
+1. Hero: one-line claim, two buttons (read the docs, try it).
+2. Facts strip: open protocol, CC BY 4.0 rules, anchored on Kaspa. Only facts Marvin has approved.
+3. How it works: record, fingerprint, anchor, verify, with "proves integrity, not truth".
+4. Use cases: transaction records, audit trails, AI test evidence.
+5. For developers: HTTP examples, the free validator, batched mode.
+6. Verify it yourself: a stranger can check without trusting us.
+7. Get started: call to action and onboarding contact.
+
+## 6. Waves
+
+| Wave | What | Done when |
+|---|---|---|
+| 0 | Open decisions in section 3 (items 5 to 8) | Written in `DECISIONS.md`, approved |
+| 1 | Foundation: merge the starter import, replace `CLAUDE.md` with our rules, remove the starter author's details, CI (lint, typecheck, build, link check) | CI green on main |
+| 2 | Design spec and tokens (colour, type, spacing, grid, borders), then the component library | `/design-system` shows every component; no hard-coded colours anywhere |
+| 3 | Layout shell: header with menus, footer, doc layout with sidebar and table of contents, API layout with code panels, page templates (doc, API, use case, legal) | Every template renders with sample content at 375, 768 and 1440 px |
+| 4 | Home page, built to the design spec | Matches the spec at three widths |
+| 5 | Content in batches: protocol, docs, API, verify, use cases, company and legal | Every claim sourced and approved; gaps tracked |
+| 6 | Interactive parts: code tabs, copy buttons, search, optional validator | Works with keyboard; no anchor calls |
+| 7 | Hardening: accessibility, performance, SEO (sitemap, metadata, social cards), e2e tests, visual baselines | Gates in section 8 pass |
+| 8 | Launch: deploy, domain, redirects, monitoring | Marvin's go |
+
+## 7. Task cards (first ten)
+
+| ID | Task | Owner | Reviewer |
+|---|---|---|---|
+| T-01 | Decisions record | Lead | Human |
+| T-02 | Design spec and tokens | Lead | Human |
+| T-03 | Replace `CLAUDE.md`, clean starter files | Builder | Lead |
+| T-04 | CI: lint, typecheck, build, link check | Builder | Lead |
+| T-05 | Content model: typed files, source tag on every claim, `GAPS.md` | Lead | Builder |
+| T-06 | Layout shell: header, footer, menus | Builder | Lead |
+| T-07 | Component library (buttons, cards, code block, tabs, callouts, tables) | Builder | Lead |
+| T-08 | Page templates (doc, API, use case, legal) | Builder | Lead |
+| T-09 | Home page, seven sections | Builder | Lead |
+| T-10 | Route test: every sitemap entry exists, no orphan or broken links | Builder | Lead |
+
+Each later page batch gets its own cards from the lead.
+
+## 8. Quality gates (every pull request)
+
+- Lint, typecheck and build pass. Tests are written first and pass.
+- Colours, spacing and type come from tokens only.
+- No outside names, links or copied material. No placeholder text visible on a live page.
+- Every factual claim has a source tag and has been approved. A check compares each quoted string with the stored source text, so wording cannot drift.
+- Keyboard use and contrast meet WCAG AA. Checked at 375 px and 1440 px.
+- Visual baselines for each page at 375, 768 and 1440 px, in both themes; a change needs a stated reason.
+- Performance budget set in T-04 and tracked.
+- The description says what changed, why, and how it was checked.
+
+## 9. Risks
+
+- Content depends on Marvin's approval and on the existing site's wording being consistent and could stall pages. Mitigation: build templates and the home page first.
+- The 10 per 60 s rate limit makes a live validator on the site fragile. Mitigation: optional, behind a decision.
+- Two agents editing the same files. Mitigation: task cards own files; one branch per task; the lead sequences merges.
+- "Pixel perfect" needs a fixed target. Mitigation: the design spec and visual baselines are the target.
