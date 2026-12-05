@@ -35,3 +35,5 @@
 .page-body p { white-space: pre-line; }
 .page-body { min-width: 0; }
 .page-toc, .page-body h2, .page-body p { overflow-wrap: anywhere; }
+.page-downloads { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.page-downloads ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); }

@@ -4,6 +4,7 @@ import { navigation, routes } from "@/content/nav";
 import { loadPage } from "@/content/loader";
 import type { ContentItem } from "@/content/types";
 import { ui } from "@/content/ui";
+import { downloads } from "@/content/downloads";
 import { Card } from "./Card";
 import { CodeBlock } from "./CodeBlock";
 import { Table } from "./Table";
@@ -27,13 +28,18 @@ function BodyItem({ item, caption }: { item: ContentItem; caption: string }) {
   }
 }
 
-function Body({ items }: { items: readonly ContentItem[] }) {
+function Body({ items, route }: { items: readonly ContentItem[]; route: string }) {
   const unbuilt = items.every((item) => item.status === "placeholder");
   // Each table is captioned with the heading above it.
   const captions = items.map((_, index) => items.slice(0, index + 1).reverse().find((item) => item.kind === "heading")?.text ?? "");
   return <div className="page-body">
     {items.map((item, index) => <BodyItem key={item.id} item={item} caption={captions[index]} />)}
     {unbuilt && <p className="hint">{ui.notBuilt}</p>}
+    {(downloads[route] ?? []).map((group) => <section key={group.heading} className="page-downloads">
+      <h2>{group.heading}</h2>
+      <p>{group.intro}</p>
+      <ul>{group.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+    </section>)}
   </div>;
 }
 
@@ -79,18 +85,18 @@ export function RoutePage({ route }: { route: string }) {
   const band = <Band title={meta.label} />;
   switch (meta.template) {
     case "article":
-      return <main id="main">{band}<Frame className="page-article"><Body items={items} /><Contents items={items} /></Frame></main>;
+      return <main id="main">{band}<Frame className="page-article"><Body items={items} route={route} /><Contents items={items} /></Frame></main>;
     case "reference":
-      return <main id="main">{band}<Frame className="page-reference"><SectionNav route={route} /><Body items={items} /><Contents items={items} /></Frame></main>;
+      return <main id="main">{band}<Frame className="page-reference"><SectionNav route={route} /><Body items={items} route={route} /><Contents items={items} /></Frame></main>;
     case "example":
       return items.some((item) => item.kind === "code")
-        ? <main id="main">{band}<Frame className="page-article"><Body items={items} /><Contents items={items} /></Frame></main>
-        : <main id="main">{band}<Frame className="page-example"><Body items={items} />
+        ? <main id="main">{band}<Frame className="page-article"><Body items={items} route={route} /><Contents items={items} /></Frame></main>
+        : <main id="main">{band}<Frame className="page-example"><Body items={items} route={route} />
           <aside className="page-record"><p>{ui.recordLabel}</p><pre><code>{ui.recordPlaceholder}</code></pre></aside></Frame></main>;
     case "index":
       return <main id="main">{band}<Children route={route} /></main>;
     case "legal":
-      return <main id="main">{band}<Frame className="page-legal"><Body items={items} /></Frame></main>;
+      return <main id="main">{band}<Frame className="page-legal"><Body items={items} route={route} /></Frame></main>;
     case "home":
       throw new Error("The home page has its own layout, see app/page.tsx");
   }

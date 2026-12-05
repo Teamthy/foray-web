@@ -17,6 +17,7 @@ export const metadata: Metadata = { title: "FORAY: business records that prove t
 
 type IconName = keyof typeof homeIcons;
 const chips: [string, IconName][] = [["chip-1", "spec"], ["chip-2", "licence"], ["chip-3", "chain"], ["chip-4", "validator"], ["chip-5", "schema"], ["chip-6", "lock"]];
+const startPages = ["/companion", "/trust-model", "/proofs"];
 const steps: IconName[] = ["record", "fingerprint", "anchor", "lock", "check", "diff"];
 const cases: IconName[] = ["audit", "systems", "agent", "sector"];
 const tilePaths = [
@@ -52,6 +53,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <HomeSection id="problem" labelledBy="prob-title" variant="grid">
+        <HomeHead label={h("prob-label")} id="prob-title" title={h("prob-title")}><p className="home-sub">{h("prob-sub")}</p></HomeHead>
+        <HomeGrid columns={2}>
+          {[1, 2, 3, 4].map((n) => <div className="home-cell" key={n}><h3>{h(`prob-${n}-title`)}</h3><p>{h(`prob-${n}`)}</p></div>)}
+        </HomeGrid>
+      </HomeSection>
+
       <HomeSection id="how" labelledBy="how-title" variant="grid">
         <HomeHead label={h("how-label")} id="how-title" title={h("how-title")} />
         <FlowDiagram />
@@ -60,6 +68,15 @@ export default function HomePage() {
             <h3><HomeIcon name={icon} />{h(`how-${i + 1}-title`)}</h3>
             <p>{h(`how-${i + 1}`)}</p>
           </div>)}
+        </HomeGrid>
+      </HomeSection>
+
+      <HomeSection id="where" labelledBy="start-title" variant="grid">
+        <HomeHead label={h("start-label")} id="start-title" title={h("start-title")} />
+        <HomeGrid columns={3}>
+          {startPages.map((href, i) => <Link className="home-cell home-link" href={href} key={href}>
+            <h3>{h(`start-${i + 1}-title`)}<ArrowUpRightIcon /></h3><p>{h(`start-${i + 1}`)}</p>
+          </Link>)}
         </HomeGrid>
       </HomeSection>
 
@@ -91,10 +108,17 @@ export default function HomePage() {
         </div>
       </HomeSection>
 
+      <HomeSection id="why" labelledBy="why-title" variant="grid">
+        <HomeHead label={h("why-label")} id="why-title" title={h("why-title")} />
+        <HomeGrid columns={3}>
+          {[1, 2, 3].map((n) => <div className="home-cell" key={n}><h3>{h(`why-${n}-title`)}</h3><p>{h(`why-${n}`)}</p></div>)}
+        </HomeGrid>
+      </HomeSection>
+
       <HomeSection id="proof" labelledBy="proof-title" variant="grid">
         <HomeHead label={h("proof-label")} id="proof-title" title={h("proof-title")} />
         <HomeGrid columns={3}>
-          {[1, 2, 3, 4, 5, 6].map((n) => <figure className="home-cell home-quote" key={n}>
+          {[1, 2, 6].map((n) => <figure className="home-cell home-quote" key={n}>
             <span className="home-quote__marks">{h(`proof-${n}-by`)}</span>
             <blockquote>{h(`proof-${n}`)}</blockquote>
             <figcaption><span className="home-quote__avatar" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M6 38a14 14 0 0 1 28 0z" /></svg></span><span><strong>{homeUi.proofPerson.name}</strong><small>{homeUi.proofPerson.role}</small></span></figcaption>

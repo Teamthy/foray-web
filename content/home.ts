@@ -27,6 +27,19 @@ export const homeItems: readonly ContentItem[] = [
   draft("chip-6", "label", "Records stay with you"),
 
   // How it works
+  // The problem
+  draft("prob-label", "label", "The problem"),
+  draft("prob-title", "heading", "Evidence you can't take outside the building"),
+  draft("prob-sub", "paragraph", "Audits cost a lot, and the hard part never changes. You must prove to someone who does not trust your systems that a transaction happened the way your records say."),
+  draft("prob-1-title", "heading", "Fragmented records"),
+  draft("prob-1", "paragraph", "Contracts sit in one system, calculations in spreadsheets, payments in another. Anyone checking the full picture has to rebuild it by hand."),
+  draft("prob-2-title", "heading", "Records that can be revised"),
+  draft("prob-2", "paragraph", "Audit logs often live in the same databases as the transactions, under the same administrators. The people best placed to commit fraud can also edit the evidence."),
+  draft("prob-3-title", "heading", "Late detection"),
+  draft("prob-3", "paragraph", "Problems surface months or years later, at the next audit. By then the record may have moved, been archived or quietly changed."),
+  draft("prob-4-title", "heading", "Privacy against transparency"),
+  draft("prob-4", "paragraph", "Full transparency exposes business secrets. Full privacy prevents checking. Most systems pick one and give up the other."),
+
   draft("how-label", "label", "How FORAY works"),
   draft("how-title", "heading", "From a business event to evidence anyone can check"),
   draft("how-1-title", "heading", "Write the record"),
@@ -53,6 +66,26 @@ export const homeItems: readonly ContentItem[] = [
   draft("who-3", "paragraph", "Software agents now make commitments that matter. FORAY records who committed to what, and when."),
   draft("who-4-title", "heading", "Speak your sector's language"),
   draft("who-4", "paragraph", "Guides for defense contractors, financial services, manufacturing and energy.", "/guides"),
+
+  // Where to start
+  draft("start-label", "label", "Where to start"),
+  draft("start-title", "heading", "Three pages tell the story"),
+  draft("start-1-title", "heading", "The plain-English companion"),
+  draft("start-1", "paragraph", "The front door. What FORAY is, why it exists and what it means for you.", "/companion"),
+  draft("start-2-title", "heading", "The trust model"),
+  draft("start-2", "paragraph", "Exactly what a FORAY proof covers, and where its job ends.", "/trust-model"),
+  draft("start-3-title", "heading", "The proofs"),
+  draft("start-3", "paragraph", "A real record, checked from start to finish.", "/proofs"),
+
+  // Why
+  draft("why-label", "label", "Why it is built this way"),
+  draft("why-title", "heading", "A protocol, anchored in public"),
+  draft("why-1-title", "heading", "Why a protocol, not a product"),
+  draft("why-1", "paragraph", "Evidence is only useful if anyone can check it at any time, without trusting the system or the company behind it. A product's evidence dies with its vendor. A protocol's evidence survives, because the rules for making and checking records are public. DUNIN7 publishes the rules and the tools. Systems that create records follow them."),
+  draft("why-2-title", "heading", "Adopted by demand"),
+  draft("why-2", "paragraph", "DUNIN7 does not plug FORAY into each business system one vendor at a time. A company writes the requirement into its purchasing or renewal terms, and the vendor follows the published rules to meet it. A requirement only works when anyone can check it. That is why the rules are public."),
+  draft("why-3-title", "heading", "Why Kaspa first"),
+  draft("why-3", "paragraph", "Each public entry comes from a record's fingerprint and reveals nothing about the record. FORAY writes the entry to Kaspa, a public blockchain chosen because entries are fast and cheap enough to record business as it happens. Kaspa is the first home for these entries, not the only one the design allows."),
 
   // Worked examples
   draft("ex-label", "label", "Worked examples"),

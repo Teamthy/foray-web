@@ -91,3 +91,9 @@ Still open, and not mine to close:
 
 - components/FlowDiagram.tsx in "How FORAY works": event, record, fingerprint, public entry, and the changed copy that ends in No match.
 - Labels in homeUi.flow, drafts for Marvin. Stacks on phones. Boxes reveal in order.
+
+## Old-site gaps closed (T-16)
+
+- Home: new sections The problem, Where to start, and Why it is built this way (protocol, demand, Why Kaspa first). Proof cards cut to three to avoid repeats.
+- /proofs links the proof material downloads. /specification links the Batch Anchoring Amendment and the 4.1 spec. /trust-model links the 4.1-era page. All on foray.dunin7.com, each checked to return 200.
+- All new copy is draft for Marvin.

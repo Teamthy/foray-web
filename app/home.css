@@ -282,3 +282,6 @@
   .flow__row--change > li:first-child::before { left: 50%; top: calc(-1 * var(--space-5)); width: 0; height: var(--space-5); border-top: 0; border-left: var(--ui-line) dashed var(--bad); }
   .flow__row--change > .flow__verdict::before { border-top-style: dashed; border-top-color: var(--bad); }
 }
+.home-link { text-decoration: none; transition: background-color var(--motion-duration) var(--motion-ease); }
+.home-link h3 { display: flex; justify-content: space-between; gap: var(--space-3); color: var(--text); }
+.home-link:hover, .home-link:focus-visible { background: var(--surface-2); }
