@@ -2,124 +2,120 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ButtonLink";
 import { HomeGrid, HomeHead, HomeSection } from "@/components/HomeSection";
+import { HomeUseCases } from "@/components/HomeUseCases";
 import { LedgerRules } from "@/components/LedgerRules";
 import { ProductPanel } from "@/components/ProductPanel";
 import { Accordion } from "@/components/Accordion";
-import { ArrowUpRightIcon, ClockIcon, FragmentsIcon, PlusIcon, PrivacyIcon, RevisedIcon } from "@/components/icons";
+import { ArrowUpRightIcon, HomeIcon, PlusIcon, tileMarks, type homeIcons } from "@/components/icons";
 import { h } from "@/content/home";
-import { faq, faqApproved, faqEnabled } from "@/content/faq";
+import { faq } from "@/content/faq";
 import { homeUi } from "@/content/ui";
 import { routes, tryIt } from "@/content/nav";
 
-export const metadata: Metadata = { title: "FORAY: tamper-evident transaction evidence" };
+export const metadata: Metadata = { title: "FORAY: business records that prove themselves" };
 
-const problems = [
-  { id: "p1", icon: <FragmentsIcon /> },
-  { id: "p2", icon: <RevisedIcon /> },
-  { id: "p3", icon: <ClockIcon /> },
-  { id: "p4", icon: <PrivacyIcon /> },
+type IconName = keyof typeof homeIcons;
+const chips: [string, IconName][] = [["chip-1", "spec"], ["chip-2", "licence"], ["chip-3", "chain"], ["chip-4", "validator"], ["chip-5", "schema"], ["chip-6", "lock"]];
+const steps: IconName[] = ["record", "fingerprint", "anchor", "lock", "check", "diff"];
+const cases: IconName[] = ["audit", "systems", "agent", "sector"];
+const tilePaths = [
+  "/examples/cash-sale", "/examples/depreciation", "/examples/batch-payment", "/examples/auto-loan", "/examples/energy-p-p-a",
+  "/examples/fx-spot", "/examples/manufacturing", "/examples/overnight-repo", "/examples/salesforce-opportunity", "/examples/payroll", "/examples/governance-agent-activity",
+  "/guides/defense-contractors", "/guides/financial-services", "/guides/manufacturing-supply-chain", "/guides/energy", "/proofs",
 ];
-const diagram = ["d1", "d2", "d3", "d4", "d5", "d6"];
-const startLinks = ["/companion", "/trust-model", "/proofs", "/guides", "/about"];
+const tileRows = [tilePaths.slice(0, 5), tilePaths.slice(5, 11), tilePaths.slice(11)];
 
-// The headline is one sentence. The last clause sits in a dashed box, as a visual accent only.
-function HeroTitle() {
-  const title = h("hero-title");
-  const cut = title.indexOf("—");
-  return <h1 id="hero-title" className="home-hero-title">{title.slice(0, cut)}<span className="home-boxed">{title.slice(cut)}</span></h1>;
+function Chip({ id, icon }: { id: string; icon: IconName }) {
+  return <li><HomeIcon name={icon} />{h(id)}</li>;
 }
 
 export default function HomePage() {
+  let tile = 0;
   return (
     <main id="main" className="home">
       <HomeSection id="hero" labelledBy="hero-title" variant="hero" ledger={<LedgerRules />}>
-        <p className="home-pill"><PlusIcon />{h("eyebrow")}</p>
-        <HeroTitle />
-        <p className="home-sub">{h("hero-1")}</p>
+        <p className="home-pill"><PlusIcon />{h("pill")}</p>
+        <h1 id="hero-title" className="home-hero-title">{h("hero-title-1")} <span className="home-boxed">{h("hero-title-2")}</span></h1>
+        <p className="home-sub">{h("hero-sub")}</p>
         <div className="home-actions">
-          <ButtonLink href="/companion">{homeUi.readCompanion}<ArrowUpRightIcon /></ButtonLink>
-          <ButtonLink href={tryIt.url} variant="secondary">{homeUi.tryIt}</ButtonLink>
+          <ButtonLink href={tryIt.url}>{homeUi.tryIt}<ArrowUpRightIcon /></ButtonLink>
+          <ButtonLink href="/companion" variant="secondary">{homeUi.readCompanion}</ButtonLink>
         </div>
       </HomeSection>
 
-      <div className="home-strip"><div className="container home-strip__inner">
-        <p className="home-sub">{h("hero-2")}</p>
-        <p className="home-sub">{h("hero-3")}</p>
-        <ul className="home-strip__links">
-          {startLinks.map((path) => <li key={path}><Link href={path}>{routes[path].label}</Link></li>)}
-        </ul>
-      </div></div>
+      <section className="home-strip" aria-label={homeUi.marquee}>
+        <div className="home-strip__row"><p>{h("strip")}</p></div>
+        <div className="home-strip__row home-marquee">
+          <ul className="home-marquee__track">{chips.map(([id, icon]) => <Chip key={id} id={id} icon={icon} />)}</ul>
+          <ul className="home-marquee__track" aria-hidden="true">{chips.map(([id, icon]) => <Chip key={id} id={id} icon={icon} />)}</ul>
+        </div>
+      </section>
 
-      <HomeSection id="problem" labelledBy="problem-title">
-        <HomeHead label={h("problem-label")} id="problem-title" title={h("problem-title")}><p className="home-sub">{h("problem-lead")}</p></HomeHead>
+      <HomeSection id="how" labelledBy="how-title" variant="grid">
+        <HomeHead label={h("how-label")} id="how-title" title={h("how-title")} />
         <HomeGrid columns={2}>
-          {problems.map(({ id, icon }) => <div className="home-cell" key={id}><h3>{icon}{h(`${id}-title`)}</h3><p>{h(id)}</p></div>)}
-        </HomeGrid>
-      </HomeSection>
-
-      <HomeSection id="solution" labelledBy="solution-title">
-        <HomeHead label={h("solution-label")} id="solution-title" title={h("solution-title")}><p className="home-sub">{h("solution")}</p></HomeHead>
-        <HomeGrid columns={3}>
-          {diagram.map((id, index) => <div className={`home-cell${id === "d6" ? " home-cell--dashed" : ""}`} key={id}>
-            <span className="home-step" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <h3>{h(id)}</h3><p>{h(`${id}s`)}</p>
+          {steps.map((icon, i) => <div className="home-cell" key={icon}>
+            <h3><HomeIcon name={icon} />{h(`how-${i + 1}-title`)}</h3>
+            <p>{h(`how-${i + 1}`)}</p>
           </div>)}
         </HomeGrid>
-        <HomeHead label={h("start-label")} id="start-title" title={h("start-title")}><p className="home-sub">{h("start")}</p></HomeHead>
-      </HomeSection>
-
-      <HomeSection id="protocol" labelledBy="protocol-title">
-        <div className="home-split">
-          <HomeHead id="protocol-title" title={h("protocol-title")} align="start"><div className="home-copy"><p>{h("protocol-1")}</p></div></HomeHead>
-          <div className="home-panel">
-            <h3>{h("require")}</h3>
-            <h3>{h("demand-title")}</h3>
-            <p>{h("demand")}</p>
-          </div>
-        </div>
-      </HomeSection>
-
-      <HomeSection id="anchor" labelledBy="anchor-title">
-        <HomeHead id="anchor-title" title={h("anchor-title")} />
-        <HomeGrid columns={3}>
-          {["anchor-1", "anchor-2", "anchor-3"].map((id) => <div className="home-cell" key={id}><p>{h(id)}</p></div>)}
-        </HomeGrid>
-      </HomeSection>
-
-      <HomeSection id="kaspa" labelledBy="kaspa-title">
-        <div className="home-split">
-          <HomeHead id="kaspa-title" title={h("kaspa-title")} align="start"><div className="home-copy"><p>{h("kaspa-1")}</p></div></HomeHead>
-          <div className="home-panel"><p>{h("kaspa-2")}</p></div>
-        </div>
       </HomeSection>
 
       <HomeSection id="who" labelledBy="who-title">
-        <HomeHead label={h("who-label")} id="who-title" title={h("who-title")} />
-        <div className="home-showcase">
-          <ol className="home-audiences">
-            {["who-1", "who-2", "who-3"].map((id, i) => <li key={id}><h3>{homeUi.who[i]}</h3><p>{h(id)}</p></li>)}
-          </ol>
-          <ProductPanel only={[0]} />
+        <div className="home-wide">
+          <HomeHead label={h("who-label")} id="who-title" title={h("who-title")} align="start" />
+          <div className="home-showcase">
+            <HomeUseCases items={cases.map((icon, i) => ({ title: h(`who-${i + 1}-title`), body: h(`who-${i + 1}`), icon: <HomeIcon name={icon} /> }))} />
+            <div className="home-stage">
+              <div className="home-window">
+                <nav className="home-window__nav" aria-hidden="true">
+                  <span className="home-window__brand">foray</span>
+                  {homeUi.windowNav.map((label, i) => <span key={label} className={i === 0 ? "is-active" : undefined}>{label}</span>)}
+                </nav>
+                <div className="home-window__main"><ProductPanel only={[0]} /></div>
+              </div>
+            </div>
+          </div>
         </div>
       </HomeSection>
 
-      <HomeSection id="real" labelledBy="real-title">
-        <HomeHead label={h("real-label")} id="real-title" title={h("real-title")}><p className="home-sub">{h("real")}</p></HomeHead>
-        <div className="home-actions"><ButtonLink href="/proofs">{h("real-link")}</ButtonLink></div>
+      <HomeSection id="examples" labelledBy="ex-title">
+        <div className="home-split">
+          <HomeHead label={h("ex-label")} id="ex-title" title={h("ex-title")} align="start">
+            <p className="home-sub">{h("ex-sub")}</p>
+            <div className="home-actions home-actions--start"><ButtonLink href="/examples">{h("ex-cta")}</ButtonLink></div>
+          </HomeHead>
+          <nav className="home-tiles" aria-label={homeUi.examplesLabel}>
+            {tileRows.map((row, r) => <div className="home-tiles__row" key={r}>
+              {row.map((path) => <Link key={path} href={path} className="home-tile" aria-label={routes[path].label} title={routes[path].label}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{tileMarks[tile++ % tileMarks.length]}</svg>
+              </Link>)}
+            </div>)}
+          </nav>
+        </div>
       </HomeSection>
 
-      {faqEnabled ? (
-        <HomeSection id="faq" labelledBy="faq-title">
-          <div className="home-faq">
-            <HomeHead id="faq-title" title={homeUi.faqTitle} align="start">{!faqApproved ? <p className="home-faq__note">{homeUi.faqNote}</p> : null}</HomeHead>
-            <div className="home-question"><Accordion items={faq.map((entry) => ({ question: entry.question, answer: entry.answer.map((text) => <p key={text}>{text}</p>) }))} /></div>
-          </div>
-        </HomeSection>
-      ) : null}
+      <HomeSection id="proof" labelledBy="proof-title" variant="grid">
+        <HomeHead label={h("proof-label")} id="proof-title" title={h("proof-title")} />
+        <HomeGrid columns={3}>
+          {[1, 2, 3, 4, 5, 6].map((n) => <figure className="home-cell home-quote" key={n}>
+            <span className="home-quote__marks" aria-hidden="true">{"■■■■■"}</span>
+            <blockquote>{h(`proof-${n}`)}</blockquote>
+            <figcaption><span className="home-quote__avatar" aria-hidden="true">F</span><span><strong>{h(`proof-${n}-by`)}</strong><small>FORAY</small></span></figcaption>
+          </figure>)}
+        </HomeGrid>
+      </HomeSection>
 
-      <HomeSection id="start" labelledBy="start-cta" variant="cta" ledger={<LedgerRules />}>
-        <h2 id="start-cta">{homeUi.tryIt}</h2>
-        <p className="home-sub">{h("hero-try")}</p>
+      <HomeSection id="faq" labelledBy="faq-title">
+        <div className="home-faq">
+          <HomeHead label={h("faq-label")} id="faq-title" title={h("faq-title")} align="start" />
+          <div className="home-question"><Accordion items={faq.map((entry) => ({ question: entry.question, answer: entry.answer.map((text) => <p key={text}>{text}</p>) }))} /></div>
+        </div>
+      </HomeSection>
+
+      <HomeSection id="start" labelledBy="cta-title" variant="cta" ledger={<LedgerRules />}>
+        <h2 id="cta-title">{h("cta-title")}</h2>
+        <p className="home-sub">{h("cta-sub")}</p>
         <div className="home-actions"><ButtonLink href={tryIt.url}>{homeUi.tryIt}<ArrowUpRightIcon /></ButtonLink></div>
       </HomeSection>
     </main>

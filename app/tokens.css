@@ -23,8 +23,9 @@
   --on-accent: #ffffff;
   --ok: #15803d;
   --bad: #b91c1c;
-  --rule-soft: color-mix(in srgb, var(--accent) 18%, transparent);
-  --rule-strong: color-mix(in srgb, var(--accent) 40%, transparent);
+  --signal: #15803d;
+  --rule-soft: color-mix(in srgb, var(--signal) 18%, transparent);
+  --rule-strong: color-mix(in srgb, var(--signal) 40%, transparent);
   color-scheme: light;
 
   /* Old starter names, kept so the starter pages still build. Remove in T-06 to T-08. */
@@ -151,9 +152,14 @@
   --home-pad-y: 6rem;
   --home-pad-y-phone: 4rem;
   --home-cell-pad: 2rem;
-  --home-title-weight: 300;
-  --home-hero-title: clamp(2.25rem, 1.4rem + 3vw, 4rem);
-  --home-h2: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
+  --home-title-weight: 400;
+  --home-hero-title: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
+  --home-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.625rem);
+  --home-button-radius: 0.125rem;
+  --home-tile: 5rem;
+  --home-tile-radius: 0.5rem;
+  --home-marquee-speed: 40s;
+  --home-body: 0.9375rem;
   --home-pill-pad-y: 0.5rem;
   --home-pill-pad-x: 1rem;
   --home-icon-box: 2.25rem;
@@ -164,34 +170,36 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #040505;
-  --surface: #0a0c0c;
-  --surface-2: #101312;
-  --line: #2c3230;
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #121212;
+  --line: #2a2a2a;
   --line-strong: #6b7280;
   --text: #eceef1;
   --text-muted: #a3a9b3;
   --text-faint: #8a909b;
   --accent: #5eead4;
-  --on-accent: #040505;
+  --on-accent: #000000;
   --ok: #4ade80;
+  --signal: #22c55e;
   --bad: #f87171;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #040505;
-    --surface: #0a0c0c;
-    --surface-2: #101312;
-    --line: #2c3230;
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #121212;
+    --line: #2a2a2a;
     --line-strong: #6b7280;
     --text: #eceef1;
     --text-muted: #a3a9b3;
     --text-faint: #8a909b;
     --accent: #5eead4;
-    --on-accent: #040505;
+    --on-accent: #000000;
     --ok: #4ade80;
+  --signal: #22c55e;
     --bad: #f87171;
     color-scheme: dark;
   }

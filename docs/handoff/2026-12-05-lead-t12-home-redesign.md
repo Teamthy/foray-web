@@ -3,29 +3,26 @@
 **Branch:** `feat/t12-home-redesign` · **PR:** none yet · **Task:** home page redesign (owner request)
 
 ## Done
-- Home page rebuilt to match the reference screenshots the owner pasted: dark page, dashed frame with edge markers, fading green ledger rules in the hero and the closing band, a pill label over a light-weight headline with its last clause in a dashed box, a light filled button and a dark outlined one, centred "- LABEL" headings, dashed ruled grids, two-column bands, a rounded panel for the Record check, a two-column FAQ, and a footer with the outline wordmark.
-- Dark is now the default theme (`app/layout.tsx`, `components/ThemeSwitch.tsx`). A stored choice of light or system still works.
-- Dark tokens are darker (`app/tokens.css`). New home tokens are in the same file. Contrast still passes. The pinned dark number in `content/contrast.test.ts` changed from 5.78 to 6.14.
-- Header "Try it" button is now light on dark (inverted), site-wide. Header and footer rules are dashed.
-- The footer now shows the real licence line and information address, quoted from the home source (`content/home.ts`, `content/pages.ts`). The `/licence` body is filled. Its title is still a placeholder.
-- Files: `app/page.tsx`, `app/home.css`, `components/HomeSection.tsx` (HomeSection, HomeHead, HomeGrid), `components/icons.tsx` (new line icons).
-- Checked: `npm run check`, `npm run test` (26 pass), build. Browser at 1900, 768 and 375 px: dark, no sideways scroll, one h1. Looked at the 1900 px hero, the full 1900 px page in two views, and the 375 px hero.
+- Home rebuilt section by section to the owner's reference screenshots: header with mark and light button, hero with pill, two-line headline (second line boxed) and fading green rules, a strip with a moving row of facts, a 2x3 ruled "How FORAY works" grid, "Who relies on it" with a clickable list and a product window (real Record check, labelled Sample), worked-example tiles linking to the 11 examples, 4 guides and proofs, a 3x2 grid of statement cards, a two-column FAQ, a closing band with rules, and a new footer (mark, about line, three columns, outline wordmark, licence row).
+- Copy: the owner asked for short marketing words instead of the full source text. Home items are now `status: "draft"` (new status in `content/types.ts`): rewritten from the source page in each tag, no new facts. `check:source` skips drafts. The licence line and information address stay word-for-word. FAQ answers are short rewrites; `docs/FAQ-DRAFT.md` keeps the exact text. The FAQ now always shows.
+- Dark is the default theme. The theme menu moved from the header to the footer.
+- Ledger green: new `--signal` token (green). `rule-soft` and `rule-strong` now mix `--signal`. The contrast script and its test follow `--signal` (new pinned values 9.84 light, 8.34 dark).
+- Checked: `npm run check`, `npm run test` (26 pass), build. Browser at 1900, 768 and 375 px: dark, one h1, no sideways scroll. Looked at every part of the 1900 px page and the top of the 375 px page.
 
 ## Not checked
-- Light theme on the new home. Real phones.
-- 768 px was measured, not looked at.
+- Light theme. 768 px by eye. Real phones.
 
 ## Next
-- Owner reviews the look against the reference. Likely tweaks: spacing, the footer columns, a proper link-card row for "Where to start".
-- Batch 3 content pages (see `2026-12-05-lead-t11-content-2.md`).
+- Owner compares with the reference and lists tweaks.
+- Batch 3 content pages.
 
 ## Blocked
-- Marvin: approve each claim before launch.
+- Marvin must approve every draft line and FAQ answer before launch.
 
 ## Decisions and doubts
-- Only the hero and the closing band keep a minimum height. The other bands size to their content, as in the reference. This replaces the earlier rule that every home section is one screen tall.
-- Not copied from the reference: its name, logo, customer logos, testimonials, photos and sample dashboard. The repo rule forbids naming or copying outside sites, and the facts rule forbids invented customers or quotes. Those slots hold real FORAY text instead: the start links in the strip, the anchor statements in the three-cell grid, and the Record check in the panel.
-- Fonts and colours are the site's own tokens (Outfit, Inter, teal accent), so this matches the layout and feel, not the reference's exact typeface or green.
+- Not copied from the reference: name, logos, customer logos, testimonials, photos, dashboard numbers. The statement cards are FORAY claims, not customer quotes. The tiles use abstract marks, not brand logos.
+- The wordmark is shown in lower case ("foray") to match the reference look. Screen readers hear "FORAY home". Easy to change back.
+- Only the hero and closing band keep a minimum height.
 
 ## Gaps added to `content/GAPS.md`
-- none (two footer rows removed)
+- none

@@ -1,4 +1,6 @@
-export type Status = "placeholder" | "approved";
+// placeholder: a visible gap. approved: a word-for-word quote of content/source.
+// draft: rewritten from the source for marketing; Marvin approves it before launch.
+export type Status = "placeholder" | "approved" | "draft";
 
 export type SourceTag = {
   page: string;

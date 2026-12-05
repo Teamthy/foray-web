@@ -1,69 +1,93 @@
 import type { ContentItem } from "./types.ts";
 
-// Every item quotes content/source/home.txt word for word (captured 2026-12-05).
-// Words belong to DUNIN7. Marvin approves each claim before the public launch.
-const source = { page: "/", capturedAt: "2026-12-05" };
-const item = (id: string, kind: ContentItem["kind"], text: string): ContentItem => ({ id, kind, text, status: "approved", source });
+// Home page words. The owner asked on 2026-12-05 for short marketing copy in place of the
+// full source text. Each "draft" item is rewritten from the source page in its tag and adds
+// no new fact. Marvin approves every draft before the public launch.
+// "approved" items are word-for-word quotes of content/source/home.txt.
+const at = "2026-12-05";
+const draft = (id: string, kind: ContentItem["kind"], text: string, page = "/"): ContentItem =>
+  ({ id, kind, text, status: "draft", source: { page, capturedAt: at } });
+const quote = (id: string, kind: ContentItem["kind"], text: string): ContentItem =>
+  ({ id, kind, text, status: "approved", source: { page: "/", capturedAt: at } });
 
 export const homeItems: readonly ContentItem[] = [
-  item("eyebrow", "label", "Tamper-evident transaction evidence"),
-  item("hero-title", "heading", "An open protocol for the form of the record — not the system that produces it."),
-  item("hero-1", "paragraph", "FORAY is an open, published way to make business records tamper-evident: provably unchanged from the moment they exist. DUNIN7 publishes the rules and the tools. Systems that create records follow them. People who check records rely on them."),
-  item("hero-2", "paragraph", "Standards like this spread by pull, not push. The parties who need the evidence demand it — nobody has to connect systems one vendor at a time."),
-  item("hero-3", "paragraph", "New to FORAY? The plain-English companion explains what it is, why it exists, and what it means for you."),
-  item("hero-try", "paragraph", "Try it: describe a transaction and see it as a FORAY record, checked by the live validator and, if you choose, anchored on Kaspa."),
-  item("problem-label", "label", "THE PROBLEM"),
-  item("problem-title", "heading", "Transaction evidence you can't take outside the building"),
-  item("problem-lead", "paragraph", "Enterprises spend heavily on audits, and the core difficulty never changes. You must prove — to someone who does not trust your systems — that a transaction happened the way your records say it did."),
-  item("p1-title", "heading", "Fragmented records"),
-  item("p1", "paragraph", "Contracts in one system, calculations in spreadsheets, payments in another. Anyone verifying the full picture must reconstruct it manually, across systems that don't share a format."),
-  item("p2-title", "heading", "Records that can be revised"),
-  item("p2", "paragraph", "Conventional audit logs often live in the same databases as the transactions, under the same administrators. The people best placed to commit fraud are also best placed to adjust the trail that would reveal it."),
-  item("p3-title", "heading", "Late detection"),
-  item("p3", "paragraph", "Problems surface months or years later, at periodic audits. By then the record has often moved systems, gone to archive, or quietly changed — and nobody can prove which version came first."),
-  item("p4-title", "heading", "Privacy against transparency"),
-  item("p4", "paragraph", "Full transparency exposes competitive secrets; full privacy prevents verification. Most systems pick one and give up the other."),
-  item("solution-label", "label", "WHAT FORAY DOES ABOUT IT"),
-  item("solution-title", "heading", "Records that prove themselves"),
-  item("solution", "paragraph", "Every FORAY record gets a fingerprint unique to its exact contents. That fingerprint locks into a public entry on a blockchain nobody can edit. From then on, any change to any copy shows: the changed copy no longer matches the public entry. Your records never leave you, and the public entry reveals nothing about what they say."),
-  item("d1", "label", "An event"),
-  item("d1s", "label", "a payment, a decision"),
-  item("d2", "label", "FORAY record"),
-  item("d2s", "label", "what happened, written down"),
-  item("d3", "label", "Fingerprint"),
-  item("d3s", "label", "unique to these exact bytes"),
-  item("d4", "label", "Public entry"),
-  item("d4s", "label", "a blockchain nobody can edit"),
-  item("d5", "label", "Changed copy"),
-  item("d5s", "label", "one character different"),
-  item("d6", "label", "no match"),
-  item("d6s", "label", "the match breaks — the change shows"),
-  item("start-label", "label", "WHERE TO START"),
-  item("start-title", "heading", "Three pages tell the story"),
-  item("start", "paragraph", "The plain-English companion is the front door: what FORAY is, why it exists, and what it means for you. The trust model says exactly what a FORAY proof covers — and where its job ends. The proofs page shows a real record checked, end to end. And the industry guides speak your sector's language."),
-  item("protocol-title", "heading", "Why a protocol, not a product"),
-  item("protocol-1", "paragraph", "Transaction evidence is only useful if anyone can check it at any time — without trusting the system, or the company, behind it. That rules out a product. A product's evidence dies with its vendor. A protocol's evidence survives, because the rules for making and checking records are public. FORAY therefore defines the form of tamper-evident records: published rules that anyone can implement and anyone can check. DUNIN7 publishes the rules and the tools. Systems that create records follow them. People who check records rely on them."),
-  item("require", "paragraph", "You don't buy FORAY. You require it, or you implement it."),
-  item("demand-title", "heading", "Adopted by demand, not sold by integration"),
-  item("demand", "paragraph", "DUNIN7 does not spread FORAY by plugging it into each business system, vendor by vendor. Customers drive adoption. A company writes the requirement into its purchasing or renewal terms — records in the published FORAY format, anchored — and the vendor follows the published rules to meet it. This is how open standards spread. Nobody buys them; buyers require them of the systems they already use. And a requirement only works when anyone can check it. That is why the rules are public."),
-  item("anchor-title", "heading", "What an anchor proves"),
-  item("anchor-1", "paragraph", "An anchor proves who asserted what, and when. It also proves the assertion has not changed since."),
-  item("anchor-2", "paragraph", "Tamper-evidence changes the economics of lying: a false record must be born false — complete and consistent from the start — and it stays tied to its maker for good. It cannot be quietly revised when questions come."),
-  item("anchor-3", "paragraph", "For evidence whose proof material is held per the custody model, FORAY makes any alteration since anchoring detectable — so the record an auditor examines is provably the record originally produced, or provably not. The trust model states exactly what every FORAY proof covers."),
-  item("who-label", "label", "WHO RELIES ON IT"),
-  item("who-title", "heading", "Enterprise audit today. AI-agent oversight next."),
-  item("who-1", "paragraph", "Auditors and regulators, checking that the records they examine are the records originally made."),
-  item("who-2", "paragraph", "Companies whose systems each describe the same deal differently — FORAY doesn't change the systems. It gives their evidence one common, checkable form, so records from two platforms can be compared the same way."),
-  item("who-3", "paragraph", "And software agents are starting to make commitments that matter. The question is the same — who committed to what, and when, and has the record changed? So is the answer."),
-  item("kaspa-title", "heading", "Why Kaspa first?"),
-  item("kaspa-1", "paragraph", "Each public entry comes from a record's fingerprint, and it reveals nothing about the record. FORAY writes the entry to Kaspa — a public blockchain chosen because entries are fast and cheap enough to record business as it happens. Kaspa is the first home for those entries, not the only one the design allows."),
-  item("kaspa-2", "paragraph", "The evidence layer has to outlive the systems it evidences, and it has to be checkable by parties who trust none of them. That is a protocol's job, not a product's."),
-  item("real-label", "label", "REAL TODAY"),
-  item("real-title", "heading", "Two records you can check right now"),
-  item("real", "paragraph", "Two real records sit anchored on Kaspa right now — one finance, one governance. We publish everything you need to check them. The proofs page shows each one checked, end to end."),
-  item("real-link", "link", "See a record checked →"),
-  item("information-address", "paragraph", "FORAY Information — foray@dunin7.com"),
-  item("licence", "paragraph", "The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved."),
+  // Hero
+  draft("pill", "label", "An open protocol for tamper-evident records"),
+  draft("hero-title-1", "heading", "Business records that"),
+  draft("hero-title-2", "heading", "prove themselves."),
+  draft("hero-sub", "paragraph", "FORAY gives every transaction record a public fingerprint. Change one character in any copy and it shows. Anyone can check it, without trusting you or us."),
+
+  // Strip
+  draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),
+  draft("chip-1", "label", "Published specification", "/specification"),
+  draft("chip-2", "label", "Rules under CC BY 4.0"),
+  draft("chip-3", "label", "Anchored on Kaspa"),
+  draft("chip-4", "label", "Live validator"),
+  draft("chip-5", "label", "Wire 4.3 schema"),
+  draft("chip-6", "label", "Records stay with you"),
+
+  // How it works
+  draft("how-label", "label", "How FORAY works"),
+  draft("how-title", "heading", "From a business event to evidence anyone can check"),
+  draft("how-1-title", "heading", "Write the record"),
+  draft("how-1", "paragraph", "A payment, a contract or a decision becomes a FORAY record, in one published form that people and software can both read.", "/companion"),
+  draft("how-2-title", "heading", "Fingerprint it"),
+  draft("how-2", "paragraph", "The record gets a fingerprint unique to its exact contents. The same bytes always give the same fingerprint."),
+  draft("how-3-title", "heading", "Anchor it in public"),
+  draft("how-3", "paragraph", "The fingerprint locks into a public entry on a blockchain nobody can edit, as business happens."),
+  draft("how-4-title", "heading", "Keep your records private"),
+  draft("how-4", "paragraph", "Your records never leave you. The public entry reveals nothing about what they say."),
+  draft("how-5-title", "heading", "Let anyone check"),
+  draft("how-5", "paragraph", "You, your auditor or a stranger can check a record against its public entry. No trust or permission needed.", "/proofs"),
+  draft("how-6-title", "heading", "See every change"),
+  draft("how-6", "paragraph", "Change one character in any copy and the match breaks. A record cannot be quietly revised or backdated.", "/trust-model"),
+
+  // Who relies on it
+  draft("who-label", "label", "Who relies on it"),
+  draft("who-title", "heading", "Evidence that holds up outside the building."),
+  draft("who-1-title", "heading", "Audit with evidence that holds still"),
+  draft("who-1", "paragraph", "Auditors and regulators check that the records they examine are the records originally made."),
+  draft("who-2-title", "heading", "Compare records across systems"),
+  draft("who-2", "paragraph", "Two platforms describe the same deal differently. FORAY gives their evidence one common, checkable form."),
+  draft("who-3-title", "heading", "Oversee AI agents"),
+  draft("who-3", "paragraph", "Software agents now make commitments that matter. FORAY records who committed to what, and when."),
+  draft("who-4-title", "heading", "Speak your sector's language"),
+  draft("who-4", "paragraph", "Guides for defense contractors, financial services, manufacturing and energy.", "/guides"),
+
+  // Worked examples
+  draft("ex-label", "label", "Worked examples"),
+  draft("ex-title", "heading", "Real business records, in one common form."),
+  draft("ex-sub", "paragraph", "Eleven worked records, from a cash sale to an AI agent's activity. Every one made by the FORAY generator and validated with zero findings.", "/examples"),
+  draft("ex-cta", "link", "Explore examples"),
+
+  // What an anchor proves
+  draft("proof-label", "label", "What an anchor proves"),
+  draft("proof-title", "heading", "Proof you can check, not promises you trust"),
+  draft("proof-1", "paragraph", "An anchor proves who asserted what, and when. And that it has not changed since."),
+  draft("proof-1-by", "label", "The anchor"),
+  draft("proof-2", "paragraph", "A false record must be born false, complete from the start. It stays tied to its maker for good."),
+  draft("proof-2-by", "label", "The economics of lying"),
+  draft("proof-3", "paragraph", "A product's evidence dies with its vendor. A protocol's evidence survives, because the rules are public."),
+  draft("proof-3-by", "label", "Why a protocol"),
+  draft("proof-4", "paragraph", "You don't buy FORAY. You require it, or you implement it."),
+  draft("proof-4-by", "label", "How it spreads"),
+  draft("proof-5", "paragraph", "Entries go to Kaspa, fast and cheap enough to record business as it happens. The first home, not the only one."),
+  draft("proof-5-by", "label", "Why Kaspa first"),
+  draft("proof-6", "paragraph", "Two real records sit anchored on Kaspa right now. One finance, one governance. Check them yourself."),
+  draft("proof-6-by", "label", "Real today"),
+
+  // FAQ
+  draft("faq-label", "label", "FAQs"),
+  draft("faq-title", "heading", "Questions about FORAY?"),
+
+  // Closing call to action
+  draft("cta-title", "heading", "Ready to make your records prove themselves?"),
+  draft("cta-sub", "paragraph", "Describe a transaction and see it as a FORAY record, checked by the live validator."),
+
+  // Footer
+  draft("footer-about", "paragraph", "An open protocol for tamper-evident transaction evidence. DUNIN7 publishes the rules and the tools."),
+  quote("information-address", "paragraph", "FORAY Information — foray@dunin7.com"),
+  quote("licence", "paragraph", "The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved."),
 ];
 
 const byId = new Map(homeItems.map((entry) => [entry.id, entry.text]));

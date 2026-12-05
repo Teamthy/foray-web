@@ -21,10 +21,14 @@ export const ui = {
 } as const;
 
 export const homeUi = {
-  readCompanion: "Read the companion",
   tryIt: "Try it",
-  faqTitle: "Questions",
-  faqNote: "Preview. These answers are not published until they are approved.",
-  who: ["Auditors and regulators", "Companies whose systems differ", "Software agents"],
-  recordSampleNote: "Sample",
+  readCompanion: "Read the companion",
+  windowNav: ["Records", "Anchors", "Proofs", "Validator", "Settings"],
+  windowTitle: "Record check",
+  marquee: "Facts about FORAY",
+  examplesLabel: "Worked examples and guides",
+  themeLabel: "Theme",
+  footerColumns: ["Understand", "Standard", "Build"],
+  copyright: "© DUNIN7",
+  contact: "Contact",
 } as const;

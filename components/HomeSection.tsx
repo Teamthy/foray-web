@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type Props = {
   id: string;
   labelledBy?: string;
-  variant?: "hero" | "cta" | "default";
+  variant?: "hero" | "cta" | "grid" | "default";
   ledger?: ReactNode;
   children: ReactNode;
 };

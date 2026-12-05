@@ -26,7 +26,7 @@ function validateItem(item: ContentItem) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date, `Invalid capture date: ${item.id}`);
   if (item.status === "placeholder") assert.match(item.text, /^\[[^\[\]\n]+\]$/);
   else {
-    assert.equal(item.status, "approved");
+    assert.ok(item.status === "approved" || item.status === "draft");
     assert.ok(item.text.trim());
     assert.doesNotMatch(item.text, /[\[\]]/);
   }
