@@ -100,7 +100,7 @@ The footer carries the licence statement and the information address, verbatim.
 | T-05 | Content model: typed files, source tag on every claim, `GAPS.md`. Verbatim site text is not committed until the owner approves it; use `[BRACKET]` placeholders | Builder | Lead |
 | T-06 | Layout shell: header, footer, menus | Builder | Lead |
 | T-07 | Component library (buttons, cards, code block, tabs, callouts, tables) | Builder | Lead |
-| T-08 | Page templates (doc, API, use case, legal) | Builder | Lead |
+| T-08 | The six page templates in the design spec (home, article, reference, example, index, legal). Done only when `components/StubPage.tsx` is deleted, no file imports it, and a test fails if it comes back | Builder | Lead |
 | T-09 | Home page, seven sections | Builder | Lead |
 | T-10 | Route test: every sitemap entry exists, no orphan or broken links | Builder | Lead |
 
