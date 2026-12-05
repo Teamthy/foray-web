@@ -26,3 +26,20 @@
 
 ## Gaps added to `content/GAPS.md`
 - none
+
+## Later the same day
+
+Done:
+- The theme control is one icon button in the header. A tap switches light and dark. The dropdown and the "system" choice are gone.
+- Content pages no longer show a breadcrumb.
+- On phones the hero lines and the example tiles run edge to edge.
+- The who section shows one sample invoice card (components/RecordCard.tsx) in place of the record check form. Every value is labelled Sample. The fingerprint is the real SHA-256 of the sample fields.
+- The owner asked for every page to be rewritten as short, edited copy. Batch 1 is done in content/rewrite.ts: Companion, Trust model, Proofs, About and Glossary. Hashes and the contact line stay as approved quotes. All other items are drafts for Marvin.
+- nav.test now treats a page as built when it has no placeholders.
+
+Next:
+- Rewrite the batch 2 pages (docs, implementers, specification, guides, examples). They live on feat/t11-content-2, so that branch should merge first, or this branch should take it in.
+- Then the six remaining docs pages and the two long spec pages.
+
+Blocked:
+- Marvin must approve all draft copy before launch.
