@@ -1,5 +1,6 @@
 import type { PageContent } from "./types.ts";
 import { homeItems } from "./home.ts";
+import { pageText } from "./page-text.ts";
 
 // Replace these placeholders with approved verbatim text once reuse is authorised.
 // The licence statement comes from the current site's footer, on the home page.
@@ -16,11 +17,11 @@ export const pages: Readonly<Record<string, PageContent>> = {
     ...homeItems,
     { id: "information-address", kind: "paragraph", text: "[INFORMATION ADDRESS]", status: "placeholder", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
-  "/companion": placeholders("/companion"),
-  "/trust-model": placeholders("/trust-model"),
-  "/proofs": placeholders("/proofs"),
-  "/about": placeholders("/about"),
-  "/glossary": placeholders("/glossary"),
+  "/companion": pageText["/companion"],
+  "/trust-model": pageText["/trust-model"],
+  "/proofs": pageText["/proofs"],
+  "/about": pageText["/about"],
+  "/glossary": pageText["/glossary"],
   "/specification": placeholders("/specification"),
   "/specs/custody-model": placeholders("/specs/custody-model"),
   "/specs/verifier": placeholders("/specs/verifier"),

@@ -5,16 +5,6 @@ The owner approved committing the site text on 2026-12-05 (`content/source/`). T
 | Route | Item ID | Placeholder |
 | --- | --- | --- |
 | `/` | `information-address` | `[INFORMATION ADDRESS]` |
-| `/companion` | `title` | `[TITLE]` |
-| `/companion` | `body` | `[BODY]` |
-| `/trust-model` | `title` | `[TITLE]` |
-| `/trust-model` | `body` | `[BODY]` |
-| `/proofs` | `title` | `[TITLE]` |
-| `/proofs` | `body` | `[BODY]` |
-| `/about` | `title` | `[TITLE]` |
-| `/about` | `body` | `[BODY]` |
-| `/glossary` | `title` | `[TITLE]` |
-| `/glossary` | `body` | `[BODY]` |
 | `/specification` | `title` | `[TITLE]` |
 | `/specification` | `body` | `[BODY]` |
 | `/specs/custody-model` | `title` | `[TITLE]` |
@@ -80,11 +70,6 @@ The owner approved committing the site text on 2026-12-05 (`content/source/`). T
 
 | Route | Status |
 | --- | --- |
-| `/companion` | page not built |
-| `/trust-model` | page not built |
-| `/proofs` | page not built |
-| `/about` | page not built |
-| `/glossary` | page not built |
 | `/specification` | page not built |
 | `/specs/custody-model` | page not built |
 | `/specs/verifier` | page not built |
