@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ui } from "@/content/ui";
 import { designSystem as ds } from "@/content/design-system";
 import { Button } from "@/components/Button";
 import { TextLink } from "@/components/TextLink";
@@ -38,7 +39,7 @@ export default function DesignSystemPage() {
     <Section id="inline-code" title={ds.sections.inlineCode}><InlineCode>{ds.inlineCode}</InlineCode></Section>
     <Section id="callout" title={ds.sections.callout}><div className="ds-examples"><Callout>{ds.note}</Callout><Callout variant="caution">{ds.caution}</Callout></div></Section>
     <Section id="table" title={ds.sections.table}><Table caption={ds.tableCaption} headers={ds.tableHeaders} rows={ds.tableRows} /></Section>
-    <Section id="fingerprint" title={ds.sections.fingerprint}><p>{ds.sample}</p><Fingerprint value={ds.fingerprint} /></Section>
+    <Section id="fingerprint" title={ds.sections.fingerprint}><p>{ds.sample}</p><Fingerprint value={ds.fingerprint} label={ui.copyFingerprint} /></Section>
     <Section id="status" title={ds.sections.status}><p>{ds.sample}</p><div className="ds-examples">{(["pending", "committed", "anchored", "failed"] as const).map((status) => <StatusBadge key={status} status={status} />)}</div></Section>
     <Section id="tabs" title={ds.sections.tabs}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><Tabs label={ds.sections.tabs} tabs={ds.tabs} preview={preview(state)} /></Example>)}</div></Section>
     <Section id="contents" title={ds.sections.contents}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><TableOfContents items={toc} label={ds.tocLabel} preview={preview(state)} /></Example>)}</div></Section>
