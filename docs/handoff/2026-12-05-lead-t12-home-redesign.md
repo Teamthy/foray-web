@@ -86,3 +86,8 @@ Still open, and not mine to close:
 - Dashboard stats count up. Hero ledger drifts. Menus and FAQ answers fade in.
 - Reduced motion or no script: nothing is hidden.
 - Next: open the PR, merge, deploy to production.
+
+## Fingerprint diagram (T-15)
+
+- components/FlowDiagram.tsx in "How FORAY works": event, record, fingerprint, public entry, and the changed copy that ends in No match.
+- Labels in homeUi.flow, drafts for Marvin. Stacks on phones. Boxes reveal in order.
