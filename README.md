@@ -4,6 +4,8 @@ The website for FORAY, an open protocol for tamper-evident transaction evidence,
 
 This repo is the rebuild of the current site at foray.dunin7.com. The words stay the current site's words. The design and the code are new.
 
+**Live site (Vercel production):** https://foray-web-eight.vercel.app
+
 **Status:** under construction. The shell, the 36 planned routes (most are stubs), the component library and CI are in. The page templates, the home page and the content are still to come. See `docs/BUILD-PLAN.md`.
 
 ## What it is built with
