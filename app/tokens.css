@@ -124,6 +124,18 @@
   --ui-code-action-space: 10rem;
   --ui-code-top-space: 4rem;
 
+  /* T-07b decoration and panel tokens. */
+  --frame-marker-half: 0.25rem;
+  --frame-marker-height: 0.5rem;
+  --ledger-pitch: 2rem;
+  --ledger-pitch-phone: 1.5rem;
+  --wordmark-desktop: 22vw;
+  --wordmark-max: 20rem;
+  --wordmark-phone: 30vw;
+  --wordmark-weight: 600;
+  --wordmark-bottom: -0.4em;
+  --decoration-demo-height: 12rem;
+
   /* ---------- Motion ---------- */
   --motion-duration: 150ms;
   --motion-ease: ease-out;

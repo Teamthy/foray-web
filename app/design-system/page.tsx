@@ -14,6 +14,10 @@ import { Tabs } from "@/components/Tabs";
 import { TableOfContents } from "@/components/TableOfContents";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { Frame } from "@/components/Frame";
+import { LedgerRules } from "@/components/LedgerRules";
+import { FooterWordmark } from "@/components/FooterWordmark";
+import { Accordion } from "@/components/Accordion";
 import { CopyButton } from "@/components/CopyButton";
 
 export const metadata: Metadata = { title: ds.title, robots: { index: false, follow: false } };
@@ -40,6 +44,10 @@ export default function DesignSystemPage() {
     <Section id="contents" title={ds.sections.contents}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><TableOfContents items={toc} label={ds.tocLabel} preview={preview(state)} /></Example>)}</div></Section>
     <Section id="theme" title={ds.sections.theme}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><ThemeSwitch preview={preview(state)} /></Example>)}</div></Section>
     <Section id="breadcrumb" title={ds.sections.breadcrumb}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><Breadcrumb path="/docs/client-credentials" preview={preview(state)} /></Example>)}</div></Section>
+    <Section id="frame" title={ds.sections.frame}><div className="ds-decoration"><Frame variant="edges" /><Frame variant="separator" /></div></Section>
+    <Section id="ledger" title={ds.sections.ledger}><div className="ds-decoration"><LedgerRules /></div></Section>
+    <Section id="wordmark" title={ds.sections.wordmark}><div className="ds-decoration"><FooterWordmark /></div></Section>
+    <Section id="accordion" title={ds.sections.accordion}><Accordion items={ds.accordionItems} /></Section>
     <Section id="copy" title={ds.sections.copy}><div className="ds-examples">{ds.states.map((state) => <Example key={state} label={state}><CopyButton value={ds.inlineCode} label={ds.copySampleLabel} disabled={state === "disabled"} preview={preview(state)} /></Example>)}</div></Section>
   </main>;
 }

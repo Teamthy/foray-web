@@ -7,3 +7,7 @@ export function StatusIcon({ status, ...props }: { status: "pending" | "committe
     {status === "failed" && <><circle cx="10" cy="10" r="7" /><path d="m7 7 6 6m0-6-6 6" /></>}
   </svg>;
 }
+
+export function ChevronIcon(props: SVGProps<SVGSVGElement>) {
+  return <svg className="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" {...props}><path d="m5 7 5 5 5-5" /></svg>;
+}
