@@ -10,3 +10,9 @@ export function createRecordChecker(original: string, hash: HashFunction) {
     },
   };
 }
+
+export async function sha256Text(text: string, digest: (bytes: Uint8Array) => Promise<ArrayBuffer>): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const result = await digest(bytes);
+  return Array.from(new Uint8Array(result), (value) => value.toString(16).padStart(2, "0")).join("");
+}

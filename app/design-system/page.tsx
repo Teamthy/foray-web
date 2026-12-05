@@ -18,6 +18,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { Frame } from "@/components/Frame";
 import { LedgerRules } from "@/components/LedgerRules";
 import { FooterWordmark } from "@/components/FooterWordmark";
+import { ProductPanel } from "@/components/ProductPanel";
 import { Accordion } from "@/components/Accordion";
 import { CopyButton } from "@/components/CopyButton";
 
@@ -49,6 +50,7 @@ export default function DesignSystemPage() {
     <Section id="ledger" title={ds.sections.ledger}><div className="ds-decoration"><LedgerRules /></div></Section>
     <Section id="wordmark" title={ds.sections.wordmark}><div className="ds-decoration"><FooterWordmark /></div></Section>
     <Section id="accordion" title={ds.sections.accordion}><Accordion items={ds.accordionItems} /></Section>
+    <Section id="product" title={ds.sections.product}><ProductPanel /></Section>
     <Section id="copy" title={ds.sections.copy}><div className="ds-examples">{ds.states.map((state) => <Example key={state} label={state}><CopyButton value={ds.inlineCode} label={ds.copySampleLabel} disabled={state === "disabled"} preview={preview(state)} /></Example>)}</div></Section>
   </main>;
 }

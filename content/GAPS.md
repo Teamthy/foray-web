@@ -122,3 +122,24 @@ All entries await permission to reuse the current site text and approval of the 
 
 - StubPage removal: replace the temporary wrapper with the real templates in T-08.
 - Try it URL taken from the current site. Marvin to confirm it stays the live demo address.
+
+## Product panel samples
+
+The example source page and approved wording are not yet assigned. Replace only after the source and text are confirmed.
+
+- `[FINGERPRINT EXPLANATION]`
+- `[SYSTEM A]`
+- `[SYSTEM B]`
+- `[COMMON FORM]`
+- `[TIME 1]`
+- `[ACTOR 1]`
+- `[COMMITMENT 1]`
+- `[FINGERPRINT 1]`
+- `[TIME 2]`
+- `[ACTOR 2]`
+- `[COMMITMENT 2]`
+- `[FINGERPRINT 2]`
+- `[TIME 3]`
+- `[ACTOR 3]`
+- `[COMMITMENT 3]`
+- `[FINGERPRINT 3]`

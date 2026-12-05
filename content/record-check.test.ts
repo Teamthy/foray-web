@@ -24,3 +24,11 @@ test("concurrent checks share the original hash", async () => {
   assert.equal(results[1].matches, false);
   assert.equal(calls.filter((text) => text === "sample").length, 1);
 });
+
+test("sample digest is formatted as the real SHA-256 result", async () => {
+  const { createHash, webcrypto } = await import("node:crypto");
+  const { sha256Text } = await import("./record-check.ts");
+  const text = "Sample record";
+  const actual = await sha256Text(text, (data) => webcrypto.subtle.digest("SHA-256", new Uint8Array(data)));
+  assert.equal(actual, createHash("sha256").update(text, "utf8").digest("hex"));
+});
