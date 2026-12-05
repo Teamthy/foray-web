@@ -1,0 +1,251 @@
+{
+  "owner": "DUNIN7",
+  "origin": "foray.dunin7.com",
+  "entries": [
+    {
+      "route": "/",
+      "file": "home.txt",
+      "sourceUrl": "https://foray.dunin7.com/",
+      "capturedAt": "2026-12-05",
+      "sha256": "b8bb07012ce11418b4f9bb5b60a1276329ea7e655488d282d04c8d7f8b5ea26e"
+    },
+    {
+      "route": "/companion",
+      "file": "companion.txt",
+      "sourceUrl": "https://foray.dunin7.com/companion",
+      "capturedAt": "2026-12-05",
+      "sha256": "37236f18a4c8b28a93a4748d38655605b849ea178387f0e67b77af1d0d9341e1"
+    },
+    {
+      "route": "/trust-model",
+      "file": "trust-model.txt",
+      "sourceUrl": "https://foray.dunin7.com/trust-model",
+      "capturedAt": "2026-12-05",
+      "sha256": "3607f1a86403026169b654b4c62a9979fa7c060a6a2ec7772a877f9efff61dea"
+    },
+    {
+      "route": "/proofs",
+      "file": "proofs.txt",
+      "sourceUrl": "https://foray.dunin7.com/proofs",
+      "capturedAt": "2026-12-05",
+      "sha256": "f0b702220a7d2fd8af2d39a0b887459297fa9a7df9dfdf2e8378ad45767b9ad9"
+    },
+    {
+      "route": "/about",
+      "file": "about.txt",
+      "sourceUrl": "https://foray.dunin7.com/about",
+      "capturedAt": "2026-12-05",
+      "sha256": "8f29bcb2e1cf869ad2e798d2d3aa18484e9923758929500db02b6acc97e1ea8e"
+    },
+    {
+      "route": "/glossary",
+      "file": "glossary.txt",
+      "sourceUrl": "https://foray.dunin7.com/glossary",
+      "capturedAt": "2026-12-05",
+      "sha256": "f75ae2a3484c7b72b9802e50ce1b81f21cbaa14a0a2f9812819d63795b4fb47d"
+    },
+    {
+      "route": "/specification",
+      "file": "specification.txt",
+      "sourceUrl": "https://foray.dunin7.com/specification",
+      "capturedAt": "2026-12-05",
+      "sha256": "cc7dac8258d2edf6e1f652c0f96d93a6fcd585d19ffcba91b8dec4814df3d9fb"
+    },
+    {
+      "route": "/specs/custody-model",
+      "file": "specs__custody-model.txt",
+      "sourceUrl": "https://foray.dunin7.com/spec/foray-evidence-custody-model-v0_10",
+      "capturedAt": "2026-12-05",
+      "sha256": "3b3059aa2f5a4a822be84b4c3d802b213a91a56803c29229437177dc620decce"
+    },
+    {
+      "route": "/specs/verifier",
+      "file": "specs__verifier.txt",
+      "sourceUrl": "https://foray.dunin7.com/spec/FORAY_Verifier_Specification-v0_14",
+      "capturedAt": "2026-12-05",
+      "sha256": "10dd6b68eeaefc1836c66bcf4cbef02cd8bf2765b5fe998ef1569bd623d1e621"
+    },
+    {
+      "route": "/docs",
+      "file": "docs.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs",
+      "capturedAt": "2026-12-05",
+      "sha256": "e01ac547f8b49c183528e0a12b336784ddb1c12b26096dae37baff52ef69c6cd"
+    },
+    {
+      "route": "/docs/api-reference",
+      "file": "docs__api-reference.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_API_Reference-v1_4",
+      "capturedAt": "2026-12-05",
+      "sha256": "eed7175c316862c60d49f8c98a9271a0c699d605a1b0282550f44f2f3639395f"
+    },
+    {
+      "route": "/docs/client-credentials",
+      "file": "docs__client-credentials.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_Client_Credential_Guide-v1_0",
+      "capturedAt": "2026-12-05",
+      "sha256": "aa021d33681fad5ff91fa48dc243eff96e3dcbd32351c773ddf62a9f2165a1be"
+    },
+    {
+      "route": "/docs/custody-receiver",
+      "file": "docs__custody-receiver.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_Custody_Receiver_Guide-v1_0",
+      "capturedAt": "2026-12-05",
+      "sha256": "21cd8f7b42f02fc65263994d11b04dde3eef6bdae9453b756bf258f1cc2e5761"
+    },
+    {
+      "route": "/docs/onboarding",
+      "file": "docs__onboarding.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_Client_Onboarding_Path-v1_4",
+      "capturedAt": "2026-12-05",
+      "sha256": "5fb2b6a74ac0a9693c9e5829346ac1e6dcd9e0632dc982c635cfb3e24e47435a"
+    },
+    {
+      "route": "/docs/auditor-verification-walk",
+      "file": "docs__auditor-verification-walk.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_Auditor_Verification_Walk-v1_2",
+      "capturedAt": "2026-12-05",
+      "sha256": "504d1fce59e7e3bf0df58096ef404d9d36c53637dfd157f90f9625d939dbcfb9"
+    },
+    {
+      "route": "/docs/custody-payload-example",
+      "file": "docs__custody-payload-example.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/FORAY_Custody_Payload_Example-v1_0",
+      "capturedAt": "2026-12-05",
+      "sha256": "ef9e18e2af613c603f8095b845a2a604d94ff24fb85509ae63aa8915a1d60956"
+    },
+    {
+      "route": "/docs/custody-receiver-example",
+      "file": "docs__custody-receiver-example.txt",
+      "sourceUrl": "https://foray.dunin7.com/docs/custody-receiver-example.mjs",
+      "capturedAt": "2026-12-05",
+      "sha256": "710a183317f68825b47727b2db27269ba59c868e2d5160ab582e13b2387b8fe4"
+    },
+    {
+      "route": "/implementers",
+      "file": "implementers.txt",
+      "sourceUrl": "https://foray.dunin7.com/implementers",
+      "capturedAt": "2026-12-05",
+      "sha256": "e37554c01d530720d5342092d9517b13039697c1dfe4a309818513d716f69786"
+    },
+    {
+      "route": "/examples",
+      "file": "examples.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples",
+      "capturedAt": "2026-12-05",
+      "sha256": "7ba20e3e7f72079284b6bf805fc10f9c768294ccdc5b0f038a48fc80c42cc720"
+    },
+    {
+      "route": "/examples/cash-sale",
+      "file": "examples__cash-sale.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/cash-sale",
+      "capturedAt": "2026-12-05",
+      "sha256": "35bd113df0588a828d524493596a7211fe6be572934b86d688cbfddde7afb8ef"
+    },
+    {
+      "route": "/examples/depreciation",
+      "file": "examples__depreciation.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/depreciation",
+      "capturedAt": "2026-12-05",
+      "sha256": "5df3a24106d9f114eded17fbc2b871f254acbb71052f1a3db39581582b8a25b0"
+    },
+    {
+      "route": "/examples/batch-payment",
+      "file": "examples__batch-payment.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/batch-payment",
+      "capturedAt": "2026-12-05",
+      "sha256": "02a824ef8cb3bf0633a40c3c36bc239f5c51b6c06eab46c9c64f284e1f683393"
+    },
+    {
+      "route": "/examples/auto-loan",
+      "file": "examples__auto-loan.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/auto-loan",
+      "capturedAt": "2026-12-05",
+      "sha256": "8d99ee07fe9b883e632e4c40c579f69d9829555569cf274b7e002a4a03923a35"
+    },
+    {
+      "route": "/examples/energy-p-p-a",
+      "file": "examples__energy-p-p-a.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/energy-p-p-a",
+      "capturedAt": "2026-12-05",
+      "sha256": "4db7beedc91e22e6f3a622d86ab796946f6553ecf018859a1a1dfa01aa8e3a5a"
+    },
+    {
+      "route": "/examples/fx-spot",
+      "file": "examples__fx-spot.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/fx-spot",
+      "capturedAt": "2026-12-05",
+      "sha256": "1e300488c2a3c42f422496827f7adf74d09b50ec82cb837c8c87985b24f03ef4"
+    },
+    {
+      "route": "/examples/manufacturing",
+      "file": "examples__manufacturing.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/manufacturing",
+      "capturedAt": "2026-12-05",
+      "sha256": "d67ece887d31114c302bee551504fb1bbadafd31751b8133e1fc5243446da589"
+    },
+    {
+      "route": "/examples/overnight-repo",
+      "file": "examples__overnight-repo.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/overnight-repo",
+      "capturedAt": "2026-12-05",
+      "sha256": "16a5ae1039abbc5747ae749e776e44555ba357195b7c486e211603f8595472d0"
+    },
+    {
+      "route": "/examples/salesforce-opportunity",
+      "file": "examples__salesforce-opportunity.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/salesforce-opportunity",
+      "capturedAt": "2026-12-05",
+      "sha256": "4ed3d9582a198c8ce24c472c61cfa11e6fe18923be273ca30d3d6037cd2cc2ca"
+    },
+    {
+      "route": "/examples/payroll",
+      "file": "examples__payroll.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/payroll",
+      "capturedAt": "2026-12-05",
+      "sha256": "df8939d7d867d90ffeb8679baed7b94532df8ee7b10e3ed56ba579a3ca570a40"
+    },
+    {
+      "route": "/examples/governance-agent-activity",
+      "file": "examples__governance-agent-activity.txt",
+      "sourceUrl": "https://foray.dunin7.com/examples/governance-agent-activity",
+      "capturedAt": "2026-12-05",
+      "sha256": "c3621375b3aeb04de7dd30aa23d849bbb6709bf3b5e65312ae356d2e956c3bc0"
+    },
+    {
+      "route": "/guides",
+      "file": "guides.txt",
+      "sourceUrl": "https://foray.dunin7.com/guides",
+      "capturedAt": "2026-12-05",
+      "sha256": "136cd50571b18444e2a7de2648163b69f0abf63586db61a7fb3d3a2f16a5b8e8"
+    },
+    {
+      "route": "/guides/defense-contractors",
+      "file": "guides__defense-contractors.txt",
+      "sourceUrl": "https://foray.dunin7.com/guides/defense-contractors",
+      "capturedAt": "2026-12-05",
+      "sha256": "010d089be98b098ae22acf504afb94b851371749b06d752f4a6a49f02a8e5411"
+    },
+    {
+      "route": "/guides/financial-services",
+      "file": "guides__financial-services.txt",
+      "sourceUrl": "https://foray.dunin7.com/guides/financial-services",
+      "capturedAt": "2026-12-05",
+      "sha256": "2ed1524a2aaff55dcc8ae5c10d03e254e68535a8356f5e6a57b8f70cae0a87a3"
+    },
+    {
+      "route": "/guides/manufacturing-supply-chain",
+      "file": "guides__manufacturing-supply-chain.txt",
+      "sourceUrl": "https://foray.dunin7.com/guides/manufacturing-supply-chain",
+      "capturedAt": "2026-12-05",
+      "sha256": "1009aa69306e095d696efe0a872f024cbf689ac2d443d5cd89d957ae23643884"
+    },
+    {
+      "route": "/guides/energy",
+      "file": "guides__energy.txt",
+      "sourceUrl": "https://foray.dunin7.com/guides/energy",
+      "capturedAt": "2026-12-05",
+      "sha256": "71979b6ea126481024337c3e115fa7327ded0b3a4928b16eb990cd6c00828938"
+    }
+  ]
+}

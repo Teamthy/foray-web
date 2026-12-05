@@ -11,7 +11,8 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check": "npm run lint && npm run typecheck && npm run check:tokens && npm run check:contrast && npm run check:links",
+    "check:source": "node scripts/check-source.mjs",
+    "check": "npm run lint && npm run typecheck && npm run check:tokens && npm run check:contrast && npm run check:links && npm run check:source",
     "test": "node --test \"content/**/*.test.ts\""
   },
   "dependencies": {

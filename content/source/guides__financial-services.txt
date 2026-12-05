@@ -1,0 +1,65 @@
+SOURCE: https://foray.dunin7.com/guides/financial-services
+CAPTURED: 2026-12-05
+TITLE: Financial services — FORAY sector guide
+DESCRIPTION: Tamper-evident control and valuation evidence for regulated finance: multi-leg settlement, exact attribution to the cent, and computation methods on record — as FORAY records.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Financial services
+
+Control evidence and valuation provenance for regimes that ask "prove that was the number, then"
+
+THE EVIDENCE PROBLEM
+
+Controls and valuations are challenged after the fact
+
+SOX-era control evidence and Basel-era model governance make the same demand. When someone challenges a valuation, a reconciliation, or a control run, the firm must show the record as it existed at the time. Which method set the number? From which inputs? And was anything quietly restated since? The systems holding those answers are the systems under question. Deals with many parties add a second demand: every unit must land exactly where it should. A settlement clears against several expected payments, and nothing may go missing. FORAY carries both. FORAY locks each record's commitment onto a public chain as an anchor, so later edits show. And the published rules require the parts of a settlement to add up to the total exactly — to the cent, with no rounding grace. The rules forbid rounding — it is not a mere custom.
+
+FORAY RECORDS IN THIS SECTOR
+
+Trades, funding, origination, and computed judgments
+
+An ISDA-style agreement or facility goes on record as an Arrangement — who committed to what, from when. A valuation or a computed interest amount is an Accrual — worked out, with its method and inputs on record. A payment expectation is an Anticipation. A settlement leg is an Action — what actually happened. The worked examples carry the sector's core patterns (the examples are technical pages — full records, every field shown):
+
+FX Spot: USD/JPY With Two Settlement Legs — a two-legged settlement where each leg carries its own currency. The yen leg — a currency with no decimal places — is exact under the same rule, with no special casing.
+Overnight Repo: Opening and Closing Legs — collateralized funding whose closing settlement is exact to eleven digits. The record carries the number digit-for-digit, and the parts must add up to it exactly.
+Auto Loan: Origination Through First Payment — a full loan chain, start to first payment: the credit agreement, the worked-out schedule, the expected installment, and two settlement Actions pointing back through the chain.
+Combined Payment: One Action, Two Allocations — one payment clearing two expected payments, attributed exactly.
+Depreciation: Accrual-Only Adjusting Entry — shows what a record keeps for every declared computation: the method, its named inputs, its result, and the formula's own fingerprint. For a valuation model under review, the method locks in with the record. Years later, you can still prove it never changed.
+
+CUSTODY
+
+What a holder keeps
+
+The anchor is permanent. The firm's ability to use it lasts exactly as long as its custody. For every anchored record, the firm keeps four things:
+
+the exact record bytes,
+everything that came back at anchoring (including the salt),
+the formula packages behind the declared methods,
+and the anchor reference.
+
+Lose a formula package, and the formula's fingerprint is stranded — the way a lost record strands its anchor. The Evidence Custody Model (technical — for specialists) states the full package, the retention rules, the refresh schedule, and what happens at handover. The custody sheet shows the set is complete, and a second party can re-check it.
+
+VERIFICATION
+
+What verification looks like
+
+Whoever holds a record can check it, without asking DUNIN7. The proofs page shows the whole procedure against live mainnet anchors. The record. Its salt. The rebuilt public entry. The on-chain match. The Verifier Specification (technical — for specialists) spells out the same steps for anyone who builds their own checker. A validation PASS means one thing: the record follows the published format. The trust model states exactly what every FORAY proof covers.
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

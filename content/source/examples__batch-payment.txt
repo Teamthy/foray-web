@@ -1,0 +1,169 @@
+SOURCE: https://foray.dunin7.com/examples/batch-payment
+CAPTURED: 2026-12-05
+TITLE: Combined Payment: One Action, Two Allocations — FORAY examples
+DESCRIPTION: A single wire clears two expected invoice payments — attributed exactly
+
+FORAY Protocol
+Start here
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+Technical
+Plain English
+Combined Payment: One Action, Two Allocations
+
+A single wire clears two expected invoice payments — attributed exactly
+
+The scenario
+
+Bluefield Grocers LLC pays Meridian Supply Co one wire of 3,500 USD covering two outstanding invoices: 1,250.75 and 2,249.25. One payment, two obligations.
+
+How FORAY models it
+
+The Action settles both Anticipations and attributes the amount across them in its allocations (F21). Each entry names its target (ref, ref_type), an amount, and an asset type (asset, itself SCHEME:CODE); entry amounts must equal the settled amount (F9) exactly, compared as decimal values — 1,250.75 + 2,249.25 = 3,500, no float tolerance, no rounding window.
+
+What to observe in the record
+The Action carries all three reference arrays (F22/F23/F24); the accrual references array is present and empty.
+Every reference resolves to an element inside this record — the validator rejects dangling references.
+Allocation entries carry exactly their defined keys; anything else would be residue outside F25 and fail validation.
+
+THE RECORD
+
+Wire 4.3 record — the current wire version
+
+This record is a teaching example, emitted by the FORAY generator (template multi-allocation-settlement) — not hand-written. No blockchain anchoring has occurred or is implied; anchor-related fields are placeholders. Parties, amounts, and dates are illustrative. Wire keys are catalog codes (F-codes); the readable names used in the prose above are the implementer register, which never appears in hashed bytes.
+
+{
+  "F1": "AR_2026_Q3_COMBINED_RECEIPT_031",
+  "F2": "AR_2026_Q3_COMBINED_RECEIPT_031",
+  "F3": "Meridian Supply Co",
+  "F7": 3500,
+  "F8": "ISO4217:USD",
+  "F26": "combined_receivables_settlement",
+  "schema_version": "4.3",
+  "timestamp": "2026-07-24T16:30:00Z",
+  "arrangements": [
+    {
+      "F4": "supply_contract",
+      "F5": [
+        {
+          "jurisdiction": "US-TX",
+          "name": "Meridian Supply Co",
+          "role": "Supplier"
+        },
+        {
+          "jurisdiction": "US-OK",
+          "name": "Bluefield Grocers LLC",
+          "role": "Buyer"
+        }
+      ],
+      "F11": "2026-05-01T00:00:00Z",
+      "F29": [],
+      "id": "ARR_SUPPLY_K88"
+    }
+  ],
+  "accruals": [],
+  "anticipations": [
+    {
+      "F4": "expected_invoice_payment",
+      "F10": 1250.75,
+      "F22": [
+        "ARR_SUPPLY_K88"
+      ],
+      "F23": [],
+      "F27": "2026-07-20T00:00:00Z",
+      "F28": 0.96,
+      "id": "ANT_INV_5521"
+    },
+    {
+      "F4": "expected_invoice_payment",
+      "F10": 2249.25,
+      "F22": [
+        "ARR_SUPPLY_K88"
+      ],
+      "F23": [],
+      "F27": "2026-07-27T00:00:00Z",
+      "F28": 0.96,
+      "id": "ANT_INV_5540"
+    }
+  ],
+  "actions": [
+    {
+      "F4": "combined_payment_received",
+      "F6": "Bluefield Grocers LLC",
+      "F9": 3500,
+      "F12": "2026-07-24T16:10:00Z",
+      "F15": "completed",
+      "F16": "wire",
+      "F21": [
+        {
+          "allocation_type": "full",
+          "amount": 1250.75,
+          "asset": "ISO4217:USD",
+          "ref": "ANT_INV_5521",
+          "ref_type": "anticipation"
+        },
+        {
+          "allocation_type": "full",
+          "amount": 2249.25,
+          "asset": "ISO4217:USD",
+          "ref": "ANT_INV_5540",
+          "ref_type": "anticipation"
+        }
+      ],
+      "F22": [
+        "ARR_SUPPLY_K88"
+      ],
+      "F23": [],
+      "F24": [
+        "ANT_INV_5521",
+        "ANT_INV_5540"
+      ],
+      "id": "ACT_COMBINED_WIRE_031"
+    }
+  ],
+  "component_hashes": {
+    "actions": "sha256:PLACEHOLDER",
+    "anticipations": "sha256:PLACEHOLDER",
+    "arrangements": "sha256:PLACEHOLDER"
+  },
+  "merkle_root": "sha256:PLACEHOLDER",
+  "blockchain_anchor": {
+    "anchored_at": null,
+    "block_height": null,
+    "confirmation_time_ms": null,
+    "kaspa_tx_id": null
+  }
+}
+Canonical form — the hashed bytes
+
+The canonical byte form is a single line: F-coded members in ascending numeric order, envelope members in their ruled enumeration, one legal spelling per number. The hash below is computed over exactly the bytes shown — copy the line into any SHA-256 tool to reproduce it.
+
+{"F1":"AR_2026_Q3_COMBINED_RECEIPT_031","F2":"AR_2026_Q3_COMBINED_RECEIPT_031","F3":"Meridian Supply Co","F7":3500,"F8":"ISO4217:USD","F26":"combined_receivables_settlement","schema_version":"4.3","timestamp":"2026-07-24T16:30:00Z","arrangements":[{"F4":"supply_contract","F5":[{"jurisdiction":"US-TX","name":"Meridian Supply Co","role":"Supplier"},{"jurisdiction":"US-OK","name":"Bluefield Grocers LLC","role":"Buyer"}],"F11":"2026-05-01T00:00:00Z","F29":[],"id":"ARR_SUPPLY_K88"}],"accruals":[],"anticipations":[{"F4":"expected_invoice_payment","F10":1250.75,"F22":["ARR_SUPPLY_K88"],"F23":[],"F27":"2026-07-20T00:00:00Z","F28":0.96,"id":"ANT_INV_5521"},{"F4":"expected_invoice_payment","F10":2249.25,"F22":["ARR_SUPPLY_K88"],"F23":[],"F27":"2026-07-27T00:00:00Z","F28":0.96,"id":"ANT_INV_5540"}],"actions":[{"F4":"combined_payment_received","F6":"Bluefield Grocers LLC","F9":3500,"F12":"2026-07-24T16:10:00Z","F15":"completed","F16":"wire","F21":[{"allocation_type":"full","amount":1250.75,"asset":"ISO4217:USD","ref":"ANT_INV_5521","ref_type":"anticipation"},{"allocation_type":"full","amount":2249.25,"asset":"ISO4217:USD","ref":"ANT_INV_5540","ref_type":"anticipation"}],"F22":["ARR_SUPPLY_K88"],"F23":[],"F24":["ANT_INV_5521","ANT_INV_5540"],"id":"ACT_COMBINED_WIRE_031"}],"component_hashes":{"actions":"sha256:PLACEHOLDER","anticipations":"sha256:PLACEHOLDER","arrangements":"sha256:PLACEHOLDER"},"merkle_root":"sha256:PLACEHOLDER","blockchain_anchor":{"anchored_at":null,"block_height":null,"confirmation_time_ms":null,"kaspa_tx_id":null}}
+
+Canonical-bytes SHA-256: d8ab5a18fba31572fe6ad84ca25a42fc111fdaf12bf66ca775d3ef166f21bde6
+
+Validated against the FORAY 4.3 validator: 0 errors, 0 warnings, including the byte-layer spelling scan.
+
+All examples
+Documentation
+DUNIN7
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+FORAY Information — foray@dunin7.com
+Site copy v2.3 — 2026-07-26
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

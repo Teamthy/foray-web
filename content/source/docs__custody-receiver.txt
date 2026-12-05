@@ -1,0 +1,129 @@
+SOURCE: https://foray.dunin7.com/docs/FORAY_Custody_Receiver_Guide-v1_0
+CAPTURED: 2026-12-05
+TITLE: FORAY Custody Receiver Implementation Guide — v1.0
+DESCRIPTION: 
+
+FORAY Custody Receiver Implementation Guide — v1.0
+
+Version: 1.0 · Date: 2026-08-25 Audience: the engineer building the receiving endpoint every FORAY client must operate. Companion example: examples/custody-receiver-example.mjs (a complete working receiver, ~90 lines of Node standard library). Contact: FORAY onboarding — DUNIN7 · marvinp@dunin7.com
+
+In plain language — why you are building this
+
+FORAY is the mechanism, you are the custodian. When your batch window closes, FORAY delivers your proof material — record bodies, salts, inclusion proofs, headers — to an HTTPS endpoint you operate, and once you confirm receipt, FORAY deletes its copy. Permanently. This is a feature, not a limitation: your evidence lives only where you control it, and no request, subpoena, or outage on FORAY's side can touch it. The price of that property is that your receiver must be built correctly — most of all, it must store durably before it acknowledges. A receiver that says "got it" before the bytes are safe has authorized the destruction of the very material it exists to keep.
+
+1. What your receiver gets
+
+An HTTPS POST, Content-Type: application/json, to the URL you configured (lane registration target for aggregate openings; PUT /api/v1/lanes/{laneName}/custody-target for Tier-1 custody payloads). Three identifying headers, always:
+
+Header	Meaning
+X-Foray-Lane	The lane this delivery belongs to
+X-Foray-Window	The window id, as a decimal string
+X-Foray-Header-Hash	This batch's header hash — the value you must echo back
+
+Plus Authorization: Bearer <your authToken> — present if and only if you configured one on the target. Configure one, and verify it: your receiver is an endpoint that accepts evidence; an unauthenticated receiver accepts evidence from anyone.
+
+1.1 The Tier-1 custody payload (body)
+
+The complete closed-batch object — everything needed to verify every record in the window offline:
+
+{
+  "laneName", "windowId", "cutReason", "openedAtMs", "closedAtMs",
+  "header": { "headerVersion", "level", "treeRootHex", "trueLeafCount",
+              "laneIdHex", "windowId", "escapeFlag", "prevHeaderHashHex" },
+  "headerHashHex", "anchoredValueHex",
+  "records": [ { "bodyHex", "txHashHex", "leafSaltHex", "addedAtMs" }, … ],
+  "proofs":  [ { "leafIndex", "path": [ { "hashHex", "position" }, … ] }, … ]
+}
+
+
+Every record's leafSaltHex is terminal material: it is generated fresh, never derivable, and after your acknowledgment exists nowhere but your storage. A complete worked example of this exact payload — from a real mainnet-anchored window, together with the acknowledgment that answered it — is available through your onboarding contact for integration testing. A synthetic format example — real schema and real arithmetic, marked NOT ANCHORED — is published beside this guide for receiver development.
+
+1.2 The Tier-2 opening payload (body)
+
+When your lane participates in an aggregate, your window's proof runs one level up, and you receive an opening:
+
+{
+  "kind": "tier2-opening",
+  "laneName": <the aggregate lane>, "windowId", "headerHashHex", "clientId",
+  "parentHeader": { …ABH fields… }, "anchoredValueHex",
+  "cutReason", "closedAtMs",
+  "openings": [ { "leafIndex", "parentSaltHex", "clientHeaderHashHex",
+                  "clientTrueLeafCount", "sourceLaneName", "sourceWindowId",
+                  "proof": … }, … ]
+}
+
+
+The parentSaltHex values are exactly as terminal as leaf salts: lose one after acknowledging and your ability to prove your window's inclusion in the aggregate — your own attributable volume — is gone.
+
+2. The contract: durable-write-before-ack
+
+Your receiver must do these four things, in this order, for every delivery:
+
+Write the payload bytes to your storage.
+fsync the file — flush the bytes themselves to durable media.
+fsync the directory — this is the step naive implementations skip: the file's name lives in the directory, and until the directory entry is durable, a crash can leave you with bytes that no filename reaches.
+Then respond 2xx with exactly:
+{ "received": true, "headerHashHex": "<the value from X-Foray-Header-Hash>" }
+
+
+Why the echo: a bare 200 proves only that something answered your URL — a misconfigured proxy, a default handler, a captive portal. Echoing the header hash proves your receiver saw this specific batch. FORAY's sender treats as non-receipt: any non-2xx status; a body whose received is not exactly true; a missing or mismatched headerHashHex. An ack that fails any of these deletes nothing, and delivery is retried.
+
+Why write-before-ack: the acknowledgment is what authorizes FORAY to delete its copy. A receiver that responds before its write is durable can satisfy the contract and destroy the material in the same call — FORAY deletes, your process crashes, and nothing anywhere holds the payload. The contract can verify that you named the value you received; it cannot verify that you kept it. That half is yours, and it is not delegable.
+
+3. When your receiver refuses, errors, or is down
+
+Nothing is lost, and nothing waits on you:
+
+Anchoring is never delayed by your receiver — the commitment proceeds to the chain on schedule regardless.
+Your material is retained byte-identical in a pending state and retried automatically: 1 minute after the failure, then 2, 4, 8, 16, 32 minutes — doubling to a ceiling of one hour, then hourly, indefinitely. No automatic process ever deletes unconfirmed material. (The one-hour ceiling is both the code's constant and observed production behavior.)
+Every retry rebuilds the identical payload and re-verifies its integrity against the committed commitment before sending.
+
+An outage on your side is therefore, at worst, a delayed delivery with the evidence intact throughout. It is not an emergency — but pending material sitting at FORAY is material you do not yet hold, so treat sustained receiver downtime as an operational fault.
+
+4. The pull alternative: collect and acknowledge
+
+If your receiver is down — or you prefer pull over push for some material — you can collect pending deliveries yourself:
+
+GET /api/v1/openings (your client credential) returns your pending openings, and only pending ones: FORAY holds nothing after confirmed delivery, so there is nothing else to serve.
+Retrieval is not receipt. Fetching deletes nothing — a client that fetches and crashes has received nothing, and FORAY cannot tell a processed response from a dropped one. Deletion happens only on your explicit acknowledgment:
+POST /api/v1/openings/ack with {"laneName", "windowId", "headerHashHex"} — the opening's own field values. A hash that does not match the pending window deletes nothing (409).
+
+The same discipline applies in this direction: store first, fsync, then acknowledge. The ack is the push contract's echo moved to your side of the wire — the same value doing the same authorizing work.
+
+5. What acknowledgment costs — read this twice
+
+An acknowledged payload is gone from FORAY. No later request, subpoena, or goodwill can produce it, because it is not there. A client that acknowledges and then loses its own copy has lost it — terminally. Salts are drawn from a cryptographic RNG, never derivable, never retained; without them, commitments cannot be reproduced, inclusion proofs cannot be checked, and the anchor becomes a permanent, unprovable 32-byte commitment on a public chain.
+
+Acknowledge only from the code path that has already durably stored — never from a health check, never from a catch block, never "to clear the queue."
+
+6. Operational checklist
+ HTTPS endpoint, valid certificate (FORAY will only deliver to https://).
+ authToken configured on every target, and verified by your receiver.
+ Write → fsync file → fsync directory → respond, in that order, on every path that answers 2xx.
+ The echo comes from the request's X-Foray-Header-Hash, never from a constant or a previous request.
+ Refusals are honest non-2xx (or a wrong echo is impossible by construction) — never a 200 you didn't mean.
+ Your stored payloads feed your own verification refresh (see the Evidence Custody Model's retention doctrine): periodically re-verify a stored window against the chain.
+ Storage is redundant and outlives the person who set it up.
+7. Reference implementation
+
+examples/custody-receiver-example.mjs — adapted from the receiver used in FORAY's own production verification runs (real mainnet anchors, real deliveries, real acknowledgments). Node standard library only; implements every rule in this guide. It is a reference implementation: adapt it before production use — no warranty of fitness. What you must change is marked at the top of the file (port, storage root, bearer handling, and redundancy appropriate to your stakes).
+
+Appendix A — Provenance (verification record)
+Claim	Evidence (read/probed 2026-08-25)
+The three X-Foray-* headers, names and semantics	lib/custody-export.mjs buildCustodyRequest (the sending code)
+Bearer present iff authToken configured	Same function (conditional Authorization header)
+Tier-1 payload schema	buildCustodyRequest (body: JSON.stringify(closed)) + the committed e5-custody-roundtrip fixture payload (a real anchored window's delivery), keys enumerated from the fixture itself
+Opening payload schema	lib/tier2-aggregator.mjs rebuildClientOpening (field-for-field)
+Ack contract: 2xx + received: true + exact hash echo; anything else is non-receipt	lib/custody-export.mjs receiptConfirmed (the accepting code, 10 lines) + the committed e5-custody-roundtrip acknowledgment fixture
+Anchoring never delayed; retained byte-identical; never auto-deleted	Evidence Custody Model v0.8 §8.4 (ruled) + worker retry paths
+Backoff 1 min doubling to 1 h cap	CUSTODY_RETRY_BASE_MS = 60_000, CUSTODY_RETRY_MAX_MS = 3_600_000, exp = BASE * 2^(attempt-1) in lib/custody-export.mjs; the observed exactly-one-hour delivery in the committed void-drain fixture (e1-void-drained)
+Retry integrity re-verification	verifyRetainedOpening (verifies retained proof against the committed parent root before serving/sending)
+Pull path serves pending-only, own-material-only; retrieval ≠ receipt; mismatched ack deletes nothing (409)	clientOpeningsGet / clientOpeningsAck worker source; Evidence Custody Model v0.8 §9.5
+Terminal-loss statement	Evidence Custody Model v0.8 §9.5.4 (stated there in the same terms)
+Reference receiver provenance	foray-api docs/fixtures/brief-42/receiver-used.mjs (the receiver that answered the first production batched deliveries) and its session log
+
+DUNIN7 — Done In Seven LLC — Miami, Florida FORAY — Custody Receiver Implementation Guide — v1_0 — 2026-08-25
+
+← Implementers · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

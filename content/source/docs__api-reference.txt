@@ -1,0 +1,244 @@
+SOURCE: https://foray.dunin7.com/docs/FORAY_API_Reference-v1_4
+CAPTURED: 2026-12-05
+TITLE: FORAY API Reference — v1.4
+DESCRIPTION: 
+
+FORAY API Reference — v1.4
+
+Version: 1.4 · Date: 2026-11-24 · Base URL: https://foray.dunin7.com
+Supersedes: v1.3 (2026-11-24), which stands unedited as its own record. What changed: the service update in Worker v0.43 (see the Changelog section). How long an anchor normally takes, and when to treat it as stalled (§6). A third final status, failed, for a commitment FORAY knows will never reach the chain; after it the same fingerprint may be sent again (§6, §8.1, §8.2). anchored now means accepted and about 10 seconds deep, and the chain, not the lookup, is the authority (§8.2). Nothing else changed. v1.3 superseded v1.2 (2026-11-05). Audience: an engineer integrating a system with the FORAY anchoring service. Contact: FORAY onboarding — DUNIN7 · marvinp@dunin7.com
+
+In plain language
+
+FORAY makes business records tamper-evident. Your system submits records; FORAY commits them — individually (direct mode) or many-at-once under one commitment (batched mode) — to the Kaspa public blockchain, and delivers the proof material to storage you control. This document describes every endpoint you can call: authentication, limits, request and response shapes, and the complete refusal vocabulary. It does not describe the protocol's internals; those live in the FORAY specifications (verifier specification, evidence custody model) — this document tells you what to send and what you will get back.
+
+Two companion documents complete the set: the Client Credential Guide (how frk_ credentials work and how to protect them) and the Custody Receiver Implementation Guide (the component you must build to receive your proof material).
+
+1. The visibility property (read this before trusting a 404)
+
+A 404 from this API means exactly: no route answers here, for you, now. Undocumented paths, capabilities that exist but are not enabled, and routes that never existed return byte-identical 404 responses. This is deliberate: the API does not disclose its own surface. Consequences for you:
+
+A 404 on a documented route does not necessarily mean you mistyped it — it can mean the capability is not currently enabled. If a documented route 404s unexpectedly, contact your FORAY administrator before debugging your path string.
+Nothing in this document lists what is or is not currently enabled beyond the routes documented here, which were live when this document was published.
+2. Authentication
+
+Three kinds of authority appear on this surface. Which routes need which is marked per route.
+
+Kind	Mechanism	Who holds it
+Client credential	Authorization: Bearer frk_… (see the Client Credential Guide)	Your integration, server-side
+Administrator	Performed for you by your FORAY administrator	Not you — request the act via your onboarding contact
+Anchor consumer	Authorization: Bearer <token> issued at onboarding for the direct-mode endpoints	Your integration, server-side
+
+You cannot call this API from a browser, by design. The CORS preflight never allows the Authorization header, and the client-surface responses carry no CORS headers at all — a web origin cannot spend your credential. Call it from your servers. The two routes that need no authority at all — the status lookup (§8.2) and validation (§8.3) — are the exceptions, and a browser may call them.
+
+Authentication ordering worth knowing: on the /api/v1 client surface, a request with a missing or invalid credential receives 401 before its body is examined — a malformed body with no credential yields 401, not 400.
+
+3. Rate limits — bounds, not quotas
+Surface	Limit	Key
+/api/v1/*	600 requests / 60 s	credential keyId + caller IP, composite
+POST /api/anchor	10 requests / 60 s	caller IP
+GET /api/anchor/{fingerprint}	60 requests / 60 s	caller IP
+POST /api/validate-foray	10 requests / 60 s	caller IP
+
+Exceeding a limit returns 429 with a Retry-After header (seconds). These are abuse bounds, not metered quotas — they are not your purchased capacity, and staying under them is not a billing statement. The 10/60 s anchor bound sits far above legitimate direct-mode throughput, which is serially limited by broadcast-and-confirm; it protects the signing wallet and the queue. One asymmetry to know: the two routes that spend fail closed — if the rate limiter itself is unavailable, POST /api/v1/batch/records and POST /api/anchor are refused rather than allowed unmetered, because they are the routes that grow your anchored liability. GET /api/anchor/{fingerprint} fails open: a limiter fault never blocks a status check.
+
+4. Refusal vocabulary
+Status	Meaning here
+400	Malformed request — the body names the specific problem ({"error": "Bad request", "message": …})
+401	Missing or invalid credential — {"error":"Unauthorized"}, nothing more (deliberately). Authentication is checked before your body is read: an unauthenticated request receives 401 whatever its body contains, never a body-shaped 400
+402	Reserved for account standing; if you receive it, contact your administrator
+403	The credential is valid but does not own the thing it names (e.g., revoking another client's credential) — nothing was mutated
+404	See §1 — the visibility property
+409	Conflict — a duplicate submission (§6), a rotation past the cap, or an acknowledgment that does not match; the body says which, and nothing was mutated or spent
+413	Body over cap — see the two-cap rule (§5)
+429	Rate-limited (Retry-After present) — or, on record submission, lane backpressure (§7.6, "retryable": true)
+500	A server-side configuration fault, named in the body; or, from POST /api/anchor, a failed submission whose retryable field says whether the same fingerprint may be sent again (§6) — never a silent success
+5. Body caps — two caps, two layers
+
+Control-plane requests (/api/v1 everything except record submission) are capped at 4096 bytes. Record submission is capped twice, at two different layers: the transport cap on the HTTP body (1,052,672 bytes — sized as hex-of-512-KiB plus JSON envelope), and the record cap on your actual record (524,288 bytes = 512 KiB of raw content, which doubles when hex-encoded). A request can pass the transport cap and still be refused 400 for a record over the record cap — the 413 is transport, the 400 names the record. Direct-mode POST /api/anchor bodies are capped at 512 bytes: the route takes a two-member fingerprint envelope, never a record (§8.1), so anything record-sized is refused by size before it is read.
+
+6. Idempotency and retry — read this before writing your retry loop
+POST /api/anchor has no idempotency key. Never retry an uncertain outcome. If your request times out or the connection drops after send, do not resubmit; check GET /api/anchor/{fingerprint} (§8.2). A second submission of a different fingerprint anchors twice and spends twice. A resubmission of the same fingerprint is refused with 409 naming the original txHash when it was submitted in the last 30 days, or when its status entry is committed or anchored, at any age — but this is deduplication, not idempotent replay: the original response's leafSalt, jobId and fee are never recoverable — they were returned exactly once at first submission and are never persisted server-side, by custody design. A 409 tells you the content is already in the pipeline; it cannot re-hand you the proof material.
+A failed POST /api/anchor says whether you may send again. A failure after the duplicate check returns 500 with message and detail and one of two error values:
+"Anchor construction failed", "retryable": true: nothing was anchored and no KAS was spent. FORAY removed what it had stored for this submission. You may send the same fingerprint again.
+"Anchor outcome unknown", "retryable": false: FORAY cannot tell whether the submission was enqueued for anchoring. Do not send that fingerprint again; check GET /api/anchor/{fingerprint}. The salt for this submission cannot be recovered.
+
+Neither body carries a stack trace.
+
+A 200 from POST /api/anchor means enqueued, not anchored. The commitment is signed and queued; chain confirmation follows asynchronously.
+How long it takes. Under normal operation an anchor reads anchored within 1 minute of the 200. If it still reads committed 15 minutes after submission, treat it as stalled: FORAY has been alerted, so keep polling. It ends as anchored, or as failed with a reason (§8.2). A job not broadcast within 24 hours is never broadcast: it reads failed as soon as FORAY's broadcaster next runs. A transaction that was broadcast but is never accepted stays committed until FORAY resolves it.
+After failed, send the same fingerprint again. Nothing was anchored for it, and the earlier response's leafSalt is void. The new submission gets a new salt: keep the new response.
+Batched submission (POST /api/v1/batch/records) accepts each record as an independent event; submitting the same record twice makes it two records in the window. Deduplicate on your side.
+7. Route reference — client surface (/api/v1)
+
+All routes: JSON in, JSON out; client credential unless marked; 600/60 s composite rate limit; 4096-byte control cap unless marked.
+
+7.1 POST /api/v1/clients — create a client (administrator)
+
+Performed by your FORAY administrator. Creates your client identity and mints your first credential. Response (201): {"clientId": "cli_<32 hex>", "credential": {"keyId": "<8 hex>", "token": "frk_…"}, "warning": "the token is shown once and is not recoverable -- FORAY stores only its SHA-256 digest"}. The warning is literal; see the Client Credential Guide.
+
+7.2 POST /api/v1/clients/{clientId}/credentials — credential replacement, the recovery act (administrator)
+
+For a lost or compromised credential. Revokes every live credential for the client and mints exactly one new one — see the Client Credential Guide §7 for why replacement rather than addition. Errors: 400 (malformed clientId), 404 (no such client).
+
+7.3 POST /api/v1/clients/lanes — register a lane
+
+A lane is the channel your records flow through; every lane belongs to exactly one client (you), and you may own several. Request:
+
+{
+  "target": { "url": "https://<your-receiver>/foray", "authToken": "optional-bearer-your-receiver-checks" },
+  "capSelected": 1024,
+  "wStdMs": 60000,
+  "aggLaneName": "optional"
+}
+
+target.url (required, must be https://) — where your Tier-2 openings are delivered; see the Custody Receiver Guide.
+capSelected — batch size cap, from the sanctioned menu {512, 1024, 2048, 4096} only; unsanctioned values are rejected outright, never adjusted to the nearest preset.
+wStdMs — window interval, from the sanctioned menu {2000, 60000} (fast / standard).
+Do not send clientId: your identity comes from your credential, and a body naming one is refused 400 rather than silently ignored.
+
+Response: {"registered": true, "clientId", "laneName": "<minted opaque name>", "aggLaneName", "capSelected", "wStdMs", "laneNames": […]}. The lane name is minted by FORAY — low-entropy names would fingerprint you to anyone holding a header, so you don't choose it. Errors: 400 (bad target/menu value/body-carried clientId), 401, 402 (§4), 409 (lane conflict — nothing changed).
+
+7.4 POST /api/v1/clients/credentials — rotate (mint a second credential)
+
+Self-service. Mints a second live credential while your current one keeps working, so you can cut over without downtime. At most two live credentials; a third mint is refused 409 with {"code", "message", "liveKeyIds": […]} — revoke one first. Do not send clientId (400). Response: {"minted": true, "clientId", "credential": {"keyId", "token"}, "liveKeyIds": […]} — the token is shown once.
+
+7.5 POST /api/v1/clients/credentials/revoke — revoke a credential
+
+Request: {"keyId": "<8 hex>"}. Revocation is deletion — immediate and unrecoverable. You may revoke only your own credentials (403 otherwise, nothing mutated). Response: {"revoked": true, "keyId", "clientId"}.
+
+7.6 POST /api/v1/batch/records — submit a record
+
+The working route. Caps per §5; fails closed on limiter outage (§3). Request: {"laneName": "<your lane>", "bodyHex": "<even-length hex of the record's exact bytes>"}. Notes:
+
+bodyHex is the exact bytes of your record, hex-encoded. FORAY computes txHash = SHA-256(bytes) itself; it never trusts a caller-supplied hash on this path.
+Do not send cap or wStdMs — they are lane registration properties (400 if present, with the reason).
+You may only submit into lanes you own.
+
+Response: {"accepted": true, "laneName", "index", "armed": <deadline ms, present when your record opened the window>, "cut": null | {"windowId", "trueLeafCount", "anchoredValueHex"}}. When cut is non-null your record's window closed on this submission and its commitment is entering the anchoring pipeline; your proof material will arrive at your receiver (Custody Receiver Guide).
+
+Backpressure (429, "retryable": true): a lane whose window is at its declared cap and has not yet cut refuses further records — nothing was dropped; resubmit after the window cuts. This protects against committing records into a window that cannot reach the chain.
+
+7.7 PUT /api/v1/lanes/{laneName}/custody-target — set the lane's custody target
+
+Where the lane's Tier-1 custody payloads (bodies, salts, proofs) are delivered. Request: {"url": "https://…", "authToken": "optional"} — https:// required. You may only configure lanes you own. Response: {"configured": true, "laneName"}. (This is a different destination from the lane registration's target, which receives Tier-2 openings — you may point both at one receiver or split them.)
+
+7.8 GET /api/v1/lanes/{laneName} — lane status
+
+Response: {"laneName", "aggLaneName", "capSelected", "wStdMs", "open": bool, "count", "deadlineMs": null | ms} — whether a window is open, how many records it holds, and when its timer fires.
+
+7.9 GET /api/v1/openings — collect pending openings
+
+Returns only material whose delivery to your receiver has not yet been confirmed — this is a second delivery channel for pending material, not a general archive; FORAY does not retain your proof material after confirmed delivery, by design. Response: {"clientId", "pending": n, "openings": […]} (each opening carries the fields the Custody Receiver Guide documents). Retrieval deletes nothing — see 7.10.
+
+7.10 POST /api/v1/openings/ack — acknowledge a collected opening
+
+Request: {"laneName": "<the opening's own laneName field>", "windowId": <integer>, "headerHashHex": "<the opening's own header hash>"} — the field names are the opening's own. A hash that does not match deletes nothing (409). Response: {"acknowledged": true, "laneName", "windowId", "headerHashHex"}. Acknowledgment authorizes FORAY to delete its copy — permanently. Store first, acknowledge second; the Custody Receiver Guide §7 states what acknowledgment costs.
+
+7.11 PUT /api/v1/aggregates/{aggLaneName} — configure an aggregation lane (administrator)
+
+Operator surface for the shared Tier-2 aggregation window (leaf cap and interval). Documented for completeness; you will not call it.
+
+8. Route reference — direct mode and validation
+8.1 POST /api/anchor — anchor one record's fingerprint (anchor consumer)
+
+One record, one on-chain commitment. FORAY never receives the record. You hash it; FORAY anchors the hash.
+
+Request. Content-Type: application/json, body capped at 512 bytes, exactly two members and no others:
+
+{ "fingerprint": "<64 lowercase hex>", "schema_version": "<string>" }
+
+fingerprint is SHA-256 of the exact bytes you hold. Those are the bytes the anchor covers, byte for byte: no canonicalisation, no reformatting (Verifier Specification v0.4 §5.4, step A-1). Hash the file you will keep and give to an auditor, not a re-serialised copy of it. FORAY cannot check which bytes you hashed and does not try. It only ever sees the 32-byte result.
+schema_version is the wire version of the record, for example "4.3", at most 32 characters.
+
+Refused with 400, nothing stored, nothing spent: a record body, a third member of any kind (including transaction_type, which v1.1-era envelopes carried and which is no longer accepted), a fingerprint that is not 64 lowercase hex, a missing member. A body over 512 bytes is refused 413 before it is parsed. Both carry the same message, which states the envelope.
+
+What FORAY keeps. For 30 days, keyed by the fingerprint: the schema version and the arrival time. It never holds the record, the transaction type, or anything else you chose about the record. With no expiry, also keyed by the fingerprint: the public status entry described in §8.2. That entry is built from the commitment, not from the record, and never holds the salt. The duplicate check (§6) reads both: the first for 30 days, the second for as long as the entry is committed or anchored. A submission that fails with retryable: true has what it wrote deleted. A failed entry (§8.2) does not block: the same fingerprint may be sent again.
+
+Response, 200:
+
+{
+  "status": "enqueued",
+  "jobId": "…", "txHash": "<your fingerprint>", "leafSalt": "<64 hex>",
+  "lane": "direct", "windowId": <integer, epoch ms>,
+  "expectedAnchoredValue": "<64 hex>", "address": "kaspa:…",
+  "fee": …, "spentUtxo": "…", "extension": {"ext_version": 0, "ext_digest": null}
+}
+
+
+Capture this response whole, at receipt. The leafSalt is proof material. It is returned exactly once and never retained by FORAY; without it your anchor cannot be verified. status: "enqueued" means queued for broadcast, not yet on chain; follow it at §8.2. If the call fails, the reply says whether you may send the fingerprint again: §6.
+
+The response includes lane and windowId. With txHash and leafSalt, these are everything that independent recomputation of the commitment requires. Verify offline per the Auditor Verification Walk. (Anchors produced before 2026-08-26 predate these two fields: retain the full response, verify against expectedAnchoredValue plus the on-chain payload, and request header context through your onboarding contact if you need the full walk.)
+
+8.2 GET /api/anchor/{fingerprint} — anchoring status (public)
+
+No authority needed. The route never reads Authorization. The response is the same with or without a token, and a browser may call it. fingerprint must be exactly 64 lowercase hex. Every response carries Cache-Control: no-store, because the status changes over time.
+
+Status	Means	Body
+pending	Submitted; the commitment is not built yet.	{"status":"pending"}
+committed	Commitment built, signed and queued for the Kaspa chain. Not yet on chain. Treat it as pending.	{status, header_echo, target, path, kaspa_tx_id: null, anchored_at: null}
+anchored	A Kaspa node reported the transaction that carries the commitment as accepted, at least 100 blue score deep (about 10 seconds).	the same keys, with kaspa_tx_id and anchored_at filled
+failed	FORAY knows this commitment will never reach the chain; nothing was anchored for it. reason is invalid (the signed transaction was invalid and never sent), not_broadcast (not broadcast within 24 hours, and unknown to Kaspa), or input_spent_elsewhere (its input was spent by another transaction). Send the same fingerprint again.	{status, reason, failed_at, header_echo, target, path, kaspa_tx_id: null, anchored_at: null}
+
+header_echo is the batch header: the Merkle root (in direct mode, the salted leaf itself), lane id, window id and counts. target is {"tx_hash": "<fingerprint>"}. path is the Merkle path, which in direct mode is one level with no siblings. anchored_at is the time the transaction id reached FORAY, not chain time. The chain's own timestamp is in the transaction.
+
+What it never returns: the salt, the record, the schema version, the arrival time, or anything about what kind of record it was. The old body retrieval is gone: v1.1's GET /api/anchor/{txHash}, which returned stored body bytes to an anchor consumer, no longer exists. FORAY no longer holds bodies to return.
+
+This is a status lookup, not verification. Without the salt nobody can recompute the commitment from this response alone. That includes FORAY. The salt is in your §8.1 response and nowhere else. To verify, use the record, that response and the Auditor Verification Walk.
+
+The chain is the authority. Kaspa treats an accepted transaction as final after about 12 hours (its finality depth). Until then a chain reorganisation can move its acceptance to another block, or briefly undo it. It cannot change the transaction id, which is what this lookup records. Verify against the chain, not against this lookup.
+
+Unknown fingerprint: 404 {"error":"not_found"}. FORAY keeps status entries with no expiry, so 404 means "never submitted", or submitted and refused with retryable: true, which deletes the entry (§6). Anchors made before 2026-11-05 predate the status store and also answer 404; their proof is the §8.1 response the holder kept. Malformed fingerprint: 400 {"error":"malformed_fingerprint"}. Rate bound: §3.
+
+8.3 POST /api/validate-foray — validate a record (no anchoring, no spend)
+
+Open validation route (rate limit 10/60 s; 256 KiB cap) — it checks conformance; it does not anchor and it does not spend. Body: a FORAY transaction JSON — wire 4.3 and 4.2 natively (4.2 is labelled legacy); 4.1/4.0 records are accepted permanently via the conversion arm and validated against their own version's rules first. Response: {"valid": bool, "schema_version", "validated_version", "conversion_applied": null | {...}, "labels": […], "errors": [{"code","message","path"}], "warnings": […]} — every error names its culprit field and path. Validation attests wire conformance only: a "valid": true says the record is well-formed, never that its contents are true.
+
+9. Cost
+
+Anchoring is a paid service. For pricing, onboarding, and administrator acts: FORAY onboarding — DUNIN7, marvinp@dunin7.com.
+
+Changelog
+
+Service update (Worker v0.43). (i) The status lookup can answer failed with a reason; after it the same fingerprint may be sent again (§8.1, §8.2). (ii) anchored is reported only once the transaction is accepted and 100 blue score deep (§8.2). (iii) The published wait: within 1 minute normally, stalled after 15 minutes (§6).
+
+2026-11-24 — service update (Worker v0.40 to v0.42). (i) A failed POST /api/anchor returns 500 with retryable. true means nothing was anchored and the same fingerprint may be sent again; false means the outcome is unknown and it must not be. The original error is in detail, and the body no longer carries a stack trace (§4, §6). (ii) A fingerprint whose status entry is committed or anchored is refused with 409 at any age; before, the refusal lasted 30 days (§6, §8.1). (iii) An anchored status entry is never written without header_echo, target and path (§8.2).
+
+2026-11-05 — service update (Worker v0.34). (i) POST /api/anchor takes a two-member fingerprint envelope, {fingerprint, schema_version}, and never a record. The fingerprint is SHA-256 of the exact bytes the caller holds. Raw bodies, extra members and the earlier transaction_type member are refused with 400 (§8.1). (ii) GET /api/anchor/{fingerprint} is public and answers pending, committed or anchored. It never returns the salt or the body, and the authenticated body retrieval is gone (§8.2). (iii) Direct-mode body cap is 512 bytes (§5). (iv) §8.3 now states the current wire: 4.3 and 4.2 are validated natively.
+
+2026-08-26 — service update. (i) The POST /api/anchor response now includes lane and windowId; commitments are recomputable offline from the response alone (§8.1 updated). (ii) Error ordering corrected fleet-wide: an unauthenticated request with a malformed or incomplete body now receives 401, never 400 — refusals no longer vary with body content before authentication. (iii) /api/anchor is now rate-limited: POST 10/60 s per IP (fail-closed), GET 60/60 s per IP — a bound protecting the signing wallet and queue, not a usage quota. 429 carries Retry-After. (iv) The 409 duplicate message cites the custody model without a version number.
+
+Appendix A — Provenance (verification record)
+
+Every behavioral claim above was verified against the deployed worker's source (DUNIN7/foray-api, worker tree v0_28, deployed 2026-08-26 as version d434ae61-bea7-48f0-99d3-dc3e4d0f797b) or a live probe against https://foray.dunin7.com on 2026-08-25/26. v1.2 rows (§2 exception, §3, §5, §6, §8.1, §8.2, §8.3) were verified against foray-worker-v0_34.js (branch phase-5a-anchoring-gate), and the deployment id and live probes are recorded in foray-api-5a-g2-report-v0_1.md. v1.3 rows (§4 500 row, §6, §8.1 "What FORAY keeps", §8.2 404, Changelog 2026-11-24) were verified against foray-worker-v0_42.js, deployed 2026-11-24 as version 147ffd4c-c0fd-4bfe-85f2-4c7790bb97c9. v1.4 rows (§6 wait and resend, §8.1, §8.2 failed, anchored depth and the chain's authority, the Worker v0.43 changelog entry) were verified against foray-worker-v0_43.js and broadcaster/ of the same build; the deployed worker is v0.44 (c8c76ab6-6fb4-4203-850e-f9b57ed07a00), whose only changes from v0.43 are the off-box status (it counts only live UTXO reservations) and the off-box URL guard, neither of which this document describes.
+
+Claim	Evidence
+Route table, methods, paths, per-route auth	Worker ingress dispatcher (handleBatchIngress route table) + forwardMatched + each DO handler's auth guard, read at source
+Dark-404 byte-identity	Live probe: GET /api/v1/nonexistent vs GET /api/zzz-never — identical 404 shapes (message echoes the path; body otherwise identical)
+401 before body on /api/v1	Live probes: no-auth and invalid-bearer GET /api/v1/openings → {"error":"Unauthorized"}, 401; DO handlers authenticate before parsing (billing-surface routes) or refuse without reading the credentialed identity
+No browser access	Live probe: OPTIONS /api/v1/openings preflight allows only Content-Type (never Authorization); live GET /api/v1/… responses carry zero Access-Control-* headers; stripCors in worker source
+Rate limits 600/60 s and 10/60 s (/api/v1, validate); composite key; fail-closed submission	wrangler.toml limiter blocks (simple = { limit = 600, period = 60 }, limit = 10); checkBatchRateLimit composite-key + failClosed code
+Caps: 4096 / 1,052,672 / 524,288 / 1 MiB / 256 KiB	INGRESS_CONTROL_MAX_REQUEST_BYTES = 4096; INGRESS_RECORD_MAX_REQUEST_BYTES = 524_288 * 2 + 4096; MAX_BATCH_RECORD_BODY_BYTES = 524_288; MAX_ANCHOR_BODY_BYTES = 512 (v1.2; was 1048576); VALIDATE_FORAY_MAX_BODY_BYTES (live 413 message)
+409 dedup semantics and non-recoverability	The worker's own 409 message text, quoted in substance in §6. v1.3: duplicateAnchorResponse and its two callers in handleAnchorPost (the 30-day body key, then readProofEntry status committed or anchored), foray-worker-v0_42.js; test/cf50-late-resubmission.test.mjs
+v1.3: the two 500 bodies, retryable, detail, no stack; what a retryable failure deletes	anchorFailureResponse, anchorUnknownResponse, deleteProofEntryIfOwned, removeFromWindowIndex in foray-worker-v0_42.js; test/anchor-failure-cleanup.test.mjs
+v1.3: anchored entries carry header_echo, target, path	putProofEntry / isCompleteProofEntry in foray-worker-v0_42.js; test/cf53-confirm-stale-read.test.mjs
+v1.4: the published wait (1 minute, 15 minutes)	Every direct anchor 2026-11-05 to 2026-11-24 in the broadcaster's event log took 23–49 s while the service ran (F07/F09 G1 report, §2.1); the stall point sits past every internal limit: queue-age alert 10 min, acceptance park 10 min (ACCEPT_TIMEOUT_MS), confirm overdue 15 min
+v1.4: failed, its reasons and keys; resend after it	handleAnchorFail, handleAnchorGet, the duplicate check in handleAnchorPost (foray-worker-v0_43.js); broadcaster/job-decisions.mjs decideStaleJob; test/f07-failed-state.test.mjs, test/broadcaster-f07-stale-job.test.mjs
+v1.4: anchored at 100 blue score; finality about 12 h	ACCEPTANCE_DEPTH, acceptanceDepthOk (broadcaster/job-decisions.mjs); rusty-kaspa consensus/core/src/config/constants.rs (finality duration 43,200 s) and rpc/core/src/model/message.rs ("A reorg can change the accepting block")
+v1.4: the deployed worker	v0.44, version c8c76ab6-6fb4-4203-850e-f9b57ed07a00 (foray-worker-v0_44.js). The v1.4 rows were verified against foray-worker-v0_43.js; v0.44 changes only the off-box status (live reservations) and the off-box URL guard, which this document does not describe
+Sanctioned menus {512,1024,2048,4096} and {2000,60000}	lib/batch-sizing.mjs SANCTIONED_TIER1_CAPS, SANCTIONED_W_STD_MS
+Minted lane names; body-carried clientId refused; ownership checks	clientRegisterLane, batchAdd, custodyConfigure source
+Backpressure 429 shape	batchAdd C1 backpressure block (message quoted in substance)
+Anchor response fields incl. lane/windowId	handleAnchorPost response construction (both branches), read at source; live probe 2026-08-26: a production anchor (Kaspa tx ec576b3cf805f90810aff3fba3396422b4f6f0144cf63de1b9e328fe1c71857c, dual-source verified) whose returned windowId reproduced the on-chain commitment offline with a zero-width search
+Anchor-surface rate bounds and fail modes	wrangler.toml ANCHOR_RATE_LIMITER/ANCHOR_READ_RATE_LIMITER blocks; checkAnchorRateLimit fail-closed/fail-open code. Live enforcement is per-colo, best-effort (platform property of the rate-limit binding, identical on the pre-existing demo limiter) — the bound is an abuse brake at volume, not a precise counter
+401-before-body ordering	Live probe 2026-08-26: unauth malformed-body POST /api/v1/batch/records → 401 (was 400 before the update; before/after captures on record)
+v1.2: fingerprint-only envelope, two members; 400/413 refusals; stored metadata {schemaVersion, arrivalTime} 30 days	parseFingerprintEnvelope, FINGERPRINT_ONLY_MESSAGE, submissionMetadata, ANCHOR_BODY_TTL_SECONDS = 2592000 in foray-worker-v0_34.js; test/hash-only-submission-guard.test.mjs (22 checks), test/anchor-body-store-no-request-body.test.mjs
+v1.2: public status lookup; keys; no salt; no-store; 404/400 bodies	handleAnchorGet, PUBLIC_LOOKUP_HEADERS, readProofEntry in foray-worker-v0_34.js; test/public-anchor-lookup-guard.test.mjs (74 checks, incl. 11: no verification without the salt)
+Validation response shape	Live probes: malformed body → 400 PARSE_ERROR shape; minimal 4.2 body → named-culprit E3 errors with validated_version/conversion_applied/labels
+Openings pull/ack semantics	clientOpeningsGet / clientOpeningsAck source; Evidence Custody Model §9.5
+
+DUNIN7 — Done In Seven LLC — Miami, Florida FORAY — API Reference — v1_4 — 2026-11-24
+
+← Implementers · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

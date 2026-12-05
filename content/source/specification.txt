@@ -1,0 +1,54 @@
+SOURCE: https://foray.dunin7.com/specification
+CAPTURED: 2026-12-05
+TITLE: Specification — FORAY
+DESCRIPTION: The FORAY specification — the published rulebook every implementation follows: the complete rules of the record format, for specialists and their software.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+FORAY Protocol Specification
+
+What the FORAY specification is, why open published rules matter, and what that means for your records.
+
+WHAT IT IS
+
+A published rulebook, not a product manual
+
+The specification is FORAY's published rulebook: the complete, public statement of what a FORAY record is and what rules every conforming implementation follows. It belongs to no one vendor's software — it is a standard, published in full on this site, that any system can implement.
+
+WHY IT MATTERS
+
+Open rules change who has to be trusted
+
+Because the rules are public, three things follow. Any system can implement them. Any party can check any record against the same published rules and reach the same verdict — your auditor does not have to take your software's word for anything. And no vendor owns the format: the rulebook stands on its own, so the records do too.
+
+WHAT IT MEANS FOR YOU
+
+Evidence that outlives systems
+
+A record made today does not depend on the software that produced it, on any vendor, or on DUNIN7 itself. The rulebook is published, older record formats remain accepted permanently, and anything ever recorded stays checkable. Every code in a record has a published name and meaning in a public catalog — software and specialists work from that table; you won’t need to read it to understand what FORAY does.
+
+LICENCE
+
+The rules are open; the code is held
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.
+
+Terms used on this page → Glossary
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

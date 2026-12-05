@@ -1,0 +1,81 @@
+SOURCE: https://foray.dunin7.com/trust-model
+CAPTURED: 2026-12-05
+TITLE: Trust model — FORAY
+DESCRIPTION: The FORAY trust model: what the protocol proves, what it does not, and the limits stated in the open.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Trust Model
+
+What a FORAY proof covers — and where its job ends.
+
+THE PROOF
+
+What an anchor proves
+
+Anchoring a record creates a permanent entry on a public blockchain nobody can edit. That entry pins down exactly those bytes at exactly that moment. From then on, anyone holding the record can prove two things. These exact bytes existed no later than that moment. And nobody has altered them since. Change one character in your copy and the proof no longer matches. The edit shows.
+
+THE CHECKMARK
+
+What a PASS covers
+
+When the validator says PASS, it is saying one thing. This record follows the published rules of the format — complete and well-formed by those rules. That is the whole claim. PASS does not say the amounts are right, the dates are honest, or the deal was real.
+
+COVERAGE
+
+What the proof covers, and what stays yours to judge
+
+From the moment a FORAY record exists, nobody can alter it, backdate it, or quietly replace it. Any change is visible. That is a real, checkable guarantee — and it is the hard part of evidence. One thing stays outside it, stated plainly rather than buried: FORAY makes the originating system's declarations tamper-evident; it does not make them true. Suppose your accounting system declares an invoice of 12,500, and the number is wrong. FORAY preserves the wrong number faithfully, forever — with proof that nobody edited it afterward. Judging whether the number was right is the auditor's craft. FORAY's contribution: the records they examine are exactly the records that were made.
+
+WHAT THE PROOF COVERS
+The FORAY record
+cannot be quietly altered,
+backdated, or replaced —
+any change is visible,
+from the moment it exists
+WHAT STAYS HUMAN JUDGMENT
+Was the source right?
+Whether what was recorded
+was true in the first place —
+the auditor’s craft, now practiced
+on evidence that holds still
+
+STRAIGHT ANSWERS
+
+What we tell you plainly, up front
+
+An anchor proves a record was included; records that were never anchored say nothing — unless the producer commits to a registered stream, numbering its records one by one with no gaps. Then a missing record shows. An auditor's walk comes back "continuous," names the missing range, or exposes two records claiming the same slot. Outside a registered stream, nobody can detect an omission, and we say so rather than imply otherwise.
+
+A record can also arrive late — and the worst-case delay is declared in advance, so any analysis uses that number, not the typical speed. In a registered stream, a record claiming an old date after that period closed must carry a visible "recorded late" marker, with a reason. Late is allowed. Silent is not. And dates betray themselves. A record claiming Monday, but pointing at something first anchored Wednesday, gets caught mechanically.
+
+And a wrong number at the source stays wrong — no anchoring protocol can check the world, for FORAY or for any other record system, and we never claim otherwise. What FORAY guarantees is that what was recorded reaches the examiner intact, with its timing bounded. That is the raw material honest review needs.
+
+WHERE THE LADDER STOPS
+
+Fingerprints of formulas, names under seal, and disputes
+
+A record can carry the fingerprint of the formula that computed a number. That fingerprint proves which formula was declared — and that it has not changed since. The method locks in with the record. Years later, you can still prove it never changed. Whether the formula ran correctly is a different question, answered by different controls.
+
+A record can carry a name under seal. The record’s owner can prove who it refers to, to a party entitled to know. To everyone else, the record reveals nothing. That is the privacy design working, not a gap.
+
+Disagreements go on record; they are never erased. A revocation or a dispute gets its own anchor. A contested proof still checks out mathematically — it simply comes back marked DISPUTED, with the dispute's own record cited.
+
+Terms used on this page → Glossary
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

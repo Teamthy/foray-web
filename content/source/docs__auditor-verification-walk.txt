@@ -1,0 +1,74 @@
+SOURCE: https://foray.dunin7.com/docs/FORAY_Auditor_Verification_Walk-v1_2
+CAPTURED: 2026-12-05
+TITLE: FORAY Auditor Verification Walk — v1.2
+DESCRIPTION: 
+
+FORAY Auditor Verification Walk — v1.2
+
+Version: 1.2 · Date: 2026-11-25
+Supersedes: v1.1 (2026-11-25), which stands unedited as its own record. What changed: one link only. The Verifier Specification link now points at v0.14, the version in force; v1.1 pointed at v0.4. No other word changed. v1.1 superseded v1.0 (2026-08-25). Audience: an auditor, or anyone verifying a FORAY client's evidence, with no access to — and no trust in — DUNIN7 or the client's systems. Tools needed: SHA-256, and the published Verifier Specification for the byte rules. Nothing else. No network is required except (once) to read the public chain. Contact: FORAY onboarding — DUNIN7 · marvinp@dunin7.com
+
+In plain language
+
+A FORAY client hands you evidence: record bytes, salts, inclusion proofs, headers — the custody package. This document is the walk that turns that package into a verdict: either these exact bytes existed by the anchor's time and are unchanged since, or the arithmetic breaks and you know something is wrong. Every step is a hash computation you can do yourself. The worked example uses a real production anchor on the Kaspa public chain — the same one exhibited on /proofs.
+
+1. What you are handed
+
+For a batched, aggregated window (the production posture), per record: the record's exact bytes, its leafSalt, its inclusion proof and leaf index, and the client's batch header — plus the client's opening: the parentSalt, the aggregate's header fields, and the inclusion proof into the aggregate. For a direct-mode anchor: the bytes, the salt, the lane name, and the header context — the walk below collapses to its first link. What each member proves, and what its loss forfeits, is the Evidence Custody Model's §2 table (published).
+
+2. The walk
+
+Two links. Every hash is SHA-256; ‖ is byte concatenation; the domain-separation bytes (0x00 leaf, 0x01 node, 0x02 header) are mandatory — a path computed without them must be refused.
+
+Link 1 — the record into its client's header:
+
+txHash = H(record bytes) — the exact bytes, no reformatting.
+leaf = H(0x00 ‖ txHash ‖ leafSalt).
+Walk the inclusion proof: at each step, node = H(0x01 ‖ left ‖ right) with your running value on the stated side. The result must equal the header's tree_root.
+The padding refusal: if the claimed leaf_index is at or past the header's true_leaf_count, refuse — padding slots are not members, and a proof for one must never verify.
+clientHeaderHash = H(0x02 ‖ serialize(client header)) — the one legal byte serialization (spec §6.3).
+
+Link 2 — the client's header into the chain:
+
+parentLeaf = H(0x00 ‖ clientHeaderHash ‖ parentSalt).
+Walk the opening's inclusion proof to the aggregate's tree_root; the same padding refusal applies at this level against the aggregate's own true_leaf_count.
+anchoredValue = H(0x02 ‖ serialize(aggregate header)).
+Compare anchoredValue to the payload of the named Kaspa transaction, byte for byte. Obtain the payload by any means you trust — explorer, your own node, an archive. A match is the verdict.
+
+Direct mode is the degenerate case: one leaf, tree_root = the leaf itself, one header, one comparison — link 1 alone, with its commitment on the chain directly.
+
+3. The worked example — real values, real chain
+
+From FORAY's production go-live of batched anchoring (2026-08-24), published as a custody-transparency exhibit (salts included by design). Aggregate window 1, client leaf 0:
+
+Input	Value
+clientHeaderHash	69a0ce3c39ce827ec2627748f0d4682f40abf18cefaec52e8080bfdd37a920f3
+parentSalt	1a4f68f0396a8b71aed960f12c2f852b34e3518de2611b3e34074f8519fe515d
+Proof path (both right)	1c5ed37a3a87882a0d2650f582b45f8e44ff6d89cc00d0393ed035b48f7c7d63, 9c05e7799f35fb2a5db323a68d7f0cb2b42dd19f3985c749b1914e4a3319bb20
+Aggregate header	version 1 · level 2 · true_leaf_count 3 · lane_id 013d6ff8a5f325f2 · window_id 1 · escape_flag false · prev_header_hash 0000…0000
+Aggregate tree_root	d73636bcdede5b1fc9d19c3f72e814b5aca541f5b9119f1aab0c88f7faea32a9
+
+Computing link 2: step 6 yields parent leaf 2d4271afd7b3b5b06fe3a7fd4a17dbecd9b36bb449d701c1a2bbdc2445bfb11c; step 7 recomputes the tree_root above; step 8 yields anchored value 0ced009dc7e6fa508591183cda3ab89aeee8043acb881c52a0d5c883538d53fe; step 9: that is byte-for-byte the payload of Kaspa transaction 5845c5ce2692d50a98c0184789da9978769d8e37f38adf7d333a1ed17ac3d063. PASS. The padding refusal was exercised too: a claimed index at true_leaf_count (3) was refused. The full exhibit, with every value laid out for recomputation, is on /proofs.
+
+One more thing this example shows: the client's own header carries true_leaf_count: 4 — the client's record count, sealed inside the client's header before it left the client's lane. Attribution of volume rests on arithmetic the client controls, not on the aggregator's say-so.
+
+4. What each step establishes — and what it never does
+Step	Establishes	Does NOT establish
+1	These exact bytes are the content committed to	That the content is true, complete, or accurately describes any event
+2–4	This record is a real member of the batch (padding slots excluded)	Anything about the other records — their leaves are blinded commitments you cannot open
+5–7	The client's whole window sits inside the aggregate, with the client's own count sealed	How many records other clients anchored
+8–9	The evidence existed no later than the anchoring transaction's chain time and is unchanged since	Anything earlier than the chain time; claimed in-record timestamps are the submitter's assertions
+any	—	That any formula named in a record ran, or ran correctly: a formula fingerprint proves which formula was declared and that it is unaltered since — definition retention, never execution correctness
+
+A verifier that shows a checkmark without stating what it attests is out of conformance with the specification, whatever its cryptography. The same honesty binds this document: a PASS makes the record trustworthy as evidence; judging whether it was right in the first place is your craft, practiced on evidence that cannot shift under you.
+
+5. Failure modes, read correctly
+A hash mismatch at any step — the material does not reproduce the commitment: the bytes changed, or the wrong salt/proof/header was supplied. Investigate; do not average it away.
+Missing material (a lost salt, missing bytes) with the anchor itself confirmed on chain — the correct verdict is material unavailable, custodian named, never "tampered": absence of proof material is not evidence of alteration. It is, permanently, absence of proof.
+A refused padding claim — working as designed; a proof for a padding slot must never verify.
+
+DUNIN7 — Done In Seven LLC — Miami, Florida FORAY — Auditor Verification Walk — v1_2 — 2026-11-25
+
+← Implementers · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

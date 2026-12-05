@@ -1,0 +1,129 @@
+SOURCE: https://foray.dunin7.com/examples
+CAPTURED: 2026-12-05
+TITLE: Worked examples — FORAY
+DESCRIPTION: Eleven worked FORAY records — machine-generated from the published rules and checked, spanning business and governance.
+
+FORAY Protocol
+Start here
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+Technical
+Plain English
+Worked examples
+
+Eleven records on the 4.3 F-coded wire — every one emitted by the FORAY generator and validated with zero findings. No example on this site is hand-written.
+
+THE SET
+
+Business and governance, one model
+Cash Sale: Action-Only Record
+
+A walk-in cash sale — no contract, no receivable, one component
+
+template action-only-cash-receipt
+
+Read →
+
+Depreciation: Accrual-Only Adjusting Entry
+
+Month-end recognition with a formula block and no settlement
+
+template accrual-led-depreciation
+
+Read →
+
+Combined Payment: One Action, Two Allocations
+
+A single wire clears two expected invoice payments — attributed exactly
+
+template multi-allocation-settlement
+
+Read →
+
+Auto Loan: Origination Through First Payment
+
+A full four-component chain with two Actions
+
+template auto-loan
+
+Read →
+
+Solar PPA: Monthly Generation and Settlement
+
+Term maturity, two Accruals, and a partial allocation after curtailment
+
+template energy-ppa
+
+Read →
+
+FX Spot: USD/JPY With Two Settlement Legs
+
+Element-scope asset type and a zero-decimal JPY allocation
+
+template fx-spot
+
+Read →
+
+Work Order: Materials, Labor, and Overhead Roll-Up
+
+Three Accruals rolled into one completion Anticipation and an inventory transfer
+
+template manufacturing
+
+Read →
+
+Overnight Repo: Opening and Closing Legs
+
+Collateralized funding with an 11-significant-digit exact settlement
+
+template overnight-repo
+
+Read →
+
+Salesforce Opportunity: Closed-Won to Cash
+
+Adaptor-mediated origination — the source system’s key rides in F2
+
+template salesforce-opportunity
+
+Read →
+
+Governance: An Agent Activity Record
+
+The governance column’s public example — authority, policy, expectation, act
+
+template governance-agent-activity
+
+Read →
+
+Payroll: Salted Identities and Residue
+
+A disbursement with a salted record owner and residue at both positions
+
+template residue-and-salted-owner
+
+Read →
+
+Each page shows the record as readable JSON, its single-line canonical byte form, and the SHA-256 of exactly those bytes — reproducible with any SHA-256 tool. Records are teaching examples: no anchoring has occurred or is implied.
+
+DUNIN7
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+FORAY Information — foray@dunin7.com
+Site copy v2.3 — 2026-07-26
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

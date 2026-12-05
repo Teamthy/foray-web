@@ -1,0 +1,67 @@
+SOURCE: https://foray.dunin7.com/guides/manufacturing-supply-chain
+CAPTURED: 2026-12-05
+TITLE: Manufacturing & supply chain — FORAY sector guide
+DESCRIPTION: Tamper-evident work-order, inventory, and supplier-payment evidence: cost roll-ups, exact attribution, and the honest boundary on provenance claims.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Manufacturing & supply chain
+
+Work orders, inventory movements, and supplier payments — with the provenance boundary stated honestly
+
+THE EVIDENCE PROBLEM
+
+Cost truth and movement truth, months later
+
+A work order's cost buildup. An inventory transfer. A supplier payment cleared against several invoices. Each is easy to record and hard to prove later. The question becomes: does today's record match what the MES or ERP held at the time? Supply chains add a second problem: claims about origin and handling, made by many parties over months. There the dispute is rarely about what the record says. It is usually: is this the record, and who said so? FORAY answers the first half completely: every anchored record is tamper-evident, and any later edit breaks the match against the public chain. On the other half, it states its boundary plainly — it never claims too much.
+
+FORAY RECORDS IN THIS SECTOR
+
+Roll-ups, transfers, and supplier settlement
+
+A purchase order or supply agreement goes on record as an Arrangement — who committed to what, from when. Materials, labor, and overhead amounts are Accruals — each worked out, with its method and inputs on record. An expected completion or expected payment is an Anticipation. The transfer or payment is an Action — what actually happened. The worked examples (technical pages — full records, every field shown):
+
+Work Order: Materials, Labor, and Overhead Roll-Up — three cost Accruals rolled into one expected finished-goods transfer, plus the inventory-movement Action that completes it. This is the sector's central evidence shape, end to end.
+Combined Payment: One Action, Two Allocations — a supplier payment cleared against two expected invoice payments. The parts must add up to the total exactly — to the cent, no rounding grace.
+Cash Sale: Action-Only Record — the simplest case, proving the structure flexes: a sale with no contract and no receivable is one Action and nothing else.
+The proofs page's finance record is itself an accounts-payable settlement against a purchase order. That is the sector's daily transaction — anchored on mainnet, with complete custody material published.
+
+Provenance, stated exactly. Provenance claims — origin, handling, certification — are statements made by named parties. FORAY proves what each party claimed, and that nobody altered the claim since. The trust model states the claim ladder precisely, including the attestation posture. Outside documents (certificates, inspection reports) travel with the record as fingerprint-identified references, and the holder keeps the documents themselves.
+
+CUSTODY
+
+What a holder keeps
+
+The anchor is permanent. The holder's ability to use it lasts exactly as long as their custody. For every anchored record, the holder keeps five things:
+
+the exact record bytes,
+everything that came back at anchoring (including the salt),
+the formula packages behind the declared methods,
+the referenced outside documents themselves — a fingerprint reference proves nothing if the document is gone,
+and the anchor reference.
+
+The Evidence Custody Model (technical — for specialists) states the full package and the retention rules. The custody sheet shows the set is complete.
+
+VERIFICATION
+
+What verification looks like
+
+Whoever holds a record can check it, without asking DUNIN7. The proofs page shows the whole check against live mainnet anchors. The Verifier Specification (technical — for specialists) spells out the same steps for anyone who builds their own checker. A validation PASS means one thing: the record follows the published format. The trust model states exactly what every FORAY proof covers.
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

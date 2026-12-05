@@ -38,6 +38,7 @@ Open http://localhost:3000.
 | `npm run check:tokens` | Fail on colours or font names outside `app/tokens.css` |
 | `npm run check:contrast` | Check text contrast for both themes |
 | `npm run check:links` | Fail on internal links with no matching route |
+| `npm run check:source` | Fail if the saved site text changed, or an approved item is not a word-for-word quote |
 | `npm run check` | Run all of the checks above, except the build |
 | `npm run test` | Run the tests |
 
@@ -52,6 +53,7 @@ CI runs lint, typecheck, the three checks, the tests and the build on every pull
 | Pages (36 planned routes) | `app/` |
 | Shared components | `components/` |
 | All page words, navigation and gaps | `content/` |
+| The saved text of the current site (read only) | `content/source/` |
 | Open content gaps | `content/GAPS.md` |
 | The component showcase (not indexed) | `/design-system` |
 | Checks run by CI | `scripts/` |
@@ -93,7 +95,7 @@ Rules that apply to everyone:
 
 ## Words and licence
 
-The site's words belong to DUNIN7. The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The code of DUNIN7's validator and anchoring service is DUNIN7's, all rights reserved.
+The site's words belong to DUNIN7. The text of the current site is saved in `content/source/`, by the owner's decision of 5 December 2026, as the one source for every page. Do not edit it. `npm run check:source` guards it. The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The code of DUNIN7's validator and anchoring service is DUNIN7's, all rights reserved.
 
 The licence for this website's own code is not decided yet. `LICENSE` still holds the notice that arrived with the starter this repo began from. The owner and DUNIN7 should settle it before launch.
 

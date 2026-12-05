@@ -30,7 +30,7 @@ If two of these disagree, stop and ask the lead agent. Do not pick one.
 - **Tokens only.** Every colour, font size, space and radius comes from `app/tokens.css`. No hex codes, no pixel values for colour or type outside that file. The lint rule fails the build if you break this.
 - **Components first.** Build a piece once in `components/`, show all its states on `/design-system`, then use it. Never restyle a piece on a page.
 - **Templates, not pages.** Each page uses one of the six templates in the spec. Do not invent a seventh. If a page needs one, ask.
-- **Words are not yours.** Copy comes from the stored source text with a source tag. You do not rewrite, shorten or improve it. A gap stays as a visible `[BRACKET]` and goes in `content/GAPS.md`.
+- **Words are not yours.** Copy comes from the stored source text in `content/source/` with a source tag. Never edit those files. `npm run check:source` fails if a file changes or if an approved item is not a word-for-word quote. You do not rewrite, shorten or improve it. A gap stays as a visible `[BRACKET]` and goes in `content/GAPS.md`.
 - **Check against the spec, not memory.** Before you say a component is done, open the spec row for it and tick each value: size, padding, radius, states, both themes.
 - **Screenshots decide.** Take the page at 375, 768 and 1440 px in light and dark. Compare with the baseline. A difference you did not intend is a bug.
 - **No outside references.** Do not name, link or copy any other site, template or image in code, comments, filenames or commits.

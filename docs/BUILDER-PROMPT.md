@@ -57,7 +57,7 @@ Your first task is T-05 (content model and `content/GAPS.md`). Then T-06 to T-10
 - Do not put secrets in code, tests, logs or chat. Do not invent a fingerprint, transaction ID or API response and show it as real. A sample is allowed only when it is labelled as a sample.
 - Do not read, copy or publish anything from the Stele test kit or its results. It is private.
 - Do not commit to `main`. Do not force-push, rebase or amend a commit that is already pushed. Do not merge your own pull request. Do not delete another agent's branch.
-- Do not commit the saved text of the current FORAY site. It belongs to DUNIN7 and the owner has not approved it yet.
+- The saved text of the current FORAY site is in `content/source/`, committed by the owner's decision of 5 December. Never edit those files. Fill pages from them word for word. A content item may be marked `"approved"` only if its text is a word-for-word quote of its source page; `npm run check:source` fails otherwise. Marvin's approval of each claim is still needed before the public launch.
 - Do not leave starter wording in the shipped site. Remove `studio/`, the starter pages (about, services, contact) and workshop files (`BRAND.md`, `DESIGN.md`, `FRAMEWORK.md`, `prompts/`, `skills/my-brand/`, `references/`, `taste/`, `START-HERE.md`) when the task that replaces them reaches them.
 
 ## 5. When to stop and ask

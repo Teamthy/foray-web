@@ -1,0 +1,96 @@
+SOURCE: https://foray.dunin7.com/about
+CAPTURED: 2026-12-05
+TITLE: About — FORAY
+DESCRIPTION: FORAY defines the form of tamper-evident transaction evidence: published rules for writing records, anchoring them, and checking them.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+About FORAY
+
+FORAY is an open, published rulebook for business records that prove themselves. You write a record once. It gets a fingerprint and an anchor. From that moment, anyone can prove it never changed. The name comes from "4A" — the four kinds of parts a record can carry:
+
+Arrangements — agreements made: contracts, terms, who committed to what
+Accruals — amounts worked out: the formulas and their results
+Anticipations — what comes next: schedules, conditions
+Actions — what actually happened: amounts, dates, status
+
+Anyone can check a record written this way without seeing what is in it. Only fingerprints reach the public chain. The record stays with its owner.
+
+DUNIN7
+publishes the rulebook
+Your systems
+produce FORAY records
+Auditors, regulators,
+platforms
+check the records themselves
+open rules
+records
+No vendor in the middle: the same published rules serve everyone, and anyone can run the check.
+
+HISTORY
+
+Where FORAY came from
+
+DUNIN7 built the first blockchain version of FORAY for a public data challenge on Kaspa — its first proving ground. Since July 2026, FORAY has anchored real, verified records on the Kaspa mainnet. Today it runs as an open, published standard. DUNIN7 publishes the rules and the tools. Systems that create records follow them. People who check records rely on them.
+
+WHERE FORAY APPLIES
+
+Sectors that have to prove their records
+Defense contractors
+
+DCAA compliance, cost accounting, labor tracking, and contracts — all as tamper-evident records.
+
+Guide →
+
+Financial services
+
+SOX and Basel III rules, priced derivatives, and deals with many parties.
+
+Guide →
+
+Manufacturing & supply chain
+
+Origin claims, work orders, inventory moves, supplier payments.
+
+Guide →
+
+Energy
+
+Power purchase agreements, renewable energy credits, and settlements built from meter readings.
+
+Guide →
+
+The same holds beyond enterprise audit. As software agents begin making commitments that matter, FORAY is the evidence layer for overseeing them. It sits alongside Stele (identity) and GRANTHA (containment) in the wider DUNIN7 suite.
+
+AI DISCLOSURE
+
+How this work is made
+
+This project uses AI assistance. Claude (Anthropic) helped create the documentation, the examples, and the demo materials. The project author reviewed and validated all of it.
+
+The FORAY concept, the design choices, and the business strategy are DUNIN7's original work.
+
+CONTACT
+
+Get in touch
+
+FORAY Information
+foray@dunin7.com
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

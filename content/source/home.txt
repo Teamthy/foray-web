@@ -1,0 +1,122 @@
+SOURCE: https://foray.dunin7.com/
+CAPTURED: 2026-12-05
+TITLE: FORAY — An open protocol for tamper-evident transaction evidence
+DESCRIPTION: FORAY is an open protocol standard for tamper-evident transaction evidence. It defines the form of the record and publishes the rules for making, anchoring, and checking it — for anyone to implement.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+FORAY
+Tamper-evident transaction evidence
+
+An open protocol for the form of the record — not the system that produces it.
+
+FORAY is an open, published way to make business records tamper-evident: provably unchanged from the moment they exist. DUNIN7 publishes the rules and the tools. Systems that create records follow them. People who check records rely on them. DUNIN7 competes with neither side.
+
+Standards like this spread by pull, not push. The parties who need the evidence demand it — nobody has to connect systems one vendor at a time.
+
+New to FORAY? The plain-English companion explains what it is, why it exists, and what it means for you.
+
+Try it: describe a transaction and see it as a FORAY record, checked by the live validator and, if you choose, anchored on Kaspa. try-foray.dunin7.com
+
+THE PROBLEM
+
+Transaction evidence you can't take outside the building
+
+Enterprises spend heavily on audits, and the core difficulty never changes. You must prove — to someone who does not trust your systems — that a transaction happened the way your records say it did.
+
+Fragmented records
+
+Contracts in one system, calculations in spreadsheets, payments in another. Anyone verifying the full picture must reconstruct it manually, across systems that don't share a format.
+
+Records that can be revised
+
+Conventional audit logs often live in the same databases as the transactions, under the same administrators. The people best placed to commit fraud are also best placed to adjust the trail that would reveal it.
+
+Late detection
+
+Problems surface months or years later, at periodic audits. By then the record has often moved systems, gone to archive, or quietly changed — and nobody can prove which version came first.
+
+Privacy against transparency
+
+Full transparency exposes competitive secrets; full privacy prevents verification. Most systems pick one and give up the other.
+
+WHAT FORAY DOES ABOUT IT
+
+Records that prove themselves
+
+Every FORAY record gets a fingerprint unique to its exact contents. That fingerprint locks into a public entry on a blockchain nobody can edit. From then on, any change to any copy shows: the changed copy no longer matches the public entry. Your records never leave you, and the public entry reveals nothing about what they say.
+
+An event
+a payment, a decision
+FORAY record
+what happened, written down
+Fingerprint
+unique to these exact bytes
+Public entry
+a blockchain nobody can edit
+Changed copy
+one character different
+Different
+fingerprint
+✗
+no match
+the match breaks — the change shows
+
+WHERE TO START
+
+Three pages tell the story
+
+The plain-English companion is the front door: what FORAY is, why it exists, and what it means for you. The trust model says exactly what a FORAY proof covers — and where its job ends. The proofs page shows a real record checked, end to end. And the industry guides speak your sector's language.
+
+Why a protocol, not a product
+
+Transaction evidence is only useful if anyone can check it at any time — without trusting the system, or the company, behind it. That rules out a product. A product's evidence dies with its vendor. A protocol's evidence survives, because the rules for making and checking records are public. FORAY therefore defines the form of tamper-evident records: published rules that anyone can implement and anyone can check. DUNIN7 publishes the rules and the tools. Systems that create records follow them. People who check records rely on them.
+
+You don't buy FORAY. You require it, or you implement it.
+
+Adopted by demand, not sold by integration
+
+DUNIN7 does not spread FORAY by plugging it into each business system, vendor by vendor. Customers drive adoption. A company writes the requirement into its purchasing or renewal terms — records in the published FORAY format, anchored — and the vendor follows the published rules to meet it. This is how open standards spread. Nobody buys them; buyers require them of the systems they already use. And a requirement only works when anyone can check it. That is why the rules are public.
+
+What an anchor proves
+
+An anchor proves who asserted what, and when. It also proves the assertion has not changed since. Tamper-evidence changes the economics of lying: a false record must be born false — complete and consistent from the start — and it stays tied to its maker for good. It cannot be quietly revised when questions come. For evidence whose proof material is held per the custody model, FORAY makes any alteration since anchoring detectable — so the record an auditor examines is provably the record originally produced, or provably not. The trust model states exactly what every FORAY proof covers.
+
+WHO RELIES ON IT
+
+Enterprise audit today. AI-agent oversight next.
+
+Auditors and regulators, checking that the records they examine are the records originally made. Companies whose systems each describe the same deal differently — FORAY doesn't change the systems. It gives their evidence one common, checkable form, so records from two platforms can be compared the same way. And software agents are starting to make commitments that matter. The question is the same — who committed to what, and when, and has the record changed? So is the answer.
+
+Why Kaspa first?
+
+Each public entry comes from a record's fingerprint, and it reveals nothing about the record. FORAY writes the entry to Kaspa — a public blockchain chosen because entries are fast and cheap enough to record business as it happens. Kaspa is the first home for those entries, not the only one the design allows.
+
+The evidence layer has to outlive the systems it evidences, and it has to be checkable by parties who trust none of them. That is a protocol's job, not a product's.
+
+You don't buy FORAY. You require it, or you implement it.
+
+REAL TODAY
+
+Two records you can check right now
+
+Two real records sit anchored on Kaspa right now — one finance, one governance. We publish everything you need to check them. The proofs page shows each one checked, end to end.
+
+See a record checked →
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

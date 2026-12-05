@@ -1,0 +1,65 @@
+SOURCE: https://foray.dunin7.com/guides/energy
+CAPTURED: 2026-12-05
+TITLE: Energy — FORAY sector guide
+DESCRIPTION: Tamper-evident PPA, metered-settlement, and renewable-credit evidence: term commitments, computed settlements, and curtailment attribution as FORAY records.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Energy
+
+Long-term commitments, meter-based settlement, and evidence built for asset-length horizons
+
+THE EVIDENCE PROBLEM
+
+Decade-scale agreements, month-scale settlements, dispute-scale scrutiny
+
+A power purchase agreement binds parties for decades. It settles every month, from meter readings, computed prices, and curtailment adjustments. Renewable-credit accounting layers transfer records on top. Sooner or later, a settlement lands in dispute — this month, or in year twelve. The questions are always the same. What did the meter say? Which formula set the invoice amount? What actually got paid, against the amount everyone expected? And are the records under review the records that existed then? The parties' systems disagree exactly when the money disagrees. FORAY gives each settlement record an anchored commitment on a public chain. If anyone restates a record later, the change shows: the bytes no longer reproduce the anchor. And the evidence lasts as long as the asset does, because old records stay accepted and checkable, for good.
+
+FORAY RECORDS IN THIS SECTOR
+
+The PPA chain, worked
+
+The agreement goes on record as an Arrangement: who committed to what, from when, with its term on record. Each period's generated amount is an Accrual: a worked-out number, with its method and inputs (meter reading, contract price) on record. The expected monthly payment is an Anticipation. The payment itself is an Action: what actually happened, with every part split out exactly. The worked examples (technical pages — full records, every field shown):
+
+Solar PPA: Monthly Generation and Settlement — the sector's record, end to end. A term Arrangement, two generation Accruals, and a partial payment after curtailment — split exactly across what was and wasn't delivered.
+Depreciation: Accrual-Only Adjusting Entry — shows what a record keeps for every declared computation: the method, its named inputs, its result, and the formula's own fingerprint. The method locks in with the record. Years later, you can still prove it never changed. A meter-based settlement carries its method the same way.
+Combined Payment: One Action, Two Allocations — one payment cleared against several invoices. The parts must add up to the total exactly — to the cent, no rounding grace.
+
+There is no renewable-credit example yet. A credit transfer is a payment-style record pointing back to its agreement, attributed exactly — the same shapes above. Any future sector example will come from FORAY's tools, built from the published rules. No example anywhere on this site is hand-written.
+
+CUSTODY
+
+What a holder keeps
+
+The anchor is permanent. The holder's ability to use it lasts exactly as long as their custody. In this sector, custody must be planned on the asset's horizon, not the accounting period's. For every anchored record, the holder keeps four things:
+
+the exact record bytes,
+everything that came back at anchoring (including the salt),
+the formula packages behind the settlement math,
+and the anchor reference.
+
+A custody sheet shows the set is complete. A second party can re-check it. Custody must outlive the people who captured it. The Evidence Custody Model (technical — for specialists) states the full package, the retention rules, the refresh schedule, and what happens at handover.
+
+VERIFICATION
+
+What verification looks like
+
+Whoever holds a record can check it, without asking DUNIN7. The proofs page shows the whole check against live mainnet anchors. Take the record's fingerprint. Rebuild the public entry with the salt. Match it on the chain. The Verifier Specification (technical — for specialists) spells out the same steps for anyone who builds their own checker. A validation PASS means one thing: the record follows the published format. The trust model states exactly what every FORAY proof covers.
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.
