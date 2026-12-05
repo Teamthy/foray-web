@@ -61,11 +61,11 @@ export const homeItems: readonly ContentItem[] = [
   draft("who-1-title", "heading", "Audit with evidence that holds still"),
   draft("who-1", "paragraph", "Auditors and regulators check that the records they examine are the records originally made."),
   draft("who-2-title", "heading", "Compare records across systems"),
-  draft("who-2", "paragraph", "Two platforms describe the same deal differently. FORAY gives their evidence one common, checkable form."),
+  draft("who-2", "paragraph", "The same transaction in your ERP, your bank file and your contract store can be matched by fingerprint, not by hand."),
   draft("who-3-title", "heading", "Oversee AI agents"),
-  draft("who-3", "paragraph", "Software agents now make commitments that matter. FORAY records who committed to what, and when."),
+  draft("who-3", "paragraph", "Each agent action, and the authority it acted under, becomes a record anyone can check afterward."),
   draft("who-4-title", "heading", "Speak your sector's language"),
-  draft("who-4", "paragraph", "Guides for defense contractors, financial services, manufacturing and energy.", "/guides"),
+  draft("who-4", "paragraph", "Finance, supply chain, health and public sector records use the terms your people already use, in the same common form.", "/guides"),
 
   // Where to start
   draft("start-label", "label", "Where to start"),
@@ -106,7 +106,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("proof-4-by", "label", "How it spreads"),
   draft("proof-5", "paragraph", "Entries go to Kaspa, fast and cheap enough to record business as it happens. The first home, not the only one."),
   draft("proof-5-by", "label", "Why Kaspa first"),
-  draft("proof-6", "paragraph", "Two real records sit anchored on Kaspa right now. One finance, one governance. Check them yourself."),
+  draft("proof-6", "paragraph", "Two real records sit anchored on Kaspa right now. One finance, one decision record. Check them yourself."),
   draft("proof-6-by", "label", "Real today"),
 
   // FAQ
@@ -118,9 +118,9 @@ export const homeItems: readonly ContentItem[] = [
   draft("cta-sub", "paragraph", "Describe a transaction and see it as a FORAY record, checked by the live validator."),
 
   // Footer
-  draft("footer-about", "paragraph", "An open protocol for tamper-evident transaction evidence. DUNIN7 publishes the rules and the tools."),
+  draft("footer-about", "paragraph", "An open protocol for tamper-evident records. DUNIN7 publishes the rules and the tools."),
   quote("information-address", "paragraph", "FORAY Information — foray@dunin7.com"),
-  quote("licence", "paragraph", "The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved."),
+  draft("licence", "paragraph", "The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 license (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved."),
 ];
 
 const byId = new Map(homeItems.map((entry) => [entry.id, entry.text]));

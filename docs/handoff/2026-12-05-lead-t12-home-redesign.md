@@ -125,3 +125,18 @@ Still open, and not mine to close:
 - Arrangement, Accrual, Anticipation and Action get a tooltip on first use in each paragraph on example pages (content/codes.ts, drafts for Marvin).
 - Open for Marvin: the repo example does not say how 44,166.67 USD interest is worked out (5.30% for 3 days). The day-count basis is not in our sources, so we did not state it.
 - Status: pushed on feat/t20-units-and-answers. Not merged or deployed yet.
+
+## T-21: Marvin's site comments
+
+Done (all text is a draft for Marvin, taken from his comments):
+- Home quote cards: removed the [Name] and [Role, organisation] lines. Each card keeps its heading label.
+- "Real today" now reads "One finance, one decision record."
+- "Who relies on it": new text for Compare records, Oversee AI agents, and Speak your sector's language.
+- Dashboard sample: the Agent deploy row now shows Anchored, Batch 95, Today 08:50.
+- Footer: "tamper-evident records"; the Glossary link appears once (under Understand).
+- Footer columns now match the header: Understand, Standard, Docs, Examples, Guides. Five columns on desktop, three on tablet, one on phone.
+- US spelling: "organizations" (F5 tooltip), "License" (nav label, page title, footer text, licence paragraph). The route stays /licence so existing links keep working. The licence paragraph is now a draft, not a verbatim quote, because of the spelling change.
+
+Next:
+- Marvin: other British spellings remain (authorised, canonicalisation, serialised, reorganisation, Summarised). Ask whether to change them too.
+- Open PR, merge, deploy when the owner says so.

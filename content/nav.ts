@@ -39,7 +39,7 @@ export const routes: Readonly<Record<string, Route>> = {
   "/guides/financial-services": { label: "Financial services", template: "article" },
   "/guides/manufacturing-supply-chain": { label: "Manufacturing supply chain", template: "article" },
   "/guides/energy": { label: "Energy", template: "article" },
-  "/licence": { label: "Licence", template: "legal" },
+  "/licence": { label: "License", template: "legal" },
 };
 
 function items(paths: string[]) {

@@ -116,7 +116,6 @@ export default function HomePage() {
           {[1, 2, 6].map((n) => <figure className="home-cell home-quote" key={n}>
             <span className="home-quote__marks">{h(`proof-${n}-by`)}</span>
             <blockquote>{h(`proof-${n}`)}</blockquote>
-            <figcaption><span className="home-quote__avatar" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M6 38a14 14 0 0 1 28 0z" /></svg></span><span><strong>{homeUi.proofPerson.name}</strong><small>{homeUi.proofPerson.role}</small></span></figcaption>
           </figure>)}
         </HomeGrid>
       </HomeSection>
