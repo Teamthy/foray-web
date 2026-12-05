@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { HomeGrid, HomeHead, HomeSection } from "@/components/HomeSection";
 import { HomeUseCases } from "@/components/HomeUseCases";
 import { LedgerRules } from "@/components/LedgerRules";
-import { RecordCard } from "@/components/RecordCard";
+import { ProductDashboard } from "@/components/ProductDashboard";
 import { Accordion } from "@/components/Accordion";
 import { ArrowUpRightIcon, HomeIcon, PlusIcon, tileMarks, type homeIcons } from "@/components/icons";
 import { h } from "@/content/home";
@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="home-showcase">
             <HomeUseCases items={cases.map((icon, i) => ({ title: h(`who-${i + 1}-title`), body: h(`who-${i + 1}`), icon: <HomeIcon name={icon} /> }))} />
             <div className="home-stage">
-              <RecordCard />
+              <ProductDashboard />
             </div>
           </div>
         </div>
@@ -93,9 +93,9 @@ export default function HomePage() {
         <HomeHead label={h("proof-label")} id="proof-title" title={h("proof-title")} />
         <HomeGrid columns={3}>
           {[1, 2, 3, 4, 5, 6].map((n) => <figure className="home-cell home-quote" key={n}>
-            <span className="home-quote__marks" aria-hidden="true">{"■■■■■"}</span>
+            <span className="home-quote__marks">{h(`proof-${n}-by`)}</span>
             <blockquote>{h(`proof-${n}`)}</blockquote>
-            <figcaption><span className="home-quote__avatar" aria-hidden="true">F</span><span><strong>{h(`proof-${n}-by`)}</strong><small>FORAY</small></span></figcaption>
+            <figcaption><span className="home-quote__avatar" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" /><path d="M6 38a14 14 0 0 1 28 0z" /></svg></span><span><strong>{homeUi.proofPerson.name}</strong><small>{homeUi.proofPerson.role}</small></span></figcaption>
           </figure>)}
         </HomeGrid>
       </HomeSection>
