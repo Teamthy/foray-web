@@ -35,7 +35,7 @@ Your first task is T-05 (content model and `content/GAPS.md`). Then T-06 to T-10
 - Build each component once in `components/` and show it in every state on `/design-system`. Use the six page templates. Do not invent a seventh.
 - Put all page words in typed files under `content/`. Every claim carries a source tag that names the current-site page it came from. A fact you cannot source stays as a visible `[BRACKET]` and gets a line in `content/GAPS.md`.
 - Write the test first when the task has logic. Watch it fail, then make it pass.
-- Keep pages as server components. Client code only for the theme switch, the mobile menu, tabs and copy buttons.
+- Keep pages as server components. Client code only for the theme switch, the mobile and desktop menus, tabs, the shared copy button and the RecordCheck demo (spec 6.1).
 - Fonts (Outfit, Inter, JetBrains Mono) load through `next/font`. Newsreader was dropped on 5 December.
 - Meet the accessibility rules in the spec: one h1 per page, skip link, visible focus, 44 px targets, no horizontal scroll at 360 px, `prefers-reduced-motion` respected.
 - Check your own work before asking for review:
