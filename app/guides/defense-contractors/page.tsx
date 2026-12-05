@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { StubPage } from "@/components/StubPage";
-import { routes } from "@/content/nav";
+import { RoutePage } from "@/components/RoutePage";
 
 export const metadata: Metadata = { robots: { index: false } };
 
 export default function Page() {
-  const routePath = "/guides/defense-contractors";
-  return <StubPage title={routes[routePath].label} template={routes[routePath].template} routePath={routePath} />;
+  return <RoutePage route="/guides/defense-contractors" />;
 }

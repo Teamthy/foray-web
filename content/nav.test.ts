@@ -28,14 +28,13 @@ test("every stub is listed as not built and has an intended template", () => {
 });
 
 
-test("every temporary route uses the wrapper and opts out of indexing", () => {
+test("every route page uses its template and opts out of indexing until built", () => {
   for (const path of Object.keys(routes)) {
     if (path === "/") continue;
     const source = readFileSync(new URL(`../app${path}/page.tsx`, import.meta.url), "utf8");
     assert.match(source, /robots:\s*\{\s*index:\s*false/);
-    assert.match(source, /<StubPage\b/);
-    assert.match(source, /title=\{routes\[routePath\]\.label\}/);
-    assert.ok(source.includes(`const routePath = "${path}"`));
+    assert.ok(source.includes(`<RoutePage route="${path}" />`), path);
+    assert.doesNotMatch(source, /StubPage/);
   }
 });
 
