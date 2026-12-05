@@ -43,3 +43,26 @@ Next:
 
 Blocked:
 - Marvin must approve all draft copy before launch.
+
+## Every page written
+
+Done:
+- The theme button is in the header only. The footer no longer has one.
+- feat/t11-content-2 (batch 2) is merged into this branch.
+- scripts/make-page-text.mjs now also reads the document pages (specs and integrator docs), which have no site menu. A source script becomes one code block.
+- Every route now has text. No placeholders and no "not built" pages remain. GAPS.md says so.
+- Edited copy, all drafts for Marvin:
+  - content/rewrite.ts: Companion, Trust model, Proofs, About, Glossary, plus the overlay() helper.
+  - content/rewrite-docs.ts: Docs, Onboarding, Implementers, Specification.
+  - content/rewrite-guides.ts: Guides and the four sector guides, and the Examples index.
+  - content/rewrite-examples.ts: the eleven examples. Records, canonical lines, hashes and the observe lists stay word for word.
+  - content/rewrite-integrate.ts: Credential guide, Custody receiver guide, Verification walk, Payload example.
+  - content/rewrite-specs.ts: API reference, Custody model, Verifier spec. These are normative, so only the opening is rewritten. Their rules stay word for word. Revision history, superseded wording, provenance appendices and contact footers are cut.
+- Index cards show the first sentence of each page in place of "[SUMMARY]".
+- The licence page has a title.
+
+Next:
+- Marvin reviews all draft copy. He should look hardest at the specs decision: rules kept verbatim, history cut.
+
+Blocked:
+- Launch waits on Marvin's approval of the drafts.

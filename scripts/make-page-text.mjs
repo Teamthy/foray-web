@@ -8,8 +8,16 @@ const labelRe = /^[A-Z0-9][A-Z0-9 ’'&,.\-—:?/]+$/;
 
 function items(route) {
   const lines = readFileSync(file(route), "utf8").split("\n");
-  const start = lines.indexOf("Plain English") + 1;
-  const end = lines.lastIndexOf("DUNIN7");
+  // Site pages start after the menu and end at the footer. Documents start after the header
+  // lines and end at the back link.
+  const menu = lines.indexOf("Plain English");
+  const start = menu >= 0 ? menu + 1 : lines.findIndex((l) => l.startsWith("DESCRIPTION:")) + 1;
+  const back = lines.findIndex((l) => l.startsWith("← "));
+  const end = menu >= 0 ? lines.lastIndexOf("DUNIN7") : back >= 0 ? back : lines.length;
+  // A source file (a script) is one code block.
+  if (route.endsWith("-example") && lines[start + 1]?.startsWith("//")) {
+    return [{ id: "c1", kind: "code", text: lines.slice(start, end).join("\n").trim() }];
+  }
   const blocks = lines.slice(start, end).join("\n").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const out = [];
   let n = 0;

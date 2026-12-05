@@ -2,39 +2,11 @@
 
 The owner approved committing the site text on 2026-12-05 (`content/source/`). These entries now await filling from that text, and Marvin's approval of the wording. Replace each placeholder with approved verbatim text and remove its row. Source tags in `pages.ts` identify the source page and capture date. The licence source is the home page footer.
 
-| Route | Item ID | Placeholder |
-| --- | --- | --- |
-| `/specs/custody-model` | `title` | `[TITLE]` |
-| `/specs/custody-model` | `body` | `[BODY]` |
-| `/specs/verifier` | `title` | `[TITLE]` |
-| `/specs/verifier` | `body` | `[BODY]` |
-| `/docs/api-reference` | `title` | `[TITLE]` |
-| `/docs/api-reference` | `body` | `[BODY]` |
-| `/docs/client-credentials` | `title` | `[TITLE]` |
-| `/docs/client-credentials` | `body` | `[BODY]` |
-| `/docs/custody-receiver` | `title` | `[TITLE]` |
-| `/docs/custody-receiver` | `body` | `[BODY]` |
-| `/docs/auditor-verification-walk` | `title` | `[TITLE]` |
-| `/docs/auditor-verification-walk` | `body` | `[BODY]` |
-| `/docs/custody-payload-example` | `title` | `[TITLE]` |
-| `/docs/custody-payload-example` | `body` | `[BODY]` |
-| `/docs/custody-receiver-example` | `title` | `[TITLE]` |
-| `/docs/custody-receiver-example` | `body` | `[BODY]` |
-| `/licence` | `title` | `[TITLE]` |
+No placeholders remain. Every page carries text. Edited copy is marked "draft" in `content/rewrite*.ts` and awaits Marvin's approval.
 
 ## Pages not built
 
-| Route | Status |
-| --- | --- |
-| `/specs/custody-model` | page not built |
-| `/specs/verifier` | page not built |
-| `/docs/api-reference` | page not built |
-| `/docs/client-credentials` | page not built |
-| `/docs/custody-receiver` | page not built |
-| `/docs/auditor-verification-walk` | page not built |
-| `/docs/custody-payload-example` | page not built |
-| `/docs/custody-receiver-example` | page not built |
-| `/licence` | page not built |
+None. Every route is built.
 
 ## Tasks
 

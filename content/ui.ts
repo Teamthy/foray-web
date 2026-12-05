@@ -19,7 +19,6 @@ export const ui = {
   notBuilt: "Page not built yet.",
   recordLabel: "Record",
   recordPlaceholder: "[RECORD]",
-  summaryPlaceholder: "[SUMMARY]",
   sectionNav: "In this section",
 } as const;
 

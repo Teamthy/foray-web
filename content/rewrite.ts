@@ -154,3 +154,17 @@ export const rewrite: Readonly<Record<string, PageContent>> = {
     ["p15", "paragraph", "FORAY's live checker. Send it a record and it answers PASS or lists each problem by name."],
   ]),
 };
+
+// Overlay edits on the word-for-word page text. An id mapped to text becomes a draft with that
+// text. An id mapped to null is dropped. Ids not listed (code, tables, hashes) stay approved quotes.
+type Edit = string | null | [ContentItem["kind"], string];
+export function overlay(base: PageContent, edits: Readonly<Record<string, Edit>>): PageContent {
+  for (const id of Object.keys(edits)) if (!base.some((item) => item.id === id)) throw new Error(`Unknown item ${id} in ${base[0]?.source.page}`);
+  return base.flatMap((item) => {
+    if (!(item.id in edits)) return [item];
+    const edit = edits[item.id];
+    if (edit === null) return [];
+    const [kind, text] = typeof edit === "string" ? [item.kind, edit] : edit;
+    return [{ ...item, kind, text, status: "draft" as const }];
+  });
+}

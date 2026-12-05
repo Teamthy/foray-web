@@ -54,11 +54,17 @@ function SectionNav({ route }: { route: string }) {
   </ul></nav>;
 }
 
+// A card's summary is the first sentence of the page's opening paragraph.
+function summary(path: string): string {
+  const lead = loadPage(path).find((item) => item.kind === "paragraph" && item.status !== "placeholder" && !item.text.startsWith("Version"));
+  return lead ? lead.text.split("\n")[0].split(/(?<=\.)\s/)[0] : "";
+}
+
 function Children({ route }: { route: string }) {
   const group = navigation.find((g) => g.items.some((i) => i.path === route));
   const items = (group?.items ?? []).filter((i) => i.path !== route);
   return <div className="container"><div className="page-cards">
-    {items.map((item) => <Card key={item.path} href={item.path}><h3>{item.label}</h3><p>{ui.summaryPlaceholder}</p></Card>)}
+    {items.map((item) => <Card key={item.path} href={item.path}><h3>{item.label}</h3>{summary(item.path) && <p>{summary(item.path)}</p>}</Card>)}
   </div></div>;
 }
 
