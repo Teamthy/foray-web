@@ -64,12 +64,39 @@ const PAIRS = [
   ["line-strong", "surface", 3],
 ];
 
+// Composite the 40% accent rule over the page background, quantized to sRGB bytes.
+function compositeRule(background, accent) {
+  const channel = (hex, offset) => parseInt(hex.slice(offset, offset + 2), 16);
+  const channels = [1, 3, 5].map((offset) => Math.round(channel(background, offset) * 0.6 + channel(accent, offset) * 0.4));
+  return "#" + channels.map((value) => value.toString(16).padStart(2, "0")).join("");
+}
+
 let failed = 0;
+const root = block(/^:root\s*\{/m) ?? "";
+if (!/--rule-strong:\s*color-mix\(in srgb,\s*var\(--accent\)\s+40%,\s*transparent\)\s*;/.test(root)) {
+  console.error("FAIL rule-strong must be the 40% accent mix specified for this check");
+  failed++;
+}
+for (const themeBlock of [block(/:root\[data-theme="dark"\]\s*\{/), block(/:root:not\(\[data-theme\]\)\s*\{/)]) {
+  if (/--rule-strong\s*:/.test(themeBlock ?? "")) {
+    console.error("FAIL rule-strong must not be overridden in the dark theme");
+    failed++;
+  }
+}
 function run(name, theme) {
   if (!Object.keys(theme).length) {
     console.error(`FAIL ${name}: no colour tokens found`);
     failed++;
     return;
+  }
+  if (theme.text && theme.bg && theme.accent) {
+    const measured = ratio(theme.text, compositeRule(theme.bg, theme.accent));
+    const ok = measured >= 4.5;
+    if (!ok) failed++;
+    console.log(`${ok ? "ok  " : "FAIL"} ${name} text on rule-strong over bg: ${measured.toFixed(2)} (min 4.5)`);
+  } else {
+    console.error(`FAIL ${name}: missing text, bg or accent for rule-strong`);
+    failed++;
   }
   for (const [fg, bg, min] of PAIRS) {
     if (!theme[fg] || !theme[bg]) {
