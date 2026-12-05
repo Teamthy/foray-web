@@ -9,31 +9,39 @@
 */
 
 :root {
-  /* ---------- Colour ---------- */
-  /* Page background. */
-  --color-bg: #ffffff;
-  /* Cards, image boxes, bands that sit on the page background. */
-  --color-surface: #f0f0f0;
-  /* Body text and headings. */
-  --color-text: #1a1a1a;
-  /* Secondary text, captions, hints. Keep contrast of 4.5:1 or more on bg and surface. */
-  --color-muted: #595959;
-  /* Links, buttons, the one colour that says "act here". Grey until you decide. */
-  --color-accent: #333333;
-  /* Text on top of the accent colour. */
-  --color-on-accent: #ffffff;
-  /* Lines, dividers, dashed image boxes. */
-  --color-border: #a6a6a6;
-  /* Keyboard focus outline. Must stand out on bg and surface. */
-  --color-focus: #000000;
+  /* ---------- Colour (design spec section 3.1) ---------- */
+  /* Light is the default. Dark is applied by data-theme or the system setting, see below. */
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-2: #f2f2ee;
+  --line: #d9d9d2;
+  --line-strong: #7c828c;
+  --text: #14161a;
+  --text-muted: #4b515c;
+  --text-faint: #656b76;
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  color-scheme: light;
+
+  /* Old starter names, kept so the starter pages still build. Remove in T-06 to T-08. */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--line-strong);
+  --color-focus: var(--accent);
 
   /* ---------- Fonts ---------- */
-  /* Headings. One strong typographic idea goes here. */
-  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  /* Everything else. */
+  /* Newsreader, Inter and JetBrains Mono load through next/font in T-06. */
+  --font-display: Georgia, "Times New Roman", serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-weight-body: 400;
-  --font-weight-display: 700;
+  --font-weight-display: 500;
   --line-height-body: 1.6;
   --line-height-display: 1.15;
   --letter-spacing-display: 0;
@@ -73,4 +81,38 @@
   /* ---------- Motion ---------- */
   --motion-duration: 150ms;
   --motion-ease: ease-out;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c0e;
+  --surface: #121418;
+  --surface-2: #181b20;
+  --line: #2a2f37;
+  --line-strong: #6b7280;
+  --text: #eceef1;
+  --text-muted: #a3a9b3;
+  --text-faint: #8a909b;
+  --accent: #5eead4;
+  --on-accent: #0b0c0e;
+  --ok: #4ade80;
+  --bad: #f87171;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0b0c0e;
+    --surface: #121418;
+    --surface-2: #181b20;
+    --line: #2a2f37;
+    --line-strong: #6b7280;
+    --text: #eceef1;
+    --text-muted: #a3a9b3;
+    --text-faint: #8a909b;
+    --accent: #5eead4;
+    --on-accent: #0b0c0e;
+    --ok: #4ade80;
+    --bad: #f87171;
+    color-scheme: dark;
+  }
 }
