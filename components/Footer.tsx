@@ -4,7 +4,6 @@ import { h } from "@/content/home";
 import { homeUi } from "@/content/ui";
 import { FooterWordmark } from "./FooterWordmark";
 import { Logo } from "./Logo";
-import { ThemeSwitch } from "./ThemeSwitch";
 
 const columns: readonly (readonly string[])[] = [
   ["/companion", "/trust-model", "/proofs", "/about"],
@@ -20,7 +19,6 @@ export function Footer() {
       <div className="site-footer__about">
         <Logo />
         <p>{h("footer-about")}</p>
-        <ThemeSwitch />
       </div>
       <nav aria-label="Footer" className="site-footer__grid">
         {columns.map((paths, i) => <div key={homeUi.footerColumns[i]}>
