@@ -94,6 +94,11 @@
   --shell-section-desktop: 8rem;
   --shell-section-tablet: 6rem;
   --shell-section-phone: 4rem;
+  /* Every title band and home section is at least one screen tall. Change this one value to relax it. */
+  --section-min-height: 100svh;
+  --template-nav-width: 16.25rem;
+  --template-toc-width: 13.75rem;
+  --template-record-width: 26.25rem;
   --mobile-sheet-index: 100;
 
   /* Component library additions. */

@@ -13,4 +13,9 @@ export const ui = {
   system: "System",
   light: "Light",
   dark: "Dark",
+  notBuilt: "Page not built yet.",
+  recordLabel: "Record",
+  recordPlaceholder: "[RECORD]",
+  summaryPlaceholder: "[SUMMARY]",
+  sectionNav: "In this section",
 } as const;

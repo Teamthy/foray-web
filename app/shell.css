@@ -24,20 +24,13 @@
 .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--shell-gap); }
 .site-footer h2 { font-family: var(--font-body); font-size: var(--text-base); }
 .site-footer a { color: var(--text); }
-.stub { padding-block: var(--shell-section-desktop); }
-.stub__content { max-width: var(--max-width-text); }
-.stub h1 { font-size: var(--shell-title); }
 :focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
 @media (max-width: 63.999rem) {
   .desktop-nav, .header-actions > .header-try { display: none; }
   .mobile-menu-button { display: inline-flex; align-items: center; }
   .site-header__inner { justify-content: space-between; }
-  .stub { padding-block: var(--shell-section-tablet); }
-  .stub h1 { font-size: var(--shell-title-tablet); }
 }
 @media (max-width: 47.999rem) {
   .site-footer__grid { grid-template-columns: 1fr; }
-  .stub { padding-block: var(--shell-section-phone); }
-  .stub h1 { font-size: var(--shell-title-phone); }
 }
 @media (min-width: 48rem) { .container { padding-inline: var(--space-5); } }
