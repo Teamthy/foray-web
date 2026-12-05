@@ -7,7 +7,7 @@ export default function HomePage() {
   const { hero, whatWeDo, about, quote, closing } = site.home;
 
   return (
-    <>
+    <main id="main">
       <Section>
         <div className="split">
           <div className="stack">
@@ -77,6 +77,6 @@ export default function HomePage() {
           </p>
         </div>
       </Section>
-    </>
+    </main>
   );
 }
