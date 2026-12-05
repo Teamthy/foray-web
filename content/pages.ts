@@ -1,4 +1,5 @@
 import type { PageContent } from "./types.ts";
+import { homeItems } from "./home.ts";
 
 // Replace these placeholders with approved verbatim text once reuse is authorised.
 // The licence statement comes from the current site's footer, on the home page.
@@ -12,7 +13,7 @@ function placeholders(sourcePage: string): PageContent {
 
 export const pages: Readonly<Record<string, PageContent>> = {
   "/": [
-    ...placeholders("/"),
+    ...homeItems,
     { id: "information-address", kind: "paragraph", text: "[INFORMATION ADDRESS]", status: "placeholder", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
   "/companion": placeholders("/companion"),

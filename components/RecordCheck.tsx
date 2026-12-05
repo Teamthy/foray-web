@@ -27,6 +27,6 @@ export function RecordCheck({ sample }: { sample: string }) {
       <div><p>{content.recomputedLabel}</p>{current && !("error" in current) ? <Fingerprint value={current.recomputed} label={content.copyRecomputed} /> : <p>{content.computing}</p>}</div>
     </div>
     <div aria-live="polite">{current && ("error" in current ? <p>{content.error}</p> : <StatusBadge status={current.matches ? "match" : "no-match"} />)}</div>
-    <p>{content.caption}</p><p>{content.explanation}</p>
+    <p>{content.caption}</p>{content.explanation.startsWith("[") ? null : <p>{content.explanation}</p>}
   </div>;
 }

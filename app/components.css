@@ -71,9 +71,8 @@ body { position: relative; }
 .ui-frame--separator::before, .ui-frame--separator::after { content: ""; position: absolute; top: 0; width: 0; height: 0; border-left: var(--frame-marker-half) solid transparent; border-right: var(--frame-marker-half) solid transparent; border-top: var(--frame-marker-height) solid var(--line-strong); }
 .ui-frame--separator::before { left: calc(-1 * var(--frame-marker-half)); }
 .ui-frame--separator::after { right: calc(-1 * var(--frame-marker-half)); }
-.ui-ledger { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.ui-ledger__line { stroke: var(--rule-soft); stroke-width: var(--ui-line); transform: translateX(calc(var(--ledger-index) * var(--ledger-pitch))); }
-.ui-ledger__line--strong { stroke: var(--rule-strong); }
+/* Soft rule every pitch, strong rule every fourth pitch. Hard stops, no blur. */
+.ui-ledger { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(to right, var(--rule-strong) 0 var(--ui-line), transparent var(--ui-line) calc(var(--ledger-pitch) * 4)), repeating-linear-gradient(to right, var(--rule-soft) 0 var(--ui-line), transparent var(--ui-line) var(--ledger-pitch)); }
 .site-footer { position: relative; overflow: hidden; }
 .site-footer > .container { position: relative; z-index: 1; }
 .ui-footer-wordmark { position: absolute; right: 0; bottom: var(--wordmark-bottom); font-family: var(--font-wordmark); font-size: min(var(--wordmark-desktop), var(--wordmark-max)); font-weight: var(--wordmark-weight); line-height: 1; -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--ui-line) var(--line); user-select: none; pointer-events: none; white-space: nowrap; }
