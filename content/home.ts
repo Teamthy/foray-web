@@ -15,7 +15,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("pill", "label", "An open protocol for tamper-evident records"),
   draft("hero-title-1", "heading", "Business records that"),
   draft("hero-title-2", "heading", "prove themselves."),
-  draft("hero-sub", "paragraph", "FORAY gives every transaction record a public fingerprint. Change one character in any copy and it shows. Anyone can check it, without trusting you or us."),
+  draft("hero-sub", "paragraph", "FORAY gives every business record a public fingerprint. Change one character in any copy and it shows, so anyone can check it."),
 
   // Strip
   draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),

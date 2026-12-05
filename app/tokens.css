@@ -156,6 +156,7 @@
   --home-hero-title: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
   --home-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.625rem);
   --home-button-radius: 0.125rem;
+  --home-hero-pitch: 2.1875rem;
   --home-tile: 5rem;
   --home-tile-radius: 0.5rem;
   --home-marquee-speed: 40s;

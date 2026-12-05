@@ -22,7 +22,7 @@ export function ArrowUpRightIcon(props: SVGProps<SVGSVGElement>) {
   return <svg {...icon} {...props}><path d="M7 17 17 7M8 7h9v9" /></svg>;
 }
 export function PlusIcon(props: SVGProps<SVGSVGElement>) {
-  return <svg {...icon} {...props}><path d="M12 5v14M5 12h14" /></svg>;
+  return <svg {...icon} strokeWidth={2.25} {...props}><path d="M12 5v14M5 12h14" /></svg>;
 }
 export function FragmentsIcon(props: SVGProps<SVGSVGElement>) {
   return <svg {...icon} {...props}><rect x="3" y="4" width="7" height="7" rx="1" /><rect x="14" y="4" width="7" height="7" rx="1" /><rect x="8.5" y="14" width="7" height="6" rx="1" /></svg>;

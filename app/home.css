@@ -129,3 +129,20 @@
   .home-section::before, .home-section::after, .home-strip::before, .home-strip::after { display: block; }
   .home-section:first-child::before, .home-section:first-child::after { display: none; }
 }
+
+/* Hero, tuned to the owner's reference. */
+.home-section--hero > .ui-ledger {
+  background-image: repeating-linear-gradient(to right, var(--rule-strong) 0 var(--ui-line), transparent var(--ui-line) var(--home-hero-pitch));
+  -webkit-mask-image: radial-gradient(ellipse 50% 55% at 50% 48%, transparent 45%, black 100%), linear-gradient(to bottom, color-mix(in srgb, black 35%, transparent), black 85%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 50% 55% at 50% 48%, transparent 45%, black 100%), linear-gradient(to bottom, color-mix(in srgb, black 35%, transparent), black 85%);
+  mask-composite: intersect;
+}
+.home-section--hero .home-section__inner { gap: var(--space-4); }
+.home-section--hero .home-pill { margin-bottom: var(--space-2); padding: var(--space-2) var(--space-4); font-size: var(--ui-font-label); font-weight: var(--ui-control-weight); }
+.home-section--hero .home-pill .ui-icon { width: 0.875rem; height: 0.875rem; }
+.home-hero-title { max-width: none; line-height: 1.1; letter-spacing: -0.015em; }
+.home-boxed { margin-top: var(--space-1); padding: 0 var(--space-2) var(--space-2); border-color: var(--line); }
+.home-section--hero .home-sub { max-width: 30rem; font-size: var(--text-sm); line-height: 1.6; }
+.home-section--hero .home-actions { gap: var(--space-5); margin-top: var(--space-5); }
+.desktop-nav .nav-trigger, .desktop-nav a { font-size: var(--text-sm); }
