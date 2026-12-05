@@ -5,7 +5,7 @@ export const codeMeanings: Readonly<Record<string, string>> = {
   F1: "Record identifier. The record's own ID.",
   F2: "Source record reference. The ID in the system the record came from. The same as F1 when the record starts here.",
   F3: "Record owner. Who the record belongs to.",
-  F5: "Parties. The people or organisations involved.",
+  F5: "Parties. The people or organizations involved.",
   F7: "Amount. The amount of the transaction.",
   F8: "Asset type. The currency or asset, written SCHEME:CODE, such as ISO4217:USD.",
   F9: "Settled amount. The amount an Action actually settles.",

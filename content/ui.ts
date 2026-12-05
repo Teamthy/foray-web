@@ -47,11 +47,10 @@ export const homeUi = {
     stats: [["Records anchored", "1,284", "", "12% from last month", "fingerprint"], ["Batches this month", "96", "", "8% from last month", "calendar"], ["Checks run", "312", "", "21% from last month", "check"], ["Match rate", "100", "%", "Every check matched", "link"]] as [string, string, string, string, string][],
     tableTitle: "Recent records",
     columns: ["Record", "Anchored", "Last checked", "Status"],
-    rows: [["invoice", "Invoice INV-1042", "Supplier invoice, 1,250.00 USD", "Batch 96, 09:00", "Today, 09:04", "Anchored"], ["payment", "Supplier payment", "One payment, two invoices", "Batch 96, 09:00", "Today, 09:04", "Anchored"], ["payroll", "Payroll run", "Owner under seal", "Batch 95, 08:45", "Today, 08:50", "Anchored"], ["agent", "Agent deploy", "Authority, check, act", "Next batch", "Not yet", "Pending"]] as [string, string, string, string, string, string][],
+    rows: [["invoice", "Invoice INV-1042", "Supplier invoice, 1,250.00 USD", "Batch 96, 09:00", "Today, 09:04", "Anchored"], ["payment", "Supplier payment", "One payment, two invoices", "Batch 96, 09:00", "Today, 09:04", "Anchored"], ["payroll", "Payroll run", "Owner under seal", "Batch 95, 08:45", "Today, 08:50", "Anchored"], ["agent", "Agent deploy", "Authority, check, act", "Batch 95, 08:45", "Today, 08:50", "Anchored"]] as [string, string, string, string, string, string][],
     pending: "Pending",
     viewAll: "View all records",
   },
-  proofPerson: { name: "[Name]", role: "[Role, organisation]" },
   record: {
     aria: "Sample business record with its fingerprint",
     kind: "Invoice",
@@ -64,7 +63,7 @@ export const homeUi = {
   marquee: "Facts about FORAY",
   examplesLabel: "Worked examples and guides",
   themeLabel: "Theme",
-  footerColumns: ["Understand", "Standard", "Build"],
+  footerColumns: ["Understand", "Standard", "Docs", "Examples", "Guides"],
   copyright: "© DUNIN7",
   contact: "Contact",
 } as const;

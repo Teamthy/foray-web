@@ -47,7 +47,7 @@ export const pages: Readonly<Record<string, PageContent>> = {
   "/guides/manufacturing-supply-chain": rewriteGuides["/guides/manufacturing-supply-chain"],
   "/guides/energy": rewriteGuides["/guides/energy"],
   "/licence": [
-    { id: "title", kind: "heading", text: "Licence", status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
-    { id: "body", kind: "paragraph", text: homeItems.find((item) => item.id === "licence")!.text, status: "approved", source: { page: "/", capturedAt: "2026-12-05" } },
+    { id: "title", kind: "heading", text: "License", status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
+    { id: "body", kind: "paragraph", text: homeItems.find((item) => item.id === "licence")!.text, status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
 };

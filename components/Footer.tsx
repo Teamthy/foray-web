@@ -6,9 +6,11 @@ import { FooterWordmark } from "./FooterWordmark";
 import { Logo } from "./Logo";
 
 const columns: readonly (readonly string[])[] = [
-  ["/companion", "/trust-model", "/proofs", "/about"],
-  ["/specification", "/specs/custody-model", "/specs/verifier", "/glossary"],
-  ["/docs", "/implementers", "/examples", "/guides"],
+  ["/companion", "/trust-model", "/proofs", "/about", "/glossary"],
+  ["/specification", "/specs/custody-model", "/specs/verifier"],
+  ["/docs", "/implementers", "/docs/api-reference"],
+  ["/examples"],
+  ["/guides", "/guides/defense-contractors", "/guides/financial-services", "/guides/manufacturing-supply-chain", "/guides/energy"],
 ];
 
 export function Footer() {
@@ -31,7 +33,6 @@ export function Footer() {
       <p>{homeUi.copyright}. {h("licence")}</p>
       <ul>
         <li><Link href="/licence">{routes["/licence"].label}</Link></li>
-        <li><Link href="/glossary">{routes["/glossary"].label}</Link></li>
         <li><a href={`mailto:${email}`}>{homeUi.contact}</a></li>
       </ul>
     </div>
