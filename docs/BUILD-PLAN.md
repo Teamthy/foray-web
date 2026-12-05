@@ -4,7 +4,7 @@
 
 ## 1. Goal and ground rules
 
-A new FORAY website, built from scratch with Next.js and TypeScript. It should look mature and developer friendly, with 30+ routed pages, designed as one system and then built.
+A new FORAY website, built from scratch with Next.js and TypeScript. It should look mature and developer friendly, with 35 routed pages, designed as one system and then built.
 
 - **Nothing references any outside site or template.** No names, links, comments, filenames or copied code or images. The design is our own, written down in `docs/DESIGN-SPEC.md` (task T-02) and checked against that document only.
 - **No invented content.** No testimonials, customer logos, prices, numbers or API behaviour that we cannot source. Gaps stay as `[BRACKETS]` and are tracked in `content/GAPS.md`.
@@ -35,35 +35,45 @@ A new FORAY website, built from scratch with Next.js and TypeScript. It should l
 7. Whether a "try it" validator is wanted on the site, and how the rate limit (10 per 60 s per IP) is handled.
 8. Which pages are in the first launch and which wait.
 
-## 4. Sitemap (41 pages plus system routes)
+## 4. Sitemap (35 pages plus system routes)
+
+Built from the pages that exist on the current FORAY website (captured 5 December 2026), so every page has real words to carry. Only current versions are in the first launch. Older versions are listed under "Archive" and wait for decision 8.
 
 **Home (1):** `/`
 
-**Protocol (9):** `/protocol`, `/protocol/how-it-works`, `/protocol/record-format`, `/protocol/anchoring`, `/protocol/verification`, `/protocol/privacy`, `/protocol/what-it-proves`, `/protocol/versions`, `/protocol/specification`
+**Understand (5):** `/companion` (the plain-English companion), `/trust-model`, `/proofs`, `/about`, `/glossary`
 
-**Docs (10):** `/docs`, `/docs/quickstart`, `/docs/concepts`, `/docs/batched-mode`, `/docs/direct-mode`, `/docs/statuses`, `/docs/errors-and-retries`, `/docs/proof-material`, `/docs/verifying-offline`, `/docs/glossary`
+**Standard (3):** `/specification` (wire 4.3), `/specs/custody-model` (v0.10), `/specs/verifier` (v0.14)
 
-**API reference (7):** `/api`, `/api/anchor`, `/api/anchor-status`, `/api/validate`, `/api/batch-records`, `/api/lanes`, `/api/limits-and-errors`
+**Docs (8):** `/docs`, `/docs/api-reference` (v1.4), `/docs/client-credentials`, `/docs/custody-receiver`, `/docs/onboarding`, `/docs/auditor-verification-walk`, `/docs/custody-payload-example`, `/docs/custody-receiver-example`
 
-**Verify (2):** `/verify`, `/verify/walkthrough`
+**Implementers (1):** `/implementers`
 
-**Use cases (5):** `/use-cases`, `/use-cases/transaction-records`, `/use-cases/audit-trails`, `/use-cases/ai-agent-test-evidence`, `/use-cases/financial-systems`
+**Examples (12):** `/examples`, then `/examples/cash-sale`, `/examples/depreciation`, `/examples/batch-payment`, `/examples/auto-loan`, `/examples/energy-p-p-a`, `/examples/fx-spot`, `/examples/manufacturing`, `/examples/overnight-repo`, `/examples/salesforce-opportunity`, `/examples/payroll`, `/examples/governance-agent-activity`
 
-**Get started and company (7):** `/get-started`, `/security`, `/about`, `/contact`, `/legal/licence`, `/legal/privacy`, `/legal/terms`
+**Guides (5):** `/guides`, `/guides/defense-contractors`, `/guides/financial-services`, `/guides/manufacturing-supply-chain`, `/guides/energy`
+
+**Legal (1):** `/licence` (the licence statement from the current footer, verbatim)
 
 **System:** `not-found` (404), `/sitemap.xml`, `/robots.txt`, `/design-system` (internal, noindex).
 
-There is no pricing page: none is published. `/get-started` covers onboarding only.
+**Archive (not in the first launch):** older API reference, onboarding, verification walk, custody model and verifier versions; the wire 4.1 specification and trust model.
+
+**External:** the live demo stays on its own address and is linked, not rebuilt. There is no pricing page: none is published.
 
 ## 5. Home page: seven sections
 
-1. Hero: one-line claim, two buttons (read the docs, try it).
-2. Facts strip: open protocol, CC BY 4.0 rules, anchored on Kaspa. Only facts Marvin has approved.
-3. How it works: record, fingerprint, anchor, verify, with "proves integrity, not truth".
-4. Use cases: transaction records, audit trails, AI test evidence.
-5. For developers: HTTP examples, the free validator, batched mode.
-6. Verify it yourself: a stranger can check without trusting us.
-7. Get started: call to action and onboarding contact.
+Each section uses the words of the matching part of the current home page, in this order:
+
+1. **Hero:** "An open protocol for the form of the record, not the system that produces it", with the two lines under it, and links to the companion and the demo.
+2. **The problem:** "Transaction evidence you can't take outside the building" and its four points.
+3. **What FORAY does about it:** "Records that prove themselves", with the event, record, fingerprint, public entry and changed-copy diagram.
+4. **Why a protocol, not a product,** with "Adopted by demand, not sold by integration".
+5. **What an anchor proves,** with "Why Kaspa first?".
+6. **Who relies on it:** "Enterprise audit today. AI-agent oversight next."
+7. **Real today:** "Two records you can check right now", with "Where to start" linking to the three story pages.
+
+The footer carries the licence statement and the information address, verbatim.
 
 ## 6. Waves
 
