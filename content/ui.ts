@@ -13,6 +13,8 @@ export const ui = {
   system: "System",
   light: "Light",
   dark: "Dark",
+  toLight: "Switch to light mode",
+  toDark: "Switch to dark mode",
   notBuilt: "Page not built yet.",
   recordLabel: "Record",
   recordPlaceholder: "[RECORD]",

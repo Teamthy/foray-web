@@ -4,13 +4,11 @@ import { navigation, routes } from "@/content/nav";
 import { loadPage } from "@/content/loader";
 import type { ContentItem } from "@/content/types";
 import { ui } from "@/content/ui";
-import { Breadcrumb } from "./Breadcrumb";
 import { Card } from "./Card";
 import { TableOfContents } from "./TableOfContents";
 
 function Band({ route, title }: { route: string; title: string }) {
   return <header className="page-band"><div className="container"><div className="text-width">
-    {route !== "/" && <Breadcrumb path={route} />}
     <h1>{title}</h1>
   </div></div></header>;
 }

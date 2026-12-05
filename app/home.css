@@ -146,3 +146,11 @@
 .home-section--hero .home-sub { max-width: 30rem; font-size: var(--text-sm); line-height: 1.6; }
 .home-section--hero .home-actions { gap: var(--space-5); margin-top: var(--space-5); }
 .desktop-nav .nav-trigger, .desktop-nav a { font-size: var(--text-sm); }
+
+/* Phones: every band runs edge to edge. */
+@media (max-width: 47.999rem) {
+  .home-section > .ui-ledger, .home-section--hero > .ui-ledger { left: 0; width: 100%; }
+  .home-tiles { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .home-tiles__row { justify-content: flex-start; }
+  .home-split, .home-wide, .home-faq { max-width: none; }
+}

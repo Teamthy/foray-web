@@ -15,7 +15,7 @@ const mono = localFont({ src: "./fonts/mono.ttf", variable: "--font-loaded-mono"
 
 export const metadata: Metadata = { title: "FORAY" };
 
-const themeScript = `(function(){document.documentElement.dataset.theme='dark';try{var t=localStorage.getItem('foray-theme');if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){}})();`;
+const themeScript = `(function(){document.documentElement.dataset.theme='dark';try{var t=localStorage.getItem('foray-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return <html lang="en" data-theme="dark" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
