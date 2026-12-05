@@ -168,3 +168,46 @@
 .home-record__print code { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text); overflow-wrap: anywhere; }
 .home-record__status { display: flex; align-items: center; gap: var(--space-2); color: var(--signal); font-size: var(--text-sm); }
 .home-record__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--signal); }
+
+/* ---------- Motion ---------- */
+/* Every motion is off for people who ask for reduced motion. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(var(--motion-rise)); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes signal-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent); } 50% { box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--signal) 0%, transparent); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: the lines fade up, then the words arrive in order. */
+  .home-section--hero > .ui-ledger { animation: fade-in calc(var(--motion-enter) * 2) var(--motion-ease-out) both; }
+  .home-section--hero .home-pill,
+  .home-section--hero .home-hero-title,
+  .home-section--hero .home-sub,
+  .home-section--hero .home-actions { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
+  .home-section--hero .home-hero-title { animation-delay: var(--motion-stagger); }
+  .home-section--hero .home-sub { animation-delay: calc(var(--motion-stagger) * 2); }
+  .home-section--hero .home-actions { animation-delay: calc(var(--motion-stagger) * 3); }
+
+  /* Content pages: the title rises in. */
+  .page-band h1 { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
+
+  /* An opened use case fades in. */
+  .home-cases li.is-open > p { animation: rise-in var(--motion-enter) var(--motion-ease-out) both; }
+
+  /* The anchored line on the sample record breathes. */
+  .home-record__dot { animation: signal-pulse var(--motion-pulse) ease-in-out infinite; }
+
+  /* Hover: tiles and cards lift a little. */
+  .home-tile, .page-cards > * { transition: transform var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease); }
+  .home-tile:hover, .home-tile:focus-visible, .page-cards > *:hover { transform: translateY(var(--motion-lift)); }
+  .home-actions .button svg { transition: transform var(--motion-duration) var(--motion-ease); }
+  .home-actions .button:hover svg { transform: translate(0.125rem, -0.125rem); }
+
+  /* Scroll: sections rise in as they enter the screen, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .home-section:not(.home-section--hero) .home-head,
+    .home-cell, .home-record, .home-cases, .home-tiles__row, .home-faq > *, .page-body > *, .page-cards > * {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
