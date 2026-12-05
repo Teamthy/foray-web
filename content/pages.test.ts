@@ -20,15 +20,16 @@ const routes = [
 
 function validateItem(item: ContentItem) {
   assert.ok(item.id.trim());
-  assert.ok(["heading", "paragraph", "label", "link"].includes(item.kind));
+  assert.ok(["heading", "paragraph", "label", "link", "code", "table"].includes(item.kind));
   assert.ok(item.source && /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(item.source.page), `Missing or invalid source page: ${item.id}`);
   const date = item.source.capturedAt;
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date, `Invalid capture date: ${item.id}`);
   if (item.status === "placeholder") assert.match(item.text, /^\[[^\[\]\n]+\]$/);
   else {
-    assert.equal(item.status, "approved");
+    assert.ok(item.status === "approved" || item.status === "draft");
     assert.ok(item.text.trim());
-    assert.doesNotMatch(item.text, /[\[\]]/);
+    // Real text may hold brackets (code, arrays). It must not look like a [PLACEHOLDER].
+    assert.doesNotMatch(item.text, /^\[[^\[\]\n]+\]$/);
   }
 }
 

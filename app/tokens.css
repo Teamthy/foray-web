@@ -23,8 +23,9 @@
   --on-accent: #ffffff;
   --ok: #15803d;
   --bad: #b91c1c;
-  --rule-soft: color-mix(in srgb, var(--accent) 18%, transparent);
-  --rule-strong: color-mix(in srgb, var(--accent) 40%, transparent);
+  --signal: #15803d;
+  --rule-soft: color-mix(in srgb, var(--signal) 18%, transparent);
+  --rule-strong: color-mix(in srgb, var(--signal) 40%, transparent);
   color-scheme: light;
 
   /* Old starter names, kept so the starter pages still build. Remove in T-06 to T-08. */
@@ -146,39 +147,60 @@
   --sample-tag-padding-x: 0.375rem;
 
   /* ---------- Motion ---------- */
+  /* Home page (T-12). */
+  --home-frame: var(--max-width);
+  --home-pad-y: 6rem;
+  --home-pad-y-phone: 4rem;
+  --home-cell-pad: 2rem;
+  --home-title-weight: 400;
+  --home-hero-title: clamp(2.5rem, 1.6rem + 3.2vw, 4.25rem);
+  --home-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.625rem);
+  --home-button-radius: 0.125rem;
+  --home-hero-pitch: 2.1875rem;
+  --home-tile: 5rem;
+  --home-tile-radius: 0.5rem;
+  --home-marquee-speed: 40s;
+  --home-body: 0.9375rem;
+  --home-pill-pad-y: 0.5rem;
+  --home-pill-pad-x: 1rem;
+  --home-icon-box: 2.25rem;
+  --home-strip-link: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+
   --motion-duration: 150ms;
   --motion-ease: ease-out;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b0c0e;
-  --surface: #121418;
-  --surface-2: #181b20;
-  --line: #2a2f37;
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #121212;
+  --line: #2a2a2a;
   --line-strong: #6b7280;
   --text: #eceef1;
   --text-muted: #a3a9b3;
   --text-faint: #8a909b;
   --accent: #5eead4;
-  --on-accent: #0b0c0e;
+  --on-accent: #000000;
   --ok: #4ade80;
+  --signal: #22c55e;
   --bad: #f87171;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0b0c0e;
-    --surface: #121418;
-    --surface-2: #181b20;
-    --line: #2a2f37;
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #121212;
+    --line: #2a2a2a;
     --line-strong: #6b7280;
     --text: #eceef1;
     --text-muted: #a3a9b3;
     --text-faint: #8a909b;
     --accent: #5eead4;
-    --on-accent: #0b0c0e;
+    --on-accent: #000000;
     --ok: #4ade80;
+  --signal: #22c55e;
     --bad: #f87171;
     color-scheme: dark;
   }

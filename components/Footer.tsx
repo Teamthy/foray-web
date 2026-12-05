@@ -1,14 +1,39 @@
 import Link from "next/link";
-import { navigation, routes } from "@/content/nav";
+import { routes } from "@/content/nav";
+import { h } from "@/content/home";
+import { homeUi } from "@/content/ui";
 import { FooterWordmark } from "./FooterWordmark";
-import { loadPage } from "@/content/loader";
+import { Logo } from "./Logo";
+
+const columns: readonly (readonly string[])[] = [
+  ["/companion", "/trust-model", "/proofs", "/about"],
+  ["/specification", "/specs/custody-model", "/specs/verifier", "/glossary"],
+  ["/docs", "/implementers", "/examples", "/guides"],
+];
 
 export function Footer() {
-  const information = loadPage("/").find((item) => item.id === "information-address");
-  const licence = loadPage("/licence").find((item) => item.id === "body");
-  const columns = [navigation[0], navigation[1], navigation[2], { label: "Examples and guides", items: [...navigation[3].items, ...navigation[4].items] }];
-  return <footer className="site-footer"><FooterWordmark /><div className="container">
-    <nav aria-label="Footer" className="site-footer__grid">{columns.map((group) => <div key={group.label}><h2>{group.label}</h2><ul>{group.items.map((item) => <li key={item.path}><Link href={item.path}>{item.label}</Link></li>)}</ul></div>)}</nav>
-    <p>{licence?.text} <Link href="/licence">{routes["/licence"].label}</Link></p><p>{information?.text}</p>
-  </div></footer>;
+  const email = h("information-address").split("— ")[1];
+  return <footer className="site-footer">
+    <FooterWordmark />
+    <div className="container site-footer__top">
+      <div className="site-footer__about">
+        <Logo />
+        <p>{h("footer-about")}</p>
+      </div>
+      <nav aria-label="Footer" className="site-footer__grid">
+        {columns.map((paths, i) => <div key={homeUi.footerColumns[i]}>
+          <h2>{homeUi.footerColumns[i]}</h2>
+          <ul>{paths.map((path) => <li key={path}><Link href={path}>{routes[path].label}</Link></li>)}</ul>
+        </div>)}
+      </nav>
+    </div>
+    <div className="container site-footer__bottom">
+      <p>{homeUi.copyright}. {h("licence")}</p>
+      <ul>
+        <li><Link href="/licence">{routes["/licence"].label}</Link></li>
+        <li><Link href="/glossary">{routes["/glossary"].label}</Link></li>
+        <li><a href={`mailto:${email}`}>{homeUi.contact}</a></li>
+      </ul>
+    </div>
+  </footer>;
 }

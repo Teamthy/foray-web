@@ -4,23 +4,35 @@ import { navigation, routes } from "@/content/nav";
 import { loadPage } from "@/content/loader";
 import type { ContentItem } from "@/content/types";
 import { ui } from "@/content/ui";
-import { Breadcrumb } from "./Breadcrumb";
 import { Card } from "./Card";
+import { CodeBlock } from "./CodeBlock";
+import { Table } from "./Table";
 import { TableOfContents } from "./TableOfContents";
 
-function Band({ route, title }: { route: string; title: string }) {
+function Band({ title }: { title: string }) {
   return <header className="page-band"><div className="container"><div className="text-width">
-    {route !== "/" && <Breadcrumb path={route} />}
     <h1>{title}</h1>
   </div></div></header>;
 }
 
+function BodyItem({ item, caption }: { item: ContentItem; caption: string }) {
+  switch (item.kind) {
+    case "heading": return <h2 id={item.id}>{item.text}</h2>;
+    case "code": return <CodeBlock samples={[{ language: ui.codeLanguage, code: item.text }]} />;
+    case "table": {
+      const [head, ...rows] = item.text.split("\n").map((line) => line.split("\t"));
+      return <Table caption={caption} headers={head} rows={rows} />;
+    }
+    default: return <p className={item.kind === "label" ? "eyebrow" : undefined}>{item.text}</p>;
+  }
+}
+
 function Body({ items }: { items: readonly ContentItem[] }) {
   const unbuilt = items.every((item) => item.status === "placeholder");
+  // Each table is captioned with the heading above it.
+  const captions = items.map((_, index) => items.slice(0, index + 1).reverse().find((item) => item.kind === "heading")?.text ?? "");
   return <div className="page-body">
-    {items.map((item) => item.kind === "heading"
-      ? <h2 id={item.id} key={item.id}>{item.text}</h2>
-      : <p key={item.id} className={item.kind === "label" ? "eyebrow" : undefined}>{item.text}</p>)}
+    {items.map((item, index) => <BodyItem key={item.id} item={item} caption={captions[index]} />)}
     {unbuilt && <p className="hint">{ui.notBuilt}</p>}
   </div>;
 }
@@ -42,11 +54,17 @@ function SectionNav({ route }: { route: string }) {
   </ul></nav>;
 }
 
+// A card's summary is the first sentence of the page's opening paragraph.
+function summary(path: string): string {
+  const lead = loadPage(path).find((item) => item.kind === "paragraph" && item.status !== "placeholder" && !item.text.startsWith("Version"));
+  return lead ? lead.text.split("\n")[0].split(/(?<=\.)\s/)[0] : "";
+}
+
 function Children({ route }: { route: string }) {
   const group = navigation.find((g) => g.items.some((i) => i.path === route));
   const items = (group?.items ?? []).filter((i) => i.path !== route);
   return <div className="container"><div className="page-cards">
-    {items.map((item) => <Card key={item.path} href={item.path}><h3>{item.label}</h3><p>{ui.summaryPlaceholder}</p></Card>)}
+    {items.map((item) => <Card key={item.path} href={item.path}><h3>{item.label}</h3>{summary(item.path) && <p>{summary(item.path)}</p>}</Card>)}
   </div></div>;
 }
 
@@ -58,15 +76,17 @@ export function RoutePage({ route }: { route: string }) {
   const meta = routes[route];
   if (!meta) throw new Error(`Unknown route: ${route}`);
   const items = loadPage(route).filter((item) => item.id !== "title");
-  const band = <Band route={route} title={meta.label} />;
+  const band = <Band title={meta.label} />;
   switch (meta.template) {
     case "article":
       return <main id="main">{band}<Frame className="page-article"><Body items={items} /><Contents items={items} /></Frame></main>;
     case "reference":
       return <main id="main">{band}<Frame className="page-reference"><SectionNav route={route} /><Body items={items} /><Contents items={items} /></Frame></main>;
     case "example":
-      return <main id="main">{band}<Frame className="page-example"><Body items={items} />
-        <aside className="page-record"><p>{ui.recordLabel}</p><pre><code>{ui.recordPlaceholder}</code></pre></aside></Frame></main>;
+      return items.some((item) => item.kind === "code")
+        ? <main id="main">{band}<Frame className="page-article"><Body items={items} /><Contents items={items} /></Frame></main>
+        : <main id="main">{band}<Frame className="page-example"><Body items={items} />
+          <aside className="page-record"><p>{ui.recordLabel}</p><pre><code>{ui.recordPlaceholder}</code></pre></aside></Frame></main>;
     case "index":
       return <main id="main">{band}<Children route={route} /></main>;
     case "legal":

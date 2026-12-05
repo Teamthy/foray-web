@@ -1,0 +1,68 @@
+# Handoff: 2026-12-05, lead
+
+**Branch:** `feat/t12-home-redesign` · **PR:** none yet · **Task:** home page redesign (owner request)
+
+## Done
+- Home rebuilt section by section to the owner's reference screenshots: header with mark and light button, hero with pill, two-line headline (second line boxed) and fading green rules, a strip with a moving row of facts, a 2x3 ruled "How FORAY works" grid, "Who relies on it" with a clickable list and a product window (real Record check, labelled Sample), worked-example tiles linking to the 11 examples, 4 guides and proofs, a 3x2 grid of statement cards, a two-column FAQ, a closing band with rules, and a new footer (mark, about line, three columns, outline wordmark, licence row).
+- Copy: the owner asked for short marketing words instead of the full source text. Home items are now `status: "draft"` (new status in `content/types.ts`): rewritten from the source page in each tag, no new facts. `check:source` skips drafts. The licence line and information address stay word-for-word. FAQ answers are short rewrites; `docs/FAQ-DRAFT.md` keeps the exact text. The FAQ now always shows.
+- Dark is the default theme. The theme menu moved from the header to the footer.
+- Ledger green: new `--signal` token (green). `rule-soft` and `rule-strong` now mix `--signal`. The contrast script and its test follow `--signal` (new pinned values 9.84 light, 8.34 dark).
+- Checked: `npm run check`, `npm run test` (26 pass), build. Browser at 1900, 768 and 375 px: dark, one h1, no sideways scroll. Looked at every part of the 1900 px page and the top of the 375 px page.
+
+## Not checked
+- Light theme. 768 px by eye. Real phones.
+
+## Next
+- Owner compares with the reference and lists tweaks.
+- Batch 3 content pages.
+
+## Blocked
+- Marvin must approve every draft line and FAQ answer before launch.
+
+## Decisions and doubts
+- Not copied from the reference: name, logos, customer logos, testimonials, photos, dashboard numbers. The statement cards are FORAY claims, not customer quotes. The tiles use abstract marks, not brand logos.
+- The wordmark is shown in lower case ("foray") to match the reference look. Screen readers hear "FORAY home". Easy to change back.
+- Only the hero and closing band keep a minimum height.
+
+## Gaps added to `content/GAPS.md`
+- none
+
+## Later the same day
+
+Done:
+- The theme control is one icon button in the header. A tap switches light and dark. The dropdown and the "system" choice are gone.
+- Content pages no longer show a breadcrumb.
+- On phones the hero lines and the example tiles run edge to edge.
+- The who section shows one sample invoice card (components/RecordCard.tsx) in place of the record check form. Every value is labelled Sample. The fingerprint is the real SHA-256 of the sample fields.
+- The owner asked for every page to be rewritten as short, edited copy. Batch 1 is done in content/rewrite.ts: Companion, Trust model, Proofs, About and Glossary. Hashes and the contact line stay as approved quotes. All other items are drafts for Marvin.
+- nav.test now treats a page as built when it has no placeholders.
+
+Next:
+- Rewrite the batch 2 pages (docs, implementers, specification, guides, examples). They live on feat/t11-content-2, so that branch should merge first, or this branch should take it in.
+- Then the six remaining docs pages and the two long spec pages.
+
+Blocked:
+- Marvin must approve all draft copy before launch.
+
+## Every page written
+
+Done:
+- The theme button is in the header only. The footer no longer has one.
+- feat/t11-content-2 (batch 2) is merged into this branch.
+- scripts/make-page-text.mjs now also reads the document pages (specs and integrator docs), which have no site menu. A source script becomes one code block.
+- Every route now has text. No placeholders and no "not built" pages remain. GAPS.md says so.
+- Edited copy, all drafts for Marvin:
+  - content/rewrite.ts: Companion, Trust model, Proofs, About, Glossary, plus the overlay() helper.
+  - content/rewrite-docs.ts: Docs, Onboarding, Implementers, Specification.
+  - content/rewrite-guides.ts: Guides and the four sector guides, and the Examples index.
+  - content/rewrite-examples.ts: the eleven examples. Records, canonical lines, hashes and the observe lists stay word for word.
+  - content/rewrite-integrate.ts: Credential guide, Custody receiver guide, Verification walk, Payload example.
+  - content/rewrite-specs.ts: API reference, Custody model, Verifier spec. These are normative, so only the opening is rewritten. Their rules stay word for word. Revision history, superseded wording, provenance appendices and contact footers are cut.
+- Index cards show the first sentence of each page in place of "[SUMMARY]".
+- The licence page has a title.
+
+Next:
+- Marvin reviews all draft copy. He should look hardest at the specs decision: rules kept verbatim, history cut.
+
+Blocked:
+- Launch waits on Marvin's approval of the drafts.

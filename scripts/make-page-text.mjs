@@ -8,8 +8,16 @@ const labelRe = /^[A-Z0-9][A-Z0-9 ’'&,.\-—:?/]+$/;
 
 function items(route) {
   const lines = readFileSync(file(route), "utf8").split("\n");
-  const start = lines.indexOf("Plain English") + 1;
-  const end = lines.lastIndexOf("DUNIN7");
+  // Site pages start after the menu and end at the footer. Documents start after the header
+  // lines and end at the back link.
+  const menu = lines.indexOf("Plain English");
+  const start = menu >= 0 ? menu + 1 : lines.findIndex((l) => l.startsWith("DESCRIPTION:")) + 1;
+  const back = lines.findIndex((l) => l.startsWith("← "));
+  const end = menu >= 0 ? lines.lastIndexOf("DUNIN7") : back >= 0 ? back : lines.length;
+  // A source file (a script) is one code block.
+  if (route.endsWith("-example") && lines[start + 1]?.startsWith("//")) {
+    return [{ id: "c1", kind: "code", text: lines.slice(start, end).join("\n").trim() }];
+  }
   const blocks = lines.slice(start, end).join("\n").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const out = [];
   let n = 0;
@@ -17,9 +25,11 @@ function items(route) {
     const multi = block.includes("\n");
     let kind = "paragraph";
     if (i === 0) kind = "heading";
+    else if (multi && block.split("\n").every((l) => l.includes("\t"))) kind = "table";
+    else if (/^[{[]/.test(block) && /[}\]]$/.test(block)) kind = "code";
     else if (!multi && labelRe.test(block) && block.length < 60 && /[A-Z]{3}/.test(block)) kind = "label";
     else if (!multi && block.length <= 110 && !/[.:;,→]$/.test(block) && !block.includes("→") && i > 1) kind = "heading";
-    out.push({ id: i === 0 ? "title" : `${kind === "heading" ? "s" : kind === "label" ? "l" : "p"}${++n}`, kind, text: block });
+    out.push({ id: i === 0 ? "title" : `${{ heading: "s", label: "l", code: "c", table: "t" }[kind] ?? "p"}${++n}`, kind, text: block });
   });
   return out;
 }
