@@ -108,3 +108,12 @@ Still open, and not mine to close:
 
 - Worked examples tiles are back to the original look: 5rem square icon-only tiles, centred rows, same hover. Rows of 4, 3 and 4 so all eleven show. Names are on hover and for screen readers.
 - Status: pushed on feat/t18-tile-layout. Not merged or deployed yet.
+
+## Example page details (T-19, from Marvin's Manufacturing review)
+
+- Catalog codes (F7, F23 and so on) show a short meaning on hover, focus or tap, on every page. Meanings are in content/codes.ts, drafts for Marvin.
+- Contents links stop below the sticky header, so the heading shows.
+- The "readable names" note on all 11 examples now says what they are.
+- Both record forms are small resizable text boxes with Copy. The extracted text had glued a label onto the formatted record; stripped in rewrite-examples.ts.
+- Not done: the Canonical-bytes SHA-256 heading is a long hash used as a heading and shows in the contents list. Ask Marvin how he wants it shown.
+- Status: pushed on feat/t19-example-details. Not merged or deployed yet.
