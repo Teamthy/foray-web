@@ -97,7 +97,7 @@ The footer carries the licence statement and the information address, verbatim.
 | T-02 | Design spec and tokens | Lead | Human |
 | T-03 | Replace `CLAUDE.md`, clean starter files | Builder | Lead |
 | T-04 | CI: lint, typecheck, build, link check | Builder | Lead |
-| T-05 | Content model: typed files, source tag on every claim, `GAPS.md` | Lead | Builder |
+| T-05 | Content model: typed files, source tag on every claim, `GAPS.md`. Verbatim site text is not committed until the owner approves it; use `[BRACKET]` placeholders | Builder | Lead |
 | T-06 | Layout shell: header, footer, menus | Builder | Lead |
 | T-07 | Component library (buttons, cards, code block, tabs, callouts, tables) | Builder | Lead |
 | T-08 | Page templates (doc, API, use case, legal) | Builder | Lead |
