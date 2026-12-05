@@ -4,7 +4,7 @@
 
 ## 1. Goal and ground rules
 
-A new FORAY website, built from scratch with Next.js and TypeScript. It should look mature and developer friendly, with 35 routed pages, designed as one system and then built.
+A new FORAY website, built from scratch with Next.js and TypeScript. It should look mature and developer friendly, with 36 routed pages, designed as one system and then built.
 
 - **Nothing references any outside site or template.** No names, links, comments, filenames or copied code or images. The design is our own, written down in `docs/DESIGN-SPEC.md` (task T-02) and checked against that document only.
 - **No invented content.** No testimonials, customer logos, prices, numbers or API behaviour that we cannot source. Gaps stay as `[BRACKETS]` and are tracked in `content/GAPS.md`.
@@ -35,7 +35,7 @@ A new FORAY website, built from scratch with Next.js and TypeScript. It should l
 7. Whether a "try it" validator is wanted on the site, and how the rate limit (10 per 60 s per IP) is handled.
 8. Which pages are in the first launch and which wait.
 
-## 4. Sitemap (35 pages plus system routes)
+## 4. Sitemap (36 pages plus system routes)
 
 Built from the pages that exist on the current FORAY website (captured 5 December 2026), so every page has real words to carry. Only current versions are in the first launch. Older versions are listed under "Archive" and wait for decision 8.
 
