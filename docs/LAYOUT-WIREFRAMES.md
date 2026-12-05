@@ -1,0 +1,101 @@
+# Layout wireframes (v0.1)
+
+Companion to `docs/DESIGN-SPEC.md`. These show where things sit. Sizes and colours come from the spec. Widths are at 1440 px unless stated. `[ ]` is a box, `---` is a hairline.
+
+## Header (all pages, 72 px, sticky)
+
+```
+| FORAY        Understand  Standard  Docs  Examples  Guides        [theme] [Try it] |
+---------------------------------------------------------------------------------
+```
+Below 1024 px: wordmark left, `[theme] [menu]` right. Menu opens a full-screen sheet.
+
+## Home
+
+```
+HERO (centred, 128 px padding)
+                       FORAY (label)
+              Headline (display, max 2 lines)
+         Two sentences of text (max 640 px wide)
+              [Read the companion]  [Try it]
+              facts line (small, faint)
+---------------------------------------------------------------------------------
+2 THE PROBLEM
+ label / h2
+ | h3 + text          | h3 + text          |
+ ---------------------------------------------
+ | h3 + text          | h3 + text          |
+---------------------------------------------------------------------------------
+3 WHAT FORAY DOES
+ | label / h2 / text  |  [ diagram: event > record > fingerprint > public entry ] |
+ |                    |  [ changed copy: no match (bad)  /  match (ok) ]          |
+---------------------------------------------------------------------------------
+4 WHY A PROTOCOL
+ | text block A       | text block B       |
+         "You don't buy FORAY. You require it, or you implement it." (h3, centred)
+---------------------------------------------------------------------------------
+5 WHAT AN ANCHOR PROVES
+ | label / h2 / text  |  [card: Why Kaspa first?] |
+---------------------------------------------------------------------------------
+6 WHO RELIES ON IT
+ label / h2
+ | [card] | [card] | [card] |
+---------------------------------------------------------------------------------
+7 REAL TODAY
+ | [record card + fingerprint] | [record card + fingerprint] |
+ Where to start:  link   link   link
+---------------------------------------------------------------------------------
+FOOTER: 4 columns of links, licence line, information address
+```
+At 768 px: two-column rows keep two columns until 768, then stack. At 375 px: everything stacks, one column, 16 px gutters.
+
+## Article (companion, trust model, proofs, about, implementers, guides, licence)
+
+```
+ breadcrumb
+ h1
+ intro paragraph
+ |  text column 720 px                         | table of contents 220 px (1024 px and up, sticky) |
+ |  h2, paragraphs, callouts, tables, code      |
+```
+Centred. Below 1024 px the table of contents moves to a collapsed list above the text.
+
+## Reference (specification, specs, API reference, glossary)
+
+```
+ breadcrumb
+ | left nav 260 px | content 720 px                      | on this page 220 px |
+ | sticky          | h1, h2, code panels, tables         | sticky              |
+```
+Below 1024 px: left nav becomes a "Contents" disclosure above the text. Code panels scroll sideways inside the panel, not the page.
+
+## Example (the 11 examples)
+
+```
+ breadcrumb
+ h1 + one-line summary
+ | text column 720 px            | record panel 420 px (JSON, copy button, sticky) |
+ | steps: event, record, checks  |                                                 |
+```
+Below 1024 px: the record panel sits under the summary, before the steps.
+
+## Index (docs, examples, guides)
+
+```
+ h1 + one-sentence intro
+ | card | card | card |
+ | card | card | card |
+```
+3 columns at 1024 px and up, 2 at 640 px, 1 below. Cards are equal height. Each card: h3, two lines of text, link.
+
+## Status states shown on records
+
+```
+ [pending] [committed] [anchored] [failed]   each = icon + word, never colour alone
+```
+
+## 404
+
+```
+ h1 "Page not found" (words to be confirmed), one paragraph, link to home and to docs
+```
