@@ -117,3 +117,11 @@ Still open, and not mine to close:
 - Both record forms are small resizable text boxes with Copy. The extracted text had glued a label onto the formatted record; stripped in rewrite-examples.ts.
 - Not done: the Canonical-bytes SHA-256 heading is a long hash used as a heading and shows in the contents list. Ask Marvin how he wants it shown.
 - Status: pushed on feat/t19-example-details. Not merged or deployed yet.
+
+## Units and answers (T-20, from Marvin)
+
+- Rule from Marvin: wherever the reader has to make their own judgement, we give the answer. Every amount on the example pages now has its unit. The manufacturing line now states 47,500 USD expected, 47,500 USD settled, nothing left over.
+- Energy PPA states the 1,500 USD remaining. FX spot states the rate as 148.50 JPY per USD. Payroll says what net pay is. Cash sale explains the 12.5 spelling.
+- Arrangement, Accrual, Anticipation and Action get a tooltip on first use in each paragraph on example pages (content/codes.ts, drafts for Marvin).
+- Open for Marvin: the repo example does not say how 44,166.67 USD interest is worked out (5.30% for 3 days). The day-count basis is not in our sources, so we did not state it.
+- Status: pushed on feat/t20-units-and-answers. Not merged or deployed yet.
