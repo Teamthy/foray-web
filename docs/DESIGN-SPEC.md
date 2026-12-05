@@ -1,6 +1,6 @@
-# FORAY website: design spec (v0.1, working draft)
+# FORAY website: design spec (v0.2, working draft)
 
-**Date:** 5 December 2026 · **Task:** T-02 in `docs/BUILD-PLAN.md` · **Owner:** lead agent · **Status:** for review by the human owner. Colours and fonts are proposals until approved.
+**Date:** 5 December 2026 · **Task:** T-02 in `docs/BUILD-PLAN.md` · **Owner:** lead agent · **Status:** v0.2 reflects the owner's changes of 5 December: geometric sans headlines, a framed layout, ledger rules, a footer wordmark, an FAQ and a product panel. See section 11.
 
 This is the only visual target for the build. Pages are checked against this document and against screenshot baselines made from it. Nothing outside this repo is a reference.
 
@@ -15,12 +15,13 @@ Three words it should never feel like: **hyped, glossy, generic.**
 
 These keep the site from looking like a generic AI product page.
 
-1. No gradients on text, buttons or backgrounds. No glow, blur blobs or glass effects.
+1. No soft effects: no glow, blur, glass, blobs, drop shadows for depth, or colour blends. Text and buttons are never gradient-filled. Hard-edged repeated patterns are allowed only where section 5.6 describes them.
 2. No sparkle or star icons, no emoji, no "AI-powered" labels.
-3. No stock photos, no invented people, no fake testimonials, no customer logos we do not have.
-4. No made-up numbers, statistics or prices.
-5. No decorative animation. Motion only explains a change of state.
+3. No stock photos, no invented people, no fake testimonials, no customer logos we do not have, no star ratings.
+4. No made-up numbers, statistics, prices or dashboard metrics. Anything shown as an example is labelled "Sample".
+5. No decorative animation. Motion only explains a change of state. The ledger rules and the wordmark do not move.
 6. No pill labels above headlines. Use a plain small-caps section label instead.
+7. Decoration is allowed only in three places: the frame (5.5), the ledger rules (5.6) and the footer wordmark (5.7). Nothing else is decorative.
 
 ## 3. Themes
 
@@ -78,6 +79,8 @@ The builder implements this in `app/tokens.css`. Components use only these names
   --text: #14161A; --text-muted: #4B515C; --text-faint: #656B76;
   --accent: #0F766E; --on-accent: #FFFFFF;
   --ok: #15803D; --bad: #B91C1C;
+  --rule-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --rule-strong: color-mix(in srgb, var(--accent) 40%, transparent);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -88,6 +91,7 @@ The builder implements this in `app/tokens.css`. Components use only these names
   --ok: #4ADE80; --bad: #F87171;
   color-scheme: dark;
 }
+/* --rule-soft and --rule-strong are defined once on :root and follow --accent in both themes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --bg: #0B0C0E; --surface: #121418; --surface-2: #181B20;
@@ -102,13 +106,15 @@ The builder implements this in `app/tokens.css`. Components use only these names
 
 ## 4. Type
 
-Proposal (human decides): a serif for display headings, a plain sans for text, a mono for code. The serif gives the site the weight of a published standard. All three load through `next/font`, with no layout shift.
+Fonts, changed by the owner on 5 December: a geometric sans for headings, a plain sans for text, a mono for code. Newsreader is dropped. All three are open fonts under the SIL Open Font License and load through `next/font`, with no layout shift. The licence file for each ships with the font.
 
 | Role | Font | Fallback |
 |---|---|---|
-| Display and headings | Newsreader | Georgia, serif |
+| Display and headings | Outfit | system-ui, sans-serif |
 | Body and interface | Inter | system-ui, sans-serif |
 | Code, fingerprints, routes | JetBrains Mono | ui-monospace, monospace |
+
+Headings (`display`, `h1`, `h2`, `h3`) use letter-spacing -0.02em. Everything else uses 0. Outfit is a similar geometric style to the sample the owner liked, not a copy of any one typeface. The owner may swap it for another open geometric sans later, and only `--font-display` and the font file change.
 
 ### 4.1 Scale (desktop 1440 px, tablet 768 px, phone 375 px)
 
@@ -149,30 +155,84 @@ Sizes are in px for the spec and in `rem` in code. Line length for reading text 
 
 - Four columns at desktop (Understand, Standard, Docs, Examples and guides), stacked at phone.
 - The licence statement and the information address are copied verbatim from the current FORAY site.
-- No oversized decorative wordmark.
+- The large outlined wordmark sits behind the link columns, see 5.7.
 
 ### 5.4 Page templates
 
 | Template | Used by | Layout |
 |---|---|---|
-| Home | `/` | Seven full-width sections, section 6 |
+| Home | `/` | Eight full-width sections inside the frame, section 6 |
 | Article | companion, trust model, proofs, about, implementers, guides | One column, 720 px reading width, optional table of contents on the right at 1024+ |
 | Reference | specification, specs, API reference, glossary | Left navigation 260 px, content 720 px, table of contents 220 px. Code panels span the content column |
 | Example | the 11 examples | Article layout with a record panel (JSON) beside or below the text |
 | Index | `/docs`, `/examples`, `/guides` | Title, one-sentence intro, then a grid of cards, 3 columns at desktop, 2 at tablet, 1 at phone |
 | Legal | `/licence` | Article layout |
 
+### 5.5 Frame
+
+Every page's content sits inside one centred column with hairline edges.
+
+- The column is the 1200 px container. Its left and right edges are 1px dashed lines in `--line`, full page height, behind the header and footer too.
+- Each section is separated by a full-width 1px dashed line in `--line`. Where a separator meets a column edge, a small solid triangle marker (8 px wide, pointing down) in `--line-strong` sits on the edge.
+- Content inside a section keeps 48 px padding from the edge lines at desktop and 16 px at phone.
+- Below 768 px the edge lines and markers are removed. Section separators stay.
+- Grids inside sections (the two-column "problem" grid, the audience tabs) use 1px dashed `--line` between cells and no outer box.
+- The frame is decoration: it is `aria-hidden`, has no focus and carries no information.
+
+### 5.6 Ledger rules
+
+A pattern of thin vertical lines fills two bands: the hero and the closing call-to-action band. It stands for the columns of a ledger.
+
+- Lines are 1 px wide, spaced 32 px apart, inside the frame and the full height of the band. No glow, no blur, no fade, no animation.
+- Every line is `--rule-soft`. Every fourth line is `--rule-strong`. Nothing else is drawn.
+- Drawn as a hard-stop CSS background or SVG, behind the content, `aria-hidden`.
+- Under the headline and body text the lines stay. The worst case is text on a `--rule-strong` line. Measured: 5.78 in dark and 9.63 in light, above the 4.5 minimum. The contrast check must keep this pair (see section 10).
+- At phone width the spacing is 24 px and lines stay inside the 16 px gutters.
+- This is our own pattern. It is not a copy of any other site's artwork.
+
+### 5.7 Footer wordmark
+
+- The word FORAY, set in `--font-display` at weight 600, 22vw at desktop (never over 320 px), 30vw at phone, outlined with a 1px stroke in `--line` and no fill.
+- It sits at the bottom right of the footer, behind the link columns, cropped by the footer's bottom edge so about 60 percent of the letters show.
+- It is `aria-hidden`, not selectable, not focusable, and not part of the page's reading order. Links above it stay fully readable: the stroke is `--line`, never stronger.
+- No animation, no hover effect.
+
 ## 6. Home page sections
 
-Each section: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`).
+Each section: 128 px vertical padding, a small-caps label, a title, then the body. All words come from the current site and carry a source tag (see `BUILD-PLAN.md`). The page sits inside the frame (5.5). Sections 1 and 7 carry ledger rules (5.6).
 
-1. **Hero.** Centred. Label "FORAY", `display` headline, two sentences of text, two buttons (primary "Read the companion", secondary "Try it"). Below, a thin facts line.
-2. **The problem.** Title, then a 2 by 2 grid. Each cell has a `h3` and a short paragraph, with hairlines between cells.
+1. **Hero.** Centred, over ledger rules. Label "FORAY", `display` headline, two sentences of text, two buttons (primary "Read the companion", secondary "Try it"). Below, a thin facts line.
+2. **The problem.** Title, then a 2 by 2 grid with dashed hairlines between cells. Each cell has a `h3` and a short paragraph.
 3. **What FORAY does.** Title and paragraph on the left. On the right, the five-step diagram (event, record, fingerprint, public entry, changed copy) drawn as SVG from tokens. The changed-copy branch uses `--bad`, the matching path uses `--ok`.
 4. **Why a protocol, not a product.** Two text blocks side by side, with the line "You don't buy FORAY. You require it, or you implement it." set in `h3` between them.
 5. **What an anchor proves.** Text on the left, a short "Why Kaspa first?" card on the right.
-6. **Who relies on it.** Title "Enterprise audit today. AI-agent oversight next." and three short cards.
-7. **Real today.** Two record cards, each showing a truncated fingerprint in mono and a link "See a record checked". A "Where to start" row with three links below.
+6. **Who relies on it.** Title "Enterprise audit today. AI-agent oversight next." Below it, tabs on the left and a product panel on the right (see 6.1). Three tabs: "Auditors and regulators", "Companies whose systems differ", "Software agents". Each tab has one short sentence taken from the current site.
+7. **Real today.** Two record cards, each showing a truncated fingerprint in mono and a link "See a record checked". A "Where to start" row with three links below. The section ends in a call-to-action band over ledger rules, with the primary button.
+8. **FAQ.** Two columns. Left: label "FAQ" and title. Right: an accordion of questions with answers, separated by hairlines. Built with native `<details>` and `<summary>`, no script. Only one question is open by default: none. **The current FORAY site has no FAQ.** Every question and answer needs an approved source. Until Marvin supplies them, the section holds bracketed placeholders and is hidden from the live site. Questions are never invented.
+
+### 6.1 Product panel
+
+A panel on the right of section 6. It is built from our own components, not an image, so it follows both themes and stays sharp. It shows how FORAY works, with no invented metrics. Every example value is labelled "Sample".
+
+Frame: a card (`--surface`, 1px `--line`, radius 10) with a header row. The header row holds the panel name on the left and the word "Sample" in a small outlined tag on the right. No traffic-light dots, no window chrome.
+
+**Panel A, Auditors and regulators: "Record check".**
+- Left, an editable text area holding a short sample record, mono 14. Below, the label "Stored fingerprint" and a Fingerprint showing the SHA-256 of the original sample text.
+- Right of it, "Recomputed fingerprint" which updates as the text is edited.
+- Under both, a status badge: "Match" (`--ok`, check icon) when they are equal, "No match" (`--bad`, cross icon) when they differ. Never colour alone.
+- A caption: "Change one character and the fingerprint no longer matches." from the current site's idea of a changed copy.
+- The hashing uses the browser's Web Crypto SHA-256 on the sample text. It is a real hash of the sample, not an invented one. It is a demonstration only: a real FORAY fingerprint covers the record in the form the specification defines. The panel says so in one line under the caption. Wording needs Marvin's approval.
+- Nothing here calls FORAY or any server. No anchor call is made.
+
+**Panel B, Companies whose systems differ: "One common form".**
+- Two small code blocks side by side, each labelled "System A, sample" and "System B, sample". They describe the same sample deal in different shapes.
+- A row of arrows (inline SVG) leading to one third block, "Common form, sample", in FORAY's shape. Words and fields come from an example page on the site, tagged with their source.
+
+**Panel C, Software agents: "Who committed to what, and when".**
+- A short table of three sample entries: time, actor, commitment, and a truncated fingerprint. Time and actor values are plain sample labels, for example "Agent A, sample".
+- A Status badge column is not used here, since nothing is anchored in the demo.
+
+Rules for all three: no numbers presented as results, no percentages, no growth arrows, no avatars, no charts. Restraint is the point: mono data, hairlines, one accent. Panel switching uses the Tabs component, keyboard operable, with the panel as `role="tabpanel"`.
 
 ## 7. Components
 
@@ -193,6 +253,12 @@ Every component has default, hover, focus, active, disabled and (where relevant)
 | Table of contents | Sticky, highlights the current heading. |
 | Theme switch | Three-way (system, light, dark), keyboard operable, labelled. |
 | Breadcrumb | On every page below the top level. |
+| Frame | Section 5.5. Decorative, `aria-hidden`. |
+| LedgerRules | Section 5.6. Decorative, `aria-hidden`. Used twice on the home page. |
+| FooterWordmark | Section 5.7. Decorative, `aria-hidden`. |
+| Accordion | Native `<details>` and `<summary>`. Chevron icon rotates 180 degrees open, 150 ms. 44 px minimum row height. Hairline between rows. No script. |
+| ProductPanel | Section 6.1. Panels A, B and C. Always carries the "Sample" tag. |
+| RecordCheck | The interactive part of panel A. Client component. The only client code besides the allowed list in the master brief. |
 
 ## 8. Motion and images
 
@@ -212,15 +278,17 @@ Every component has default, hover, focus, active, disabled and (where relevant)
 
 - **Tokens only.** A lint rule rejects hard-coded colours and font sizes in components.
 - **Screenshot baselines.** Each page is captured at 375, 768 and 1440 px, in light and dark. A change to a baseline needs a stated reason in the pull request.
-- **Contrast.** An automated check covers every text and token pair in both themes.
+- **Contrast.** An automated check covers every text and token pair in both themes. It also covers text on the strong ledger rule colour, which is the colour of `--bg` mixed with 40 percent `--accent`.
 - **Phone check.** Pages are also looked at on a real phone before launch.
 
 ## 11. Decisions
 
 Approved by the human owner on 5 December 2026. Changes can be made later through the lead agent.
 
-1. Fonts (Newsreader, Inter, JetBrains Mono) and the teal accent: approved.
+1. Fonts: changed on 5 December to Outfit (headings), Inter and JetBrains Mono. The teal accent stands.
 2. Header menu names (Understand, Standard, Docs, Examples, Guides): approved.
 3. Primary header button is "Try it": approved.
+4. 5 December: the owner asked for a framed layout, ledger rules, an outlined footer wordmark, a geometric sans, an FAQ and a product panel. The never rules in section 2 were relaxed to allow them in three named places only.
+5. The FAQ has no source on the current site. It stays hidden until Marvin supplies questions and answers.
 
 Where things sit on each page is in `docs/LAYOUT-WIREFRAMES.md`.

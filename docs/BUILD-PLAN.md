@@ -61,7 +61,7 @@ Built from the pages that exist on the current FORAY website (captured 5 Decembe
 
 **External:** the live demo stays on its own address and is linked, not rebuilt. There is no pricing page: none is published.
 
-## 5. Home page: seven sections
+## 5. Home page: eight sections
 
 Each section uses the words of the matching part of the current home page, in this order:
 
@@ -72,6 +72,7 @@ Each section uses the words of the matching part of the current home page, in th
 5. **What an anchor proves,** with "Why Kaspa first?".
 6. **Who relies on it:** "Enterprise audit today. AI-agent oversight next."
 7. **Real today:** "Two records you can check right now", with "Where to start" linking to the three story pages.
+8. **FAQ:** the current site has no FAQ. The section is built, hidden from the live site, and filled only when Marvin supplies approved questions and answers.
 
 The footer carries the licence statement and the information address, verbatim.
 
@@ -101,7 +102,7 @@ The footer carries the licence statement and the information address, verbatim.
 | T-06 | Layout shell: header, footer, menus | Builder | Lead |
 | T-07 | Component library (buttons, cards, code block, tabs, callouts, tables) | Builder | Lead |
 | T-08 | The six page templates in the design spec (home, article, reference, example, index, legal). Done only when `components/StubPage.tsx` is deleted, no file imports it, and a test fails if it comes back | Builder | Lead |
-| T-09 | Home page, seven sections | Builder | Lead |
+| T-09 | Home page, eight sections | Builder | Lead |
 | T-10 | Route test: every sitemap entry exists, no orphan or broken links | Builder | Lead |
 
 Each later page batch gets its own cards from the lead.
