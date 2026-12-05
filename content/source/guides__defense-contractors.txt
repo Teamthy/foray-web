@@ -1,0 +1,67 @@
+SOURCE: https://foray.dunin7.com/guides/defense-contractors
+CAPTURED: 2026-12-05
+TITLE: Defense contractors — FORAY sector guide
+DESCRIPTION: Tamper-evident cost, labor, and contract evidence for the DCAA-audited environment: how FORAY records carry labor distribution, cost roll-ups, and contract chains.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Defense contractors
+
+Cost, labor, and contract evidence that survives the audit that arrives years later
+
+THE EVIDENCE PROBLEM
+
+Incurred-cost audits happen long after the facts
+
+Auditors reach government cost accounting years after the fact. By the time they examine an incurred-cost submission, the ERP has changed or gone. The people who entered the timecards have moved on. And the contractor must show more than the entries themselves — labor distribution, cost allocation, asset charges against a contract. It must also show that today's records match the records that existed then. Ordinary systems answer with access logs and change-control sign-offs — produced by the very system under review. FORAY answers with evidence that does not depend on trusting that system. FORAY takes each record's hash and locks its commitment onto a public chain as an anchor. Any later edit shows, because the bytes no longer reproduce the anchored commitment.
+
+FORAY RECORDS IN THIS SECTOR
+
+Contracts, cost roll-ups, labor, and settlement — the same four parts
+
+A contract goes on record as an Arrangement — who committed to what, from when. Cost recognition is an Accrual — a worked-out amount with its method and inputs on record. An expected billing or transfer is an Anticipation. A payment or delivery is an Action — what actually happened. The worked examples carry this sector's core patterns directly (the examples are technical pages — full records, every field shown):
+
+Payroll: Salted Identities and Residue — a labor payment whose record owner stays under seal. A party entitled to know can prove who it is — yet the name never appears in the stored record. Supporting labor-distribution detail travels inside the record, fingerprinted with everything else.
+Work Order: Materials, Labor, and Overhead Roll-Up — direct materials, direct labor, and applied overhead: three worked-out amounts rolled into one expected transfer. It is the shape of a cost buildup, with each element's method and inputs on record.
+Depreciation: Accrual-Only Adjusting Entry — shows what a record keeps for every declared computation: the method, its named inputs, its result, and the formula's own fingerprint. The method locks in with the record. Years later, you can still prove it never changed.
+Combined Payment: One Action, Two Allocations — one payment cleared against several expected costs. The parts must add up to the total exactly — to the cent, no rounding grace.
+The documentation record (technical — for specialists) walks a complete contract-led chain: agreement, monthly amount, expected payment, payment received. Each part points back to the commitment that started it.
+
+There is no defense-specific example yet — say, cost-plus incurred-cost billing under a named contract line. The patterns above cover the sector's evidence shapes. Any future sector example will come from FORAY's tools, built from the published rules. No example anywhere on this site is hand-written.
+
+CUSTODY
+
+What a holder keeps
+
+The anchor is permanent. The holder's ability to use it lasts exactly as long as their custody. For every anchored record, the holder keeps four things:
+
+the exact record bytes,
+everything that came back at anchoring (including the salt that reproduces the public entry),
+the formula packages behind the declared methods,
+and the anchor reference.
+
+A custody sheet shows the set is complete. A second party can re-check it. The Evidence Custody Model (technical — for specialists) states the full package, the retention rules, and what happens at handover. When the audit arrives years later, custody is the half of the evidence story the contractor owns.
+
+VERIFICATION
+
+What verification looks like
+
+Whoever holds a record can check it, without asking DUNIN7. The proofs page shows the whole check on live mainnet anchors. Take the record's fingerprint. Rebuild the public entry with the published salt. Match it on the chain, exactly. The Verifier Specification (technical — for specialists) spells out the same steps for anyone who builds their own checker. A validation PASS means one thing: the record follows the published format. The trust model states exactly what every FORAY proof covers.
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

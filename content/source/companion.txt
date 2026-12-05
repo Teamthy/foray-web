@@ -1,0 +1,120 @@
+SOURCE: https://foray.dunin7.com/companion
+CAPTURED: 2026-12-05
+TITLE: FORAY in Plain English — The Companion
+DESCRIPTION: What FORAY is, why it exists, and what it means for you — the four everyday parts of a record, the law of evidence, and how to check our proof for yourself.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+FORAY in Plain English
+
+What FORAY is, why it exists, and what it means for you.
+
+1. What FORAY is — and what it is not
+
+Businesses and software systems generate records. Someone pays an invoice. A policy check runs. A bank issues a loan. Raw material enters the machine. An AI agent ships a release. Months later, someone asks: is this record the same one that existed then, or has it been quietly changed?
+
+FORAY answers that one question, extremely well, and does not pretend to answer others.
+
+A FORAY record is a small structured text file describing an event — readable by both people and software. FORAY makes any later change to the FORAY record visible. From the moment a FORAY record exists, nobody can quietly alter it, backdate it, or replace it. Its presence locks into a public blockchain that nobody can edit. From then on, anyone holding the FORAY record can prove two things. These exact bytes existed no later than that moment. And nobody has altered them since. That property has a name: tamper-evident. FORAY records are tamper-evident. They are not "immutable" — you can edit your copy any time; you just can't hide that you did.
+
+An event
+a payment, a decision
+FORAY record
+what happened, written down
+Fingerprint
+unique to these exact bytes
+Public entry
+a blockchain nobody can edit
+Changed copy
+one character different
+Different
+fingerprint
+✗
+no match
+the match breaks — the change shows
+
+What separates record systems is what happens after the recording — and that is where FORAY does its work: from the moment a FORAY record exists, nobody can alter it, backdate it, or quietly replace it without the change being visible. FORAY's job is to make the FORAY record trustworthy from that moment on.
+
+Now the boundary, stated exactly, because everything honest about this protocol depends on it:
+
+FORAY makes the originating system's declarations tamper-evident; it does not make them true.
+
+Here is the thing no record system can do — and none ever has: check the world itself — and no AI can do it for them. Paper ledgers, notaries, databases, blockchains — every one of them records what it was told. If the person at the keyboard types the wrong number, every system on earth faithfully preserves the wrong number. This is not a weakness of FORAY or of any audit system; it is what evidence is. Judging whether the record was right in the first place is the auditor's craft — it always has been. Now they practice it on evidence that cannot shift under them.
+
+Courts have always known this. A witness swears under penalty that evidence is correct, not because the oath makes their words true — no oath can — but because it binds them to exactly what they said, while the transcript fixes what was said beyond revision. Truth is judged later, by others; the record's job is to hold still while they judge. FORAY is that transcript, for systems.
+
+When FORAY's validator says PASS, it means the record follows the published format. Every required fact is present. Every number is legally spelled. Every internal reference resolves. PASS never attests that the content is true. The same rule covers formulas. A record can carry a fingerprint of the formula that computed a number. The fingerprint proves which formula was declared, and that it hasn't changed since. It never proves the formula ran, or ran correctly.
+
+2. The four components: commitment, judgment, expectation, event
+
+Every FORAY record breaks an event down into up to four kinds of parts. The names are formal; the ideas are everyday:
+
+Arrangement — someone made a commitment. A contract signed, an order placed, an authority granted. Who committed to what, from when.
+Accrual — someone worked out a judgment. Someone calculated an amount or weighed a policy. What method, what inputs, what came out.
+Anticipation — someone expects an event. A payment due next month, a deploy expected inside a release window. What, when, how likely.
+Action — an event occurred. Money moved, the deploy ran. What settled, when, with what outcome.
+
+Not every record needs all four. A cash sale is just an Action — no contract, no expectation, money across the counter. A depreciation entry is just an Accrual — a judgment with nothing settled. The parts reference each other. A payment points at the expectation it fulfills. The expectation points at the calculation behind it. The calculation points at the contract that started everything.
+
+Notice that nothing in those four ideas is about money specifically. A grant of authority is a commitment. A policy check is a computed judgment. "The agent should deploy within this window" is an expectation. "The agent deployed, and the check passed" is an event. Governance and agent-activity records run through the same four parts as invoices do. That is a design fact, not a stretch. You'll see both kinds below.
+
+What real records look like
+
+Two complete worked records show the four parts carrying real events — one from each world. Every example anywhere on the FORAY site is machine-generated from the published rules, never hand-written:
+
+Finance: an advisory firm bills a monthly retainer. The agreement. The month's earned revenue. The expected client payment. The payment received. Each part points back at the one before it. The full record, annotated part by part, is on the documentation page.
+Governance: an AI agent acts under a granted authority. The grant. The policy check. The expected action. The action itself. Exactly the same four parts as the invoice. The full record is the governance worked example.
+
+The same structure carries both, without a single special field. You can check that in those two records. It is a design fact, not a marketing claim.
+
+3. Why records speak in codes
+
+One thing you may notice in FORAY technical materials: inside a stored record, facts go under short codes rather than English names. There are two reasons, both for your benefit. Privacy: the stored bytes reveal nothing through their field names. Precision: a code cannot be half-remembered or guessed, so every system writes exactly the same thing. Every code has a published name and meaning in a public catalog. Software and specialists work from that table. You won't need to read it to understand what FORAY does.
+
+4. Check it for yourself
+
+Everything above is claims — and FORAY's /proofs page exists so you never have to take them on faith. It publishes complete demonstration records with everything needed to check them — including one public entry that covers many records at once, checked all the way to the public blockchain. That includes material a record's owner would normally keep private — we publish it there deliberately, so strangers can check without trusting us. Want to run the check yourselves, you or your technical staff? The step-by-step recipe is in the technical edition of that page (technical — for specialists). It takes two commands and a few minutes.
+
+5. What a holder keeps — evidence custody
+
+The public blockchain entry pins a record down without containing it — the record itself never leaves its owner. So proving a record later means holding three things. The record body — the bytes. The secret proof material — it keeps the public entry from revealing anything, and without it nothing can ever be proven against that entry. And the anchor reference — which transaction to look at. Lose the body or the proof material, and nobody can prove anything against the public entry anymore. The anchor is permanent. Your ability to use it lasts exactly as long as your custody.
+
+Keeping the proof material safe is the record-holder's job — like keeping any original document. When FORAY's service delivers your proof material to storage you chose, and you confirm you have it, FORAY deletes its own copy — from then on, your evidence lives only with you. That is deliberate: nobody can take from FORAY what FORAY does not hold.
+
+6. Old records verify forever — the format change, and why evidence is innocent
+
+FORAY's record format changed once: earlier records spelled fact names in English (format 4.1); current records use the coded format (4.2). Two things are true at once, and both are permanent:
+
+Every old record still verifies and always will. The validator accepts format 4.1 (and 4.0) records forever. It checks them against their own era's rules, converts them mechanically to the current form, and labels the result legacy. The two demonstration records on /proofs are pre-break records — frozen, correct exactly as anchored, and verifiable forever against their era's bytes.
+Producing new records in the old format is no longer conformant. Since the 4.2 publication of the FORAY site, the validator still accepts, converts, and labels newly produced old-format records. Its answer simply carries a notice: producing new records in the old format no longer follows the current rules. The record is still served fully.
+
+The posture has a name worth keeping: the evidence is innocent of the producer's lateness. A record is never punished for when its producer upgraded. The pressure lands on how records get produced, through engagement terms. It never lands on the evidence, and never as a refusal of service.
+
+Appendix — How FORAY works at scale
+
+FORAY works one record at a time, and it also works at scale. Many records can share one public entry without weakening any single record's proof. Each record keeps its own complete, independent check. The guarantees in this document hold unchanged at any volume. And this is not a plan on paper: FORAY's production service anchors this way today. The /proofs page shows a real public entry that covers many records at once — dated, on the public blockchain, checkable by anyone. How it works under the hood is the batch-anchoring publication edition's subject (served on this site — technical, for specialists). One promise holds at every scale. FORAY proves three things: what you submitted, that it has not changed since, and when you submitted it. That is all — and that is a lot.
+
+That is FORAY: your records, fingerprinted and anchored, provably unchanged from the moment they were made.
+
+DUNIN7 — Done In Seven LLC
+FORAY — Plain-English Companion — v0_11 — 2026-08-25
+
+Terms used on this page → Glossary
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

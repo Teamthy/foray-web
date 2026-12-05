@@ -1,0 +1,52 @@
+SOURCE: https://foray.dunin7.com/docs/FORAY_Client_Onboarding_Path-v1_4
+CAPTURED: 2026-12-05
+TITLE: FORAY Client Onboarding Path — v1.4
+DESCRIPTION: 
+
+FORAY Client Onboarding Path — v1.4
+
+Version: 1.4 · Date: 2026-11-25
+Supersedes: v1.3 (2026-11-25), which stands unedited as its own record. What changed: one link only. Step 7's Auditor Verification Walk link now points at v1.2, the current Walk; v1.3 pointed at v1.1, as ruled before v1.2 existed. No other word changed. v1.3 superseded v1.2, v1.2 superseded v1.1 (2026-11-24), and v1.1 superseded v1.0 (2026-08-25). Audience: the team taking a FORAY engagement from "yes" to a first anchored record and a verified opening. Contact: FORAY onboarding — DUNIN7 · marvinp@dunin7.com
+
+In plain language
+
+Seven steps stand between signing up and holding evidence you can verify against the public chain with no help from anyone — including us. Each step below says what you do, what you hold when it worked, and where the full rules live. This document points at the reference documents; it does not repeat them.
+
+The path
+1. Get your client identity and credential
+
+Contact FORAY onboarding. Your administrator creates your client and hands you your first credential — shown exactly once, straight into your secret manager (Credential Guide §2). You now hold: a clientId and a working frk_ credential.
+
+2. Build and stand up your custody receiver
+
+The component that receives your proof material — and whose acknowledgment authorizes FORAY to delete its copy. Build it to the Custody Receiver Implementation Guide: durable-write-before-ack, the exact echo. Start from the working example (~90 lines, adapt before production) and test it against the synthetic payload example. You now hold: an HTTPS endpoint that stores durably, then echoes the header hash.
+
+3. Register your lane
+
+POST /api/v1/clients/lanes with your receiver's URL as the target and your batch cap and window interval from the sanctioned menus (API Reference §7.3). The lane name comes back minted — FORAY chooses it, deliberately. You now hold: a lane that belongs to you alone.
+
+4. Set the lane's custody target
+
+PUT /api/v1/lanes/{laneName}/custody-target (Reference §7.7) — where the lane's batch custody payloads (bodies, salts, proofs) are delivered. Point it at your receiver, with an authToken your receiver verifies. You now hold: a lane whose evidence has somewhere safe to land.
+
+5. Submit records
+
+POST /api/v1/batch/records with your record's exact bytes, hex-encoded (Reference §7.6 — the two-cap rule, and why cap/wStdMs don't belong in the request). Your window cuts on count or timer, whichever comes first. You now hold: accepted records, and — on the cut — a committed window entering the anchoring pipeline.
+
+6. Receive — or collect — and acknowledge
+
+Your receiver gets the delivery and acknowledges after its durable write (Receiver Guide §2). If your receiver was down, nothing is lost: collect pending material with GET /api/v1/openings and acknowledge with POST /api/v1/openings/ack — store first, acknowledge second; acknowledgment is permanent (Receiver Guide §§3–5). You now hold: the complete custody package for your window — and FORAY, by design, no longer holds it.
+
+7. Verify — offline, against the public chain
+
+Run the Auditor Verification Walk on what you hold: record bytes to leaf to root to header to the anchored value to the byte on the chain. SHA-256 and the published specification are the only tools it needs. This is the step the other six exist for. You now hold: evidence anyone can check, forever, without asking anyone's permission — including ours.
+
+Two things to know before step 1
+Direct mode (one record, one commitment) exists as the reference and demonstration path, governed by rate and budget caps — your onboarding contact can set you up with it for evaluation, including a reference Python client, before you build the batched integration.
+Cost: anchoring is a paid service; pricing and terms are part of the onboarding conversation. Nothing on this page is a price sheet.
+
+DUNIN7 — Done In Seven LLC — Miami, Florida FORAY — Client Onboarding Path — v1_4 — 2026-11-25
+
+← Implementers · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

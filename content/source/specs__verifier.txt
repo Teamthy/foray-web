@@ -1,0 +1,468 @@
+SOURCE: https://foray.dunin7.com/spec/FORAY_Verifier_Specification-v0_14
+CAPTURED: 2026-12-05
+TITLE: FORAY Verifier Specification — v0.14
+DESCRIPTION: 
+
+FORAY Verifier Specification
+
+Document Version: 0.14 (supersedes v0.13 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.14: IN FORCE — Operator-ruled 2026-11-12. v0.14 supersedes v0.13. Nature of the v0.14 revision (2026-11-12): three text corrections raised by the independent reviewer; no rule changes. (1) §10 item 10 no longer says the amendment still needs a revision: Batch Anchoring Amendment v0.26 makes it, and the item now points to it (register W-06). (2) §10 items 9, 11 and 12 give the block time of each anchoring transaction, read from the public chain, in place of the broadcaster's log time (§7.3). (3) §10 item 12 states what the chain shows about transaction lineage: item 11's transaction spends item 9's output; item 12's does not, and the join of the third batch is in the proof bundle, not in the on-chain payload. Every verification result under v0.13 is unchanged.
+
+v0.13 Document Version line, preserved: 0.13 (supersedes v0.12 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.13: IN FORCE — Operator-ruled 2026-11-12. v0.13 supersedes v0.12. Nature of the v0.13 revision (2026-11-12): one sentence added and one result recorded; no rule changes. (1) §7.3 gains a sentence on the time a verifier reports from its chain source: it is indicative, and the anchor can be dated by anyone from the block time on the public chain (raised by the independent reviewer). (2) §10 items 8 and 11 are updated and item 12 is added: a Tier-2 aggregate that carries a stream segment is now on Kaspa mainnet, and the verifier reads it by §4.4.4 and joins it to the two earlier batches by §4.4.5 into a three-batch extent. Every verification result under v0.12 is unchanged.
+
+v0.12 Document Version line, preserved: 0.12 (supersedes v0.11 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.12: IN FORCE — Operator-ruled 2026-11-10. v0.12 supersedes v0.11. Nature of the v0.12 revision (2026-11-10): two additions that close the two items v0.11 left open, and one update. (1) §4.4.4 states how a verifier reads a two-level (Tier-2) bundle whose client header carries stream segments (finding A11). (2) §4.4.5 states the stream proof across batches: how segments anchored in several batches join into one extent (finding A12). (3) §10 items 8 and 9 are updated, and items 10 and 11 are added: the Tier-2 refusal (P1) is retired in worker v0.39, and a second live batch on Kaspa mainnet continues the stream of item 9, giving a real two-batch extent. Verification results change in no existing case: a bundle with no sub_commitment is read exactly as before, and a single bundle is judged exactly as before.
+
+v0.11 Document Version line, preserved: 0.11 (supersedes v0.10 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.11: IN FORCE — Operator-ruled 2026-11-10. v0.11 supersedes v0.10. Nature of the v0.11 revision (2026-11-10): one addition and one update. §10 item 9 records the first anchor of a header with a non-zero segment range through a client lane, on Kaspa mainnet, and states exactly what it shows and what it does not. §10 item 8 is updated: a lane registered outside the Tier-2 aggregate (worker v0.38) can now carry a stream; the stream refusal on a lane that feeds the aggregate (P1) is unchanged and now has a paired behavioural test. No verification semantics change.
+
+v0.10 Document Version line, preserved: 0.10 (supersedes v0.9 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.10: IN FORCE — Operator-ruled 2026-11-10. v0.10 supersedes v0.9. Nature of the v0.10 revision (2026-11-10): a correction and a scope statement. (1) §4.4.3 states the binding rule the reference verifier now applies: the history record at the declared seq_no must be the record the bundle proves (bundle.target.tx_hash). v0.9's reference code compared it with the chain transaction id on public-chain anchors, which no producer batch can satisfy. (2) §4.4 now says in one place that the producer is stateless for streams. (3) §10 item 8 states exactly what the reference producer does and does not do with streams today, and names its Tier-2 refusal (P1). (4) Repository commit identifiers are removed throughout; vectors are cited by name. Verifier results change in one case only: a history whose record at seq_no is not the proved record is now INVALID (A8) on every anchor class, and a history that carried the chain transaction id in that position no longer verifies.
+
+v0.9 Document Version line, preserved: 0.9 (supersedes v0.8 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.9: IN FORCE — Operator-ruled 2026-11-09. v0.9 supersedes v0.8. Nature of the v0.9 revision (2026-11-09): one addition. An Acknowledgement section names the independent reviewer, in the form he asked for. No verification semantics change: every result is what it was in v0.8.
+
+v0.8 Document Version line, preserved: 0.8 (supersedes v0.7 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.8: IN FORCE — Operator-ruled 2026-11-09. v0.8 supersedes v0.7. Nature of the v0.8 revision (2026-11-09): one addition. §4.4.2 and finding A10 add the optional stream inventory proposed by the independent reviewer on 4 November 2026 (register W-03), in a form that keeps nothing at DUNIN7 (Evidence Custody Model §10.2, Test 2); §10 item 7 records it. No existing verification semantics change: with no inventory supplied, every result is what it was in v0.7. The v0.5, v0.6 and v0.7 changes are carried unchanged.
+
+v0.7 Document Version line, preserved: 0.7 (supersedes v0.6 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.7: IN FORCE — Operator-ruled 2026-11-09. v0.7 supersedes v0.4, v0.5 and v0.6, which are preserved unmodified in this directory. Nature of the v0.7 revision (2026-11-09): one correction. §10 item 6 now records that conformance vectors with an anchored stream extent ship in verifier/vectors; v0.6 said one was still to be added. The v0.5 and v0.6 changes (finding A9, the §8 pins, and the §4.4.1 stream identifier mapping) are carried unchanged.
+
+v0.6 Document Version line, preserved: 0.6 DRAFT (supersedes v0.5 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.6: DRAFT, awaiting Operator ruling; v0.4 stays in force until a later version is ruled. Nature of the v0.6 revision (2026-11-09): one addition. §4.4.1 (new) specifies how the 16-byte stream id anchored in a header segment is derived from the stream name carried in stream_context.stream_id, closing register W-04; §10 item 6 is updated to say so. No other verification semantics change. Reference-code change: verifier/lib/streams.mjs (deriveStreamId). W-04 was identified in independent review by Olusanya Timothy (first listed as W-01g) and registered by DUNIN7.
+
+v0.5 Document Version line, preserved: 0.5 DRAFT (supersedes v0.4 — preserved unmodified in this directory, per the record-doc versioning convention). Status of v0.5: DRAFT, awaiting Operator ruling; v0.4 stays in force until v0.5 is ruled. Nature of the v0.5 revision (2026-11-04): a finding-driven revision. One new finding code (A9, stream history unavailable → MATERIAL_UNAVAILABLE, §4.4), a version pin on the conformance claim (§8.5), a dated pin note on the vector count (§8.1), and one new reported finding (§10 item 6). No verification semantics change except as A9 states: a bundle that declares stream_context with absent or short stream history no longer verifies silently. Source: independent review register entries W-01 and W-02 (2026-11-04), reproduced by DUNIN7; reference-code fix in verifier/lib/streams.mjs (verifier suite 36/36 at that revision). Findings reported by Olusanya Timothy, independent reviewer; W-01c found in DUNIN7's reproduction.
+
+v0.4 Document Version line, preserved: 0.4 (supersedes v0.3 — preserved unmodified in this directory, per the record-doc versioning convention). Nature of the v0.4 revision (Brief 45, Documentation Campaign Set A, 2026-08-25): a truth-and-completeness revision. No verification semantics change — every outcome, finding code, algorithm step, and byte rule of v0.3 stands unmodified. Three things are added or corrected: (1) §5.5 (new) specifies Source 2 — the chain-side dual-source acquisition mechanism that has been ruled, built, and Operator-adopted since Brief 38 but appeared nowhere in this specification; (2) §8 is corrected to the suite as it exists — seven families, 91 vectors, the full candidate interface including the three batch-tree methods, and the fourteen-variant mutation set (v0.3 described five families / 66 vectors / eight mutations, counts that had been stale since Briefs 07 and 17); (3) the status line below is lifted from DRAFT-HOLD to in-force (Operator-ruled 2026-08-25, Brief 45 Gate G1, flag F-1). v0.3's own revision note, preserved: v0.3 corrected CF-10 (carry-forward register v0.6): Brief 26 (2026-08-18) implemented R2 (validation-scope decision sheet v0.4, PERMIT) — a non-resolving F22/F23/F24 or F21.ref reference no longer produces a hard error. Corrected at every site, confirmed against current checkRefsResolve/checkAllocations source directly. Superseded wording preserved in place at each touchpoint. Created: 2026-07-24T00:00:00Z Status: IN FORCE — Operator-ruled 2026-08-25 (Brief 45 Gate G1, flag F-1: lifted deliberately, not by drift). This document is the independence artifact: review finding F-15 (register v0.2, adopted from review R2-A) names the Verifier Specification + offline conformance suite as the single largest credibility gap — "verification requires no access to DUNIN7" claimed ahead of the artifact that makes it true. This document and the conformance suite it specifies (foray-api/conformance/) are that artifact. (Superseded status, preserved — v0.1 through v0.3: "DRAFT — F-15 gate artifact, HOLD for Operator read." The specification had in fact been normative authority for weeks — the custody model cites it as law and the suite tests against it — while the banner said DRAFT; the lift records reality rather than changing it.) Normative sources, in authority order:
+
+spec/amendments/FORAY_Protocol_v4_2_F_Wire_Migration_Amendment-v0_7.md (ACCEPTED, in force 2026-07-24) — the wire this verifier verifies: §2 breaking-change table, §4 migration function, §5 dual-version acceptance, §7 canonical serialization at both layers, §8 additions.
+spec/schema/foray-transaction-v4_2.schema.json — the 4.2 canonical schema, sole owner of wire names (D8), with docs/decisions/foray-42-schema-stage-contract-v0_1.md stating the enforced-vs-delegated split this specification restates as verification law (§5.1).
+FORAY Protocol v4.1.5 Transaction Conformance Amendment — the canonical 4.1 shape the migration converts from (permanent legacy arm).
+FORAY Protocol v4.1.3 Batch Anchoring Amendment §4–§6 — the ABH struct, tree rules, and domain separation; byte encoding ratified into the lineage at amendment §7.2 from spec/foray-abh-serialization-v0_2.md.
+FORAY Protocol v4.1.4 Anchor Assurance & Chain Plurality Amendment — assurance classes, chain registry, repository classes (carried for the anchor-infrastructure findings, §4.4/§9).
+
+Informative (never required): the reference implementation (foray-api/lib/foray-42-canonical.mjs, foray-validate-4-2.mjs, foray-migrate.mjs, foray-tree.mjs, foray-abh.mjs; foray-api/conformance/reference-verifier.mjs), the WP-1 reference verifier (foray/verifier/), and this document's worked derivations. An implementer must be able to proceed from this specification, its normative sources, and the conformance-suite vectors alone. Where this document and a normative source conflict, the source governs; conflicts are defects to be reported, never silently resolved.
+
+1. Why this document is the product
+
+Every guarantee in the protocol is realized — or squandered — inside the verifier. A verifier that accepts non-canonical bytes, skips the domain-separation byte, tolerates float error in the allocation sum, or displays ✓ without stating what the ✓ attests converts the architecture into theater. This specification exists so that "FORAY verified" has exactly one meaning — and so that meaning is checkable by a party with no access to DUNIN7 code, services, or people. Everything a conformant verifier needs is: this specification, the normative documents above (all published in this repository), the conformance-suite vectors, and — for anchor-level classes only — the public chain's own data.
+
+This document supersedes Verifier Specification v0.1 (2026-07-11), which was drafted against the 4.1 wire and the proof-bundle input format. What carries forward from v0.1: the outcome taxonomy (§3), the mandatory-display discipline (§7.3), the threat lineage N1–N15 (re-keyed in §4.5), and the test-the-tests requirement (§8.4). What is new: the 4.2 record and legacy-migration input classes (v0.1 verified anchors, never records), the byte-exact serialization procedures of §6, and the offline conformance suite as a shipped artifact rather than a plan.
+
+2. Input classes
+
+A verification request presents exactly one of four input classes. A conformant verifier states which class it evaluated; a submission fitting no class is UNSUPPORTED, never silently approximated.
+
+Class	Input	Question answered
+R — 4.2 record	A record with schema_version: "4.2" — as parsed JSON (data-model judgment) or as bytes (data-model + byte-conformance judgment)	Is this a conformant 4.2 FORAY record? Are these bytes its one legal spelling?
+L — legacy record	A record with schema_version: "4.1" or "4.0"	Is this record valid against its own version's canonical shape, and what 4.2 record does the frozen migration chain deterministically produce from it?
+A — anchored record	A record's exact bytes + its leaf_salt + its lane name + direct-mode header context (§5.4), against an on-chain payload	Do these bytes, and no others, reproduce the 32-byte value actually anchored on the public chain?
+H — batch header	An ABH batch_header — as field values (encode direction) or as bytes (decode direction)	Is this the one legal byte encoding of this header, and what anchored_value does it commit to?
+
+Classes compose: a full anchored-evidence verification is L (if legacy) or R, then A. Class H is A's serialization core, exposed as its own class because the amendment §7.2 makes the header layout independently normative and independently testable (vector family ABH).
+
+The v0.1 proof-bundle class (Merkle path + header echo + chain/registry/repository context) is carried, not retired: batched-mode path verification remains governed by v4.1.3 §5–§6 and v4.1.4, with its executable vector suite in verifier/vectors/ (WP-1). This document restates its findings in the unified taxonomy (§4.4–§4.5) and adds nothing to and removes nothing from its chain-infrastructure obligations. The classes above are the ones the 4.2 wire break changed or created; the bundle class's record-independent machinery (tree math, registry, repository, streams) is untouched by the break (amendment §9.2–§9.3).
+
+3. Outcome taxonomy (exhaustive; no other verdicts exist)
+
+Carried from v0.1 unchanged in membership:
+
+Outcome	Meaning at v0.2
+VALID	Every mandatory check for the evaluated class passed
+INVALID	A structural, semantic, byte-level, or anchor-level check failed (sub-verdict INVALID-CHRONOLOGY carried for the bundle class, v4.1.3 §7.7)
+DISPUTED	Cryptographically valid but named by an anchored revocation/DISPUTE record (bundle class, v4.1.3 §8)
+MATERIAL_UNAVAILABLE	Anchor verified on-chain; required holder-side material (body bytes, salt, header context) missing — the report MUST name the responsible custodian. Never conflated with INVALID: absence of proof material is not evidence of tampering
+PROVISIONAL / PROVISIONAL-STALE	Repository-class outcomes (v4.1.4 §5), bundle class only
+DEGRADED-CHAIN	De-registered chain, no history checkpoint (v4.1.4 §3C.5), bundle class only
+UNSUPPORTED	Unrecognized class, unknown schema_version (§5.3 routing), unregistered chain, or a feature this verifier cannot evaluate — never silently approximated
+
+Labels (orthogonal to outcomes, always displayed): legacy (class L: record validated against its own version's shape and converted; source version named), non-conformance notice (class L after the conformance terminus — OQ-13: the record is accepted; its production is non-conformant; the notice's presence is configuration fixed at D9 site promotion), LEGACY / LATE_RECORDED / escape-anchored (bundle class, carried from v0.1).
+
+Classes R, L, A, and H produce only VALID / INVALID / MATERIAL_UNAVAILABLE (A only) / UNSUPPORTED. The remaining outcomes belong to the bundle class's chain and repository machinery.
+
+4. Finding taxonomy
+
+Findings are the reasons attached to a non-VALID outcome (or to warnings/notes beside a VALID one). Four planes. Every finding carries: its code, the JSONPath or byte offset of the culprit, and prose naming the specific violation — named-culprit discipline: "invalid" without the culprit named is itself non-conformant output.
+
+4.1 Structural plane (codes E1, E2, E3, E11; migration codes MIG_*)
+
+The record's shape against the 4.2 canonical schema — the schema-enforced half of the stage contract:
+
+Code	Finding
+E1	schema_version missing, mismatched, or unroutable
+E2	No components: all four component arrays empty or absent
+E3	Structural violation of the 4.2 canonical shape: type, requiredness (including F2 presence/non-emptiness, OQ-7), pattern (including F18's ^hash_[0-9a-f]{32}$ and F3's sha256:-prefix form mechanism, OQ-8), enumeration, magnitude shadow (±10¹⁵)
+E11	An illegal key, with the specific ruling named: a §2.1 retiree (foray_core, terms, description, entity_hash, dependencies, condition, period, compliance_flags), any 4.1 wire spelling, any foray_* register name used as a wire key (register leak, D-W), a non-catalog F-code (catalog is F1–F29), or residue outside F25's two ruled positions (D6/OQ-6)
+MIG_VERSION, MIG_INPUT, MIG_CORE_SHAPE, MIG_COLLISION, MIG_F25_COLLISION, MIG_F2_SOURCE, MIG_ELEMENT_SHAPE, MIG_PERIOD_SHAPE, MIG_D5_TYPE, MIG_CONDITION, MIG_UNKNOWN_KEY	Class-L migration failures — the §5.3 chain fails loudly with the named code and no partial output (amendment §4)
+4.2 Semantic plane (codes E4, E5, E7, E8, E9, E10, E12, E14; notes N1, N4)
+
+The delegated checks the schema cannot express — stage-contract §2, restated in §5.2 as law.
+
+Corrected at v0.3 (CF-10). E7 and E9 are narrower than v0.2 described, following R2 (validation-scope decision sheet v0.4, PERMIT, 2026-08-18) as implemented in checkRefsResolve/checkAllocations: a well-formed reference that does not resolve within the record is no longer an error at all — it is recorded as note N4, and the record remains VALID. What each error code still covers is narrower and stated precisely below.
+
+Superseded wording, preserved (v0.2 §4.2 table): "E7 | Dangling F22/F23/F24 reference" and "E9 | F21 ref unresolvable or ref_type mismatch." Both described unconditional non-resolution as an error; neither is accurate against current source.
+
+Code	Finding
+E4	Anticipation missing F27/F28 (named-culprit: superseded spellings expected_date/datetime, probability_factor/probability are called out when present)
+E5	Action missing F9 (named-culprit: amount_settled/actual_amount)
+E7	A malformed (non-string) F22/F23/F24 entry — structural, redundant with the schema walk's E3 on RefArray items, kept as belt-and-suspenders. Not fired for a well-formed reference that simply fails to resolve — see N4.
+E8	Allocation-sum violation: Σ F21 entry amounts ≠ F9 as exact decimals (§6.2). Independent of reference resolution — fires on the amounts regardless of whether every F21.ref resolved locally.
+E9	A well-formed F21 ref that resolves locally but whose ref_type contradicts the referent's actual component kind — internal incoherence, only checkable because the referent is local. Not fired when ref fails to resolve at all — see N4.
+E10	extension object anywhere in transaction JSON (envelope-only, never record)
+E12	Numeric value exceeding 15 significant decimal digits (OQ-2)
+E14	Monetary fact with no resolvable currency: component F8 else transaction F8, chain exhausted (OQ-9)
+N1 (note)	F2 == F1 — legal, defined, dual-reading (native origination / migrated legacy); the legacy label disambiguates
+N4 (note, added v0.3)	A well-formed F22/F23/F24 entry or F21.ref does not resolve to any component present in the record. Recorded, not rejected (R2, validation-scope sheet v0.4, PERMIT) — the record remains VALID. Per-record validation cannot distinguish an external reference (the trail leaving FORAY's holdings, e.g. a pre-adoption obligation) from a genuinely dropped intra-record component; both surface under this note, by design.
+4.3 Byte plane (codes B1–B4)
+
+Byte-level conformance of a record's claimed canonical form (§6.1). On a transport submission (JSON whose member order and whitespace are not asserted canonical), B1 is reported as warning W3 and B2–B4 are not evaluated — a transport submission is judged at the data model. On a canonical-bytes submission (class R bytes, MIG goldens, any hashing path), every B-finding is INVALID:
+
+Code	Finding
+B1	Non-canonical number spelling: exponent form, trailing fractional zeros, -0, or any spelling other than the shortest round-trip plain-decimal (§6.1 step 2). (Superfluous leading zeros and explicit + are additionally excluded by JSON grammar itself.)
+B2	Member-order violation: F-coded members not first in ascending numeric F-order; envelope tail not in the ruled enumeration; id not last in a component element; a non-lexicographic interior (§6.1 step 3)
+B3	Encoding violation: insignificant whitespace, non-JCS string escaping, non-UTF-8 bytes
+B4	One-spelling violation: the submitted bytes are not byte-identical to the canonical serialization of the value they parse to (the umbrella check — B1–B3 name the specific cause when identifiable)
+4.4 Anchor plane (codes A1–A12)
+Code	Finding	v0.1 lineage
+A1	Leaf-format/domain-separation violation: leaf ≠ SHA-256(0x00 ‖ tx_hash ‖ leaf_salt) with tx_hash and leaf_salt each exactly 32 bytes; internal node ≠ SHA-256(0x01 ‖ L ‖ R); any raw/64-byte leaf	N1
+A2	Header-binding mismatch: SHA-256(0x02 ‖ serialize(header)) ≠ the anchored 32-byte value	N2
+A3	Padded-duplicate membership claim: leaf_index ≥ true_leaf_count (bundle class)	N4
+A4	ABH decode violation: illegal escape_flag byte, header_version 0x00, truncated segments, trailing bytes, segment-order violation, duplicate (stream_id, first_seq) pair (§6.3)	N15
+A5	Commitment mismatch (class A): recomputed anchored_value ≠ the on-chain payload	— (new at v0.2)
+A6	Required holder-side material missing (salt, body bytes, header context) with the anchor itself verified → outcome MATERIAL_UNAVAILABLE, custodian named	N7
+A7	Registry/dispute finding → DISPUTED; replay/duplication → INVALID (bundle class)	N5, N6
+A8	Stream/continuity/chronology finding (GAP/FORK/INVALID-CHRONOLOGY, a declared prev_tx_hash or anchored head_hash that contradicts the supplied history, or a declared seq_no outside every anchored segment for its stream), repository split-view/staleness, chain-access-independence failure (bundle class)	N8–N11, N14
+A9	Stream history unavailable: the bundle declares stream_context and the history needed to evidence its position, or the extent a covering header segment anchors, is absent or short → outcome MATERIAL_UNAVAILABLE, custodian named. The report states what is missing (history, self, predecessor or extent) and lists the absent sequence numbers as ranges. The custodian named is the one holding the stream history where the context names one, otherwise the bundle custodian. A contradiction (A8) is INVALID and wins over A9	(new vectors, see §10 item 6)
+A10	Stream inventory finding (bundle class; only when context.streamInventory is supplied and the bundle declares stream_context): the inventory document is malformed, an entry's stream_id is not derived from its name, the document's canonical SHA-256 differs from the anchored record's target.tx_hash, the inventory's own record verifies INVALID, or the declared stream is not listed → outcome INVALID. An inventory record whose own verification is neither VALID nor INVALID → outcome MATERIAL_UNAVAILABLE (finding A9). See §4.4.2	— (new at v0.8)
+A11	Two-level bundle finding (bundle class; only when the bundle carries sub_commitment): the sub-commitment's header is malformed or not level 0, declares true_leaf_count 0 (a bare sub-root, amendment §5.5.3), the parent salt is not 32 bytes, the client header hash with the parent salt does not reach the anchored aggregate tree_root through the supplied path, or the parent leaf_index is at or beyond the aggregate's true_leaf_count (A3) → outcome INVALID. Missing header_echo, parent_salt or path in the sub-commitment → MATERIAL_UNAVAILABLE (finding A6). See §4.4.4	— (new at v0.12)
+A12	Stream proof finding (only when a set of bundles is presented as one stream proof, §4.4.5): a part that is INVALID alone, a part for another stream or with no anchored segment for its position, two segments that overlap, a record at a segment start whose prev_tx_hash is not the previous segment's anchored head_hash, or two parts that supply different records for one seq_no → outcome INVALID. A segment range with no supplied part (a missing batch), or a part that is MATERIAL_UNAVAILABLE alone → outcome MATERIAL_UNAVAILABLE, with the absent range named	— (new at v0.12)
+4.4.0 What the producer does and does not do (stated at v0.10)
+
+The producer holds no stream state. A record that names a stream declares its own seq_no and prev_tx_hash; the producer checks them only against records already in the open batch and writes stream_segments for the declared records of the batch it cuts. Whether a stream is continuous across batches is not a producer property. It is the verifier's check against the anchored extent. An extent that was never exercised (no covering segment anchored) is therefore reported as such, not inferred.
+
+prev_tx_hash, segment head_hash and tx_hash all mean the record hash: the value in the leaf, leaf = SHA-256(0x00 ‖ tx_hash ‖ leaf_salt). None of them is the chain transaction id, which is not known when the header is built and is shared by every record in a batch.
+
+4.4.3 Binding the history to the bundle (stated at v0.10)
+
+When a bundle declares stream_context, the history record at the declared seq_no MUST be the record the bundle proves: its txHash equals bundle.target.tx_hash (hexadecimal compared without regard to case). This holds for every anchor class. The chain transaction id is never compared with a history record. A mismatch is a contradiction: INVALID, finding A8. The check runs after the record is found in the supplied history and before the predecessor checks.
+
+Conformance vectors: positive producer-batch-stream (a batch cut by the reference producer, verified on a public-chain anchor); negative history-record-not-proved-record.
+
+4.4.1 Stream identifier mapping (added at v0.6; register W-04)
+
+A registered stream has a name. A bundle carries that name, as UTF-8 text, in stream_context.stream_id. The 16-byte stream_id anchored in the header segments (header_echo.stream_segments[]) is derived from the name:
+
+stream_id = first 16 bytes of SHA-256( "FORAY-STREAM-ID-v1" || 0x00 || UTF-8(name) ), written as 32 lowercase hexadecimal characters. "FORAY-STREAM-ID-v1" is the ASCII bytes of that text, followed by one zero byte.
+
+A verifier that checks the anchored extent derives the id from stream_context.stream_id and compares it with each segment's stream_id (hexadecimal digits compared without regard to case). A segment whose id does not match belongs to another stream and is not consulted. A segment written under any other value, including the readable name itself, is not matched to the stream, so the extent check does not run for it.
+
+Test values:
+
+name	derived stream_id
+S	578ec8b6ad4dbd2357b83deb53096082
+rotated-seam-stream	042fdc9d56d3021c96975c32924cb767
+n10-stream	ec079dca17f09153edcd8ad9cfa4c304
+
+A producer that registers a stream and writes segments MUST write the derived id. The verifier cannot tell a producer that wrote a different id from a producer that anchored no segment for this stream; the registration contract (register W-03) is what binds a producer to it.
+
+4.4.2 Stream inventory (added at v0.8; register W-03)
+
+An entity may list the streams it keeps in a stream inventory: an ordinary FORAY record, made and anchored by the entity itself, that the verifier reads as optional context. DUNIN7 holds no inventory and no stream state. Evidence Custody Model §10.2, Test 2 forbids durably holding a value bound to a named client that amounts to a record of that client's volume; a stored stream counter or a producer-held list would be exactly that.
+
+Stream numbering. See §4.4.0. The producer does not number records and keeps no stream registry. A record that names a stream declares its own seq_no and prev_tx_hash. The producer checks those only against records already in the open batch, and writes stream_segments for the declared records of the batch it cuts (reference implementation: foray-api worker v0.37). Continuity across batches is the verifier's check against the anchored extent (§4.4, finding A8 and A9).
+
+Document. JSON with inventory_version (the integer 1), entity (string), issued_at (RFC 3339 string) and streams: an array of { stream_id, name, producer, expected }. stream_id is the 32-hex identifier derived from name by §4.4.1. producer names the system that must emit the stream. expected is free text for the cadence or count the entity commits to; the verifier does not evaluate it.
+
+Canonical bytes. UTF-8 JSON, no whitespace, keys in exactly this order: inventory_version, entity, issued_at, streams; each stream written as stream_id, name, producer, expected (an absent producer or expected as the empty string, stream_id lowercase); streams sorted ascending by stream_id. The record's tx_hash is the SHA-256 of these bytes.
+
+Context. context.streamInventory = { document, bundle, context }: the document, the bundle that proves the record carrying it was anchored, and that bundle's own context. It is optional. With none, check 10 behaves exactly as in v0.7.
+
+Check. Inside check 10, after the stream continuity checks, and only for a bundle that declares stream_context, in this order: (1) the document is well formed; (2) each entry's stream_id equals the identifier derived from its name; (3) the SHA-256 of the canonical bytes equals the inventory bundle's target.tx_hash; (4) the inventory bundle verifies VALID against its own context; (5) the bundle's declared stream, derived by §4.4.1, is listed. A failure at (1), (2), (3) or (5), or an INVALID at (4), is INVALID with finding A10. A result at (4) that is neither VALID nor INVALID is MATERIAL_UNAVAILABLE with finding A9. An inventory is not itself checked against an inventory.
+
+What it establishes. That the declared stream is one the entity itself listed, in a record anchored on the chain. A bundle that declares a stream the entity never listed is refused, and an auditor holding the inventory can ask, for each listed stream, to be shown its anchored extent.
+
+What it does not establish. (a) Authorship beyond what anchoring gives. The document is not signed: FORAY bundles carry no signatures and no client key model is ruled. Anchoring proves the document existed at a time, not who wrote it. (b) Completeness. The inventory is the entity's own statement of its streams. (c) That a listed stream has records in any period. That is an audit across anchored headers, not a per-bundle check. (d) That the inventory is current. No time ordering between the inventory and the bundle is required.
+
+4.4.4 Two-level (Tier-2) bundles that carry stream segments (stated at v0.12; register W-05; finding A11)
+
+Why this section exists. A client lane that feeds the Tier-2 aggregate anchors nothing itself. The aggregate anchors one header per window, and each client's own level-0 header is one leaf of it (amendment §5.5). Since worker v0.39 that client header carries the client's stream_segments, and the aggregate leaf hashes the client header including those segments. The segments are therefore not in the anchored (aggregate) header, which is serialized without segments. They are in the client header, and the client header is committed by the aggregate leaf.
+
+The bundle. A two-level bundle has header_echo = the anchored aggregate header (level 2) and path = the record's inclusion path to the client header's tree_root. It adds an optional field:
+
+sub_commitment: {
+  header_echo: <the client's level-0 header, with its stream_segments>,
+  parent_salt: <32 bytes, hex>,
+  path:        <the client header's inclusion path to the aggregate tree_root>
+}
+
+
+What the verifier does when sub_commitment is present (the checks run at check 6, in this order; check 6 is the path and root check of §5.4):
+
+All three members must be present. A missing one is MATERIAL_UNAVAILABLE (A6): the holder can supply it.
+The anchored header must be level 2 or higher. A level 0 anchored header with a sub-commitment is INVALID (A11).
+The sub-commitment header must serialize (§6.3) and be level 0 with true_leaf_count at least 1. A bare sub-root (count 0) or any other level is INVALID (A11).
+parent_salt must be exactly 32 bytes.
+The client header hash is SHA-256 of the sub-commitment header serialized with its segments. The parent leaf is SHA-256(0x00 ‖ client header hash ‖ parent_salt). The supplied sub_commitment.path must lead from that leaf to the anchored aggregate tree_root, and its leaf_index must be below the aggregate's true_leaf_count (A3). Any other result is INVALID (A11).
+The record's own path is then checked against the client header's tree_root, and its leaf_index against the client header's true_leaf_count, in place of the anchored header's.
+Check 10 reads stream_segments from the sub-commitment header, not from the anchored header, which has none.
+
+A bundle with no sub_commitment is read exactly as before.
+
+What this does not do. It does not say that the aggregate is correct to have included the client header, or that the client lane exists: those are registry and attribution questions (amendment §5.5.9, A7). It proves that the client header, segments included, is one leaf of the anchored aggregate.
+
+Conformance vectors: positive tier2-stream-two-level; negative two-level-segment-altered, two-level-wrong-parent-salt, two-level-missing-parent-salt, two-level-bare-subroot, two-level-level-substituted, two-level-record-not-under-client-header and two-level-extent-head-mismatch. All were built from the reference producer's output (batch accumulator and Tier-2 aggregator, worker v0.39), not written by hand.
+
+4.4.5 Stream proof across batches (stated at v0.12; register W-05; finding A12)
+
+Why this section exists. One bundle proves one record and the extent its own anchored header covers (§4.4.3). A per-batch anchor shows that a batch existed. Continuity of a stream longer than one batch needs the segments of every batch joined, and v0.11 had no rule for the join. This section is the rule. It is a check over a set of bundles, run by a verifier that is given the set; it adds nothing to the bundle.
+
+Input. One part per batch: a bundle that proves any record of that batch, and the verification context with the stream history for that batch's segment. The parts may be single-level or two-level, in any mix.
+
+The rules. All of them are checks; none is a convention.
+
+J1. Every part verifies on its own (VALID). A part that is INVALID makes the proof INVALID. A part that is neither VALID nor INVALID makes the proof MATERIAL_UNAVAILABLE.
+J2. Every part declares the same stream (stream_context.stream_id), and carries in its anchored header (through sub_commitment when two-level) a segment for that stream covering the part's seq_no.
+J3. Order the segments by first_seq. They must not overlap (INVALID: two anchored heads claim one position). They must leave no gap (MATERIAL_UNAVAILABLE: the batch that anchors the missing range is not supplied, and the range is named).
+J4. The join. The history record at each later segment's first_seq has, as its prev_tx_hash, the previous segment's anchored head_hash. If it does not, the stream forks across the batch boundary: INVALID. If the record is not in the supplied history, MATERIAL_UNAVAILABLE.
+J5. Histories supplied by different parts agree wherever they overlap. One seq_no with two different records is INVALID.
+
+What a VALID result says. The extent first_seq to last_seq of the joined segments is anchored in the stated number of batches, each record chain in it links to the next, and the final head is the last segment's head_hash. It does not say that the stream has no later records: the next anchored segment would show that. It does not say the stream is complete for the entity (that is the inventory, §4.4.2). It does not say that the numbers a client declared match the content of its records: see §10 item 10.
+
+The reference verifier exposes this as foray-verifier.mjs --stream-proof <file>, where the file is { "parts": [ { "bundle": ..., "context": ... } ] }. Conformance vectors (verifier/vectors/stream-proof): positive two-batches, three-batches-out-of-order, mixed-direct-and-two-level; negative gap-missing-middle-batch, overlap-two-heads-for-one-position, fork-join-not-previous-head, different-stream, part-invalid-alone, histories-disagree.
+
+4.5 The N1–N15 lineage, re-keyed
+
+v0.1's negative-vector suite maps forward as follows. "Suite home" names where the executable vector lives today: F-15 = foray-api/conformance/ (this document's suite), WP-1 = foray/verifier/vectors/ (carried, still runs offline against canned contexts).
+
+v0.1	Attack encoded	v0.2 code	Suite home
+N1	64-byte internal-node-as-leaf	A1	WP-1 (structural 32-byte law also enforced by construction in class A)
+N2	true_leaf_count tampered vs anchored header	A2	WP-1; F-15 ANCHOR negatives exercise the same binding via A5
+N3	Dictionary attack against a sibling digest	documented, not runtime (unchanged)	WP-1 (N3-dictionary-attack.md)
+N4	Proof for a padded duplicate	A3	WP-1
+N5	Revoked-in-window key	A7 → DISPUTED	WP-1
+N6	Duplicate (submitter, submitter_seq)	A7 → INVALID	WP-1
+N7	Withheld blob/salt, anchor genuine	A6 → MATERIAL_UNAVAILABLE	WP-1; F-15 states the salt-handling law in §5.4
+N8	Repository split-view pair	A8	WP-1
+N9	Overdue checkpoint	A8 → PROVISIONAL-STALE	WP-1
+N10	Backdated stream insert	A8 (GAP/FORK)	WP-1
+N11	Later-anchored _ref	A8 → INVALID-CHRONOLOGY	WP-1
+N12	Missing extension vs ext_version: 0	envelope: A-plane (WP-1); record: E10	WP-1 + F-15 VAL
+N13	Unknown nonzero ext_version	preserved, never rejected (unchanged)	WP-1
+N14	Single-RPC-source proof	A8 (verifier conformance failure)	WP-1
+N15	Serialization edge cases	A4 + B1–B4 (the 4.2 wire made both layers byte-normative)	F-15 (ABH + CS families)
+5. Verification algorithm, per class
+
+Short-circuit is permitted only into a failing outcome — never into VALID. Every check below is mandatory for its class.
+
+5.1 Class R — a 4.2 record
+
+R-1. Parse. The submission must parse as a JSON object. Non-object → E3, INVALID.
+
+R-2. Version routing. schema_version must be exactly "4.2" (const-pinned, OQ-3). "4.1"/"4.0" → class L. Anything else → UNSUPPORTED (E1 named).
+
+R-3. Structural walk — the schema-enforced half of the stage contract, restated as law. At every fact-bearing object (the transaction top level and each component element):
+
+Every substance key matches ^F[0-9]+$ and is in the ratified catalog F1–F29 at a scope the amendment §2 table permits; every other key is a member of the ruled envelope set (transaction: schema_version, timestamp, the four component arrays, attestations, component_hashes, merkle_root, blockchain_anchor, audit_data_anchor, privacy_metadata; component element: id alone). Any other key → E11 with the specific ruling named (§4.1).
+Required at transaction level: F1, F2 (non-empty, OQ-7), F3, F7, F8, F26, plus the envelope requireds (schema_version, timestamp, the component arrays present per the 4.1-parity carry, component_hashes, merkle_root, blockchain_anchor). Arrangement: id, F4, F5, F11. Accrual: id, F22. Anticipation: id, F22, F23. Action: id, F22, F23, F24.
+F3 single-form (OQ-8): cleartext, or salted digest matching ^sha256:[0-9a-f]{64}$; a malformed reserved-prefix value fails both arms → E3.
+Formula typing (D5): F18 ^hash_[0-9a-f]{32}$, F19 object, F20 number → E3 on violation.
+F25 at exactly two positions (D6/OQ-6), object-valued.
+F21 entries closed: ref, ref_type, amount, currency (+ ruled optionals per the schema); an extra entry key is residue outside F25 → E11.
+Every wire number inside the ±10¹⁵ magnitude shadow → E3.
+Deliberate non-checks, stated so silence is inspected: F5 party-entry interiors are open (protected/hashed party forms are catalog-cadence work — schema-stage finding §4.1); F28 carries no ruled range; F19 member values are unconstrained.
+
+R-4. Semantic checks — the delegated half, all eight:
+
+Corrected at v0.3 (CF-10), items 3 and 4. Superseded wording, preserved (v0.2 R-4 items 3-4): "3. F22/F23/F24 entries resolve to existing element ids (E7). 4. F21 ref resolves and ref_type matches the referent's actual component kind (E9)." Both stated unconditional resolution as a requirement; R2 (validation-scope decision sheet v0.4, PERMIT) removed that requirement for well-formed references.
+
+Component count ≥ 1 (E2).
+Anticipation F27 (string) and F28 (number) present, Action F9 (number) present — deliberately not schema-required so the culprit is named, superseded spellings called out (E4/E5).
+F22/F23/F24 entries: each must be a string (a non-string entry is malformed → E7). A well-formed string that does not resolve to a component present in the record is not an error — it is recorded as note N4, and the record remains VALID (R2, PERMIT).
+F21 ref: when it resolves locally, ref_type must match the referent's actual component kind (E9 on mismatch). When it does not resolve locally, note N4 fires instead of any error — R2 permits allocating against an external obligation, and ref_type is then the submitter's unverifiable claim about the referent.
+Allocation sum: for every Action with non-empty F21, Σ entry amount == F9 exactly, as decimal values — decimal-string or scaled-integer arithmetic mandatory, binary-float comparison forbidden, no tolerance (E8). Operands are the submission's raw literals when bytes are available, else the canonical spelling of the parsed values (exact within the 15-digit profile).
+Decimal profile: every numeric value — residue and envelope interiors included, they are hashed bytes too — at most 15 significant decimal digits (E12).
+Currency resolution: every monetary fact (transaction F7; Arrangement/Accrual F7; Anticipation F10; Action F9) resolves component-F8-else-transaction-F8; exhausted chain → E14. Resolution only — a verifier never materializes an inherited F8.
+No extension object anywhere in the record (E10). F2 == F1 → note N1, never an error.
+
+R-5. Byte conformance (when bytes are submitted as canonical): serialize the parsed record per §6.1; the result must be byte-identical to the submission → B4 (with B1/B2/B3 naming the specific cause). On transport submissions, number-literal spelling alone is checked against the raw bytes and reported as W3 warnings.
+
+R-6. Verdict — outcome plus every applicable finding, warning, and note. Hiding any is non-conformance (§7.3).
+
+5.2 Class L — a legacy record plus the frozen migration chain
+
+L-1. Route. "4.0" → the v4.0→v4.1 hop (base spec §7.2: singular *_ref wraps to plural arrays, missing ref arrays materialize as [], restamp) — then continue as "4.1".
+
+L-2. Own-shape validation first. The (possibly hopped) record validates against the 4.1 canonical shape (v4.1.5). Failure → INVALID with the 4.1-lineage findings, legacy label, conversion not attempted (amendment §5.2: legacy records validate against their own version's canonical shape first).
+
+L-3. Migration — migrateV41toV42, amendment §4 steps 1–10, restated: restamp to "4.2"; flatten every foray_core (OQ-4) — a key present both inside and beside a wrapper is MIG_COLLISION; re-key per the §2 table scope-aware; F2 := legacy transaction_id (missing/empty → MIG_F2_SOURCE); entity cleartext → F3, a legacy entity_hash value preserved into transaction F25 (never dropped, never re-derivable); Accrual period {start, end} → F13/F14, unknown period member → MIG_UNKNOWN_KEY; dependencies deleted at every scope, nothing relocated (D4, scope corrected at v0.7); Arrangement terms — object members land in the element's F25 verbatim, a non-object keeps the key terms; description → the element's F25 at every component scope (v0.5); compliance_flags → transaction F25 (D3.5); legal_documentation → F29; D5 types gated, never coerced (MIG_D5_TYPE); condition presence → MIG_CONDITION; any unmapped fact-level key → MIG_UNKNOWN_KEY. F25 assembly is name-preserving; a residue-key collision → MIG_F25_COLLISION. Deterministic and mechanical: no clock, no randomness, no network, no interpretation; two conformant implementations produce byte-identical §6.1 output. Failure is loud: named code, no partial output.
+
+L-4. Judge the output as class R (labels: legacy). The response names the source version and the applied chain.
+
+L-5. Terminus notice (OQ-13). Legacy acceptance is permanent — it never sunsets. After the conformance terminus (D9 site promotion; a configuration fact, not a computation), the response additionally carries the stated non-conformance notice. The teeth are conformance status and engagement terms, never service refusal — the evidence is innocent of the producer's lateness.
+
+5.3 Class H — a batch header
+
+Encode direction: field values → the one legal byte string per §6.3 → anchored_value = SHA-256(0x02 ‖ bytes). Decode direction: bytes → fields, rejecting (A4) every §6.3 illegality: non-{0x00,0x01} escape_flag, header_version 0x00, truncation against segment_count, trailing bytes, segment order violating ascending (stream_id, first_seq), duplicate (stream_id, first_seq) pair. Decode-then-encode must reproduce the input bytes exactly; any difference → A4.
+
+5.4 Class A — an anchored record against an on-chain payload
+
+Inputs: the record's exact bytes (the bytes hashed at anchoring — for pre-migration anchors these are 4.1-wire bytes; the migration never re-anchors), the 32-byte leaf_salt, the lane name, the header context (header_version, level, true_leaf_count, window_id, escape_flag, prev_header_hash), and the on-chain payload (obtained by any means — explorer, node, archive; the comparison is offline and the payload's own authenticity is the chain's guarantee, not this class's subject). §5.5 (new at v0.4) specifies the second, independent acquisition path — Source 2 — and the discipline that governs its failure modes.
+
+A-1. tx_hash = SHA-256(body bytes). Exactly 32 bytes of hash over exactly the submitted bytes — no canonicalization, no whitespace adjustment: the bytes anchored are the bytes hashed. A-2. leaf = SHA-256(0x00 ‖ tx_hash ‖ leaf_salt), both operands exactly 32 bytes (A1 on violation). A-3. Direct mode (true_leaf_count = 1): tree_root = the leaf itself. (Batched mode: recompute the root through the Merkle path per v4.1.3 §6 — bundle-class machinery, carried.) A-4. Assemble the header (lane_id = first 8 bytes of SHA-256(UTF-8 lane name)), serialize per §6.3, anchored_value = SHA-256(0x02 ‖ header bytes). A-5. Compare to the on-chain payload byte-exactly. Match → VALID. Mismatch → A5, INVALID. Missing salt, body bytes, or header context with the anchor itself confirmed on-chain → A6, MATERIAL_UNAVAILABLE, custodian named — never INVALID.
+
+Custody law this class implies (F-2 model, stated for implementers): verification requires holder-side material the chain does not carry — the body bytes, the salt, and window_id (drawn at signing time, request-granularity). A holder who retains none of these has an anchor and no proof; that is the holder's custody posture, not a protocol defect. The live population's custody sheets (docs/proofs-material/) are the worked demonstration, and the suite's ANCHOR vectors are built from them.
+
+5.5 Source 2 — independent chain-side payload acquisition (dual-source verification; new at v0.4)
+
+Class A compares a recomputed commitment against "the on-chain payload." A payload obtained from one source — an explorer page, a single node's API — is one party's report of the chain. Dual-source verification obtains the payload a second time, by an independent mechanism against independently chosen infrastructure, and requires the two to agree. This section specifies the ruled, Operator-adopted mechanism (built at foray-api/test/verify-anchor.mjs, run after every production broadcast; defect-corrected and boundary-proven 8/8 at Brief 38, 2026-08-24; specified here from that source, which appeared nowhere in this document through v0.3).
+
+The mechanism. Source 1 is the ordinary acquisition of §5.4 (any means). Source 2 is a composed wRPC walk against a public node fleet:
+
+Per-run node resolution. The node is resolved fresh from the public resolver fleet at each run — never pinned, so no single operator's answer is load-bearing across runs.
+The walk. getVirtualChainFromBlock(startHash) walks the virtual chain from a seed block to the accepting block; getBlock then yields the accepting block's transactions, and the anchoring transaction's payload is extracted from primitives — never from an indexed convenience API.
+Seed selection, backward-first. The seed MUST sit behind the accepting block. The walk seeds from a buffered default behind the current sink, and on failure runs an iterative-deepening backward search over the node's own parentsByLevel skip-list — every candidate tried furthest-back first, stepping down — under a bounded walk budget. (The defect this rule encodes, recorded so it is not rebuilt: seeding from a fresh getSink() after acceptance is structurally at or past the target, and a forward walk from it can never reach a block behind it — the CF-21 defect, found and fixed at Brief 38.)
+Terminal outcomes of the search, exhaustive: FOUND (payload extracted); RETENTION_BOUNDARY (every candidate seed exhausted against the node's genuine retention wall); budget exhausted. The boundary outcome is honest and named — never retried into a loop, never upgraded.
+
+The discipline (normative for any implementation describing its output as dual-source):
+
+Source 2 degrades to UNAVAILABLE, never to MISMATCH. A Source-2 failure — node unreachable, walk budget exhausted, retention boundary — means the second source is unavailable, and the verdict says so. MISMATCH is reserved for the one thing it must unambiguously mean: both sources answered, and they disagree. An implementation that reports acquisition failure as mismatch has converted an availability fault into a false integrity alarm.
+The retention wall is a structural limit, stated as one. Public-node retention bounds what Source 2 can dual-source-verify regardless of how the seed search is tuned (empirically ~34 h on the public fleet as measured 2026-08-24; the fleet's retention policy is outside FORAY's control). An anchor older than the resolved node's retention verifies single-source with Source 2 UNAVAILABLE (RETENTION_BOUNDARY) — a bounded, disclosed posture, not a defect. The documented remedy is the Gate-B (c) own-node option: an operator-controlled node configured with retention deep enough for the anchor's age removes the limit entirely (register v0.26, Brief 38 record).
+Source 2's availability is never a precondition of class A: the class-A comparison itself remains offline per §5.4. Dual-source is an assurance upgrade on the payload's provenance, and its outcome is displayed alongside the class-A verdict, never merged into it.
+
+Evidence instances (dated facts, independently re-checkable): the three production anchors of 2026-08-24 each produced a positive dual-source PASS — 269cd201… (direct, level 0; blue score 519797505 — the mechanism's first positive PASS, discharging CF-21), 5845c5ce… (level-2 aggregate; 519929523), 2bc4806a… (level-2 aggregate; 520071885). Register v0.24's arming table is the governing record.
+
+A known open item, recorded and not ruled here: CF-32 (register v0.26) proposes a formal third terminal outcome — distinct from PASS and FAIL — for verifications that cannot be completed (the practiced example: the 2026-07-14 anchor whose salt was never retained, recorded operationally as "no PASS/FAIL reportable"). Today that state is practice without specification; MATERIAL_UNAVAILABLE covers the class-A half, but a suite-level terminal vocabulary is unspecified. Carried as open and unowned; a future revision rules it or declines to.
+
+6. Byte-exact serialization verification
+6.1 Layer (a) — the 4.2 record (amendment §7.1)
+
+The canonical byte form is JCS (RFC 8785) with a spec-defined member order and a stricter number rule. Verification procedure — given bytes claimed canonical:
+
+Parse as JSON (UTF-8). Parse failure → B3.
+Number rule (OQ-2). Every numeric literal must be: exactly representable in ≤ 15 significant decimal digits (E12 otherwise), and spelled as the shortest decimal representation that round-trips its binary64, in plain decimal notation at every magnitude — no exponent form (stock number-to-string emits 1e-8; the canonical spelling is 0.00000001 — this is the likeliest real divergence between implementations, not edge-case padding), no trailing fractional zeros, no superfluous leading zeros, no -0, no explicit +. Exactly one byte spelling per value → B1 on violation.
+Member order (OQ-11). Within every fact-bearing object: F-coded members first, ascending numeric F-number (F7 before F10 — lexicographic sorting is a distinct, wrong order), then envelope members in the fixed enumeration — transaction: schema_version, timestamp, arrangements, accruals, anticipations, actions, attestations, component_hashes, merkle_root, blockchain_anchor, audit_data_anchor, privacy_metadata (absent optionals omitted; the order is of members present); component element: id last. Interiors — envelope objects' inner members, F25 residue, F5 party entries, F21 allocation entries — sort JCS-lexicographic (UTF-16 code-unit order). Arrays are never reordered — element order is content, not encoding. Violation → B2.
+Strings and whitespace. JCS string escaping (the ECMAScript JSON.stringify serialization RFC 8785 §3.2.2.2 adopts), UTF-8, no insignificant whitespace → B3.
+The one-spelling check. Re-serialize the parsed value under rules 2–4; the result must equal the input byte-for-byte → B4. This single comparison subsumes 2–4; a verifier reports the most specific finding it can identify.
+
+Idempotence is a theorem of these rules (canonicalize ∘ parse ∘ canonicalize = canonicalize) and a conformance vector (CS-5), not an extra rule.
+
+6.2 The allocation-sum comparison (amendment §7.1.5)
+
+Σ F21 entry amounts vs F9, compared as decimal values — parse each operand's decimal string into scaled integers (value = units × 10⁻ˢᶜᵃˡᵉ), rescale to the common maximum scale, compare integers. Binary-float comparison is forbidden; there is no tolerance. Zero-decimal (JPY) and three-decimal (BHD) currencies need no special casing — a binary-float-tolerance implementation fails the three-decimal vectors, which is the point of their inclusion.
+
+6.3 Layer (b) — the ABH byte layout (amendment §7.2)
+
+The one legal encoding of batch_header, packed, no padding, no terminator:
+
+#	Field	Encoding	Bytes
+1	header_version	uint8; 0x00 permanently illegal (first legal value is 1)	1
+2	level	uint8 (protocol restricts values to 0–3 post-decode; not a width constraint)	1
+3	tree_root	raw	32
+4	true_leaf_count	uint64 big-endian	8
+5	lane_id	raw (= first 8 bytes of SHA-256(UTF-8 lane name), per the ratified convention)	8
+6	window_id	uint64 big-endian	8
+7	segment_count	uint16 big-endian	2
+8	stream_segments[] × count	per segment: stream_id raw 16 ‖ first_seq u64 BE ‖ last_seq u64 BE ‖ head_hash raw 32	64 each
+9	escape_flag	0x00 false / 0x01 true; any other byte illegal, never coerced	1
+10	prev_header_hash	raw	32
+
+anchored_value = SHA-256(0x02 ‖ rows 1–10). A zero-segment header is 93 bytes before the domain byte. Big-endian for every multi-byte integer and segment_count as uint16 are ratifications of deployed, anchored reality — every mainnet anchor in the custody record was derived under this encoding and independently re-verified byte-identical on-chain (amendment §7.2).
+
+Segment order (OQ-10, ruled fresh): ascending (stream_id, first_seq); equal pairs structurally illegal. Comparison bases, so no implementation can read the sort ambiguously: stream_id compares byte-lexicographic (opaque bytes, first differing byte decides); first_seq compares on numeric value — coinciding with its fixed-width big-endian bytes. Two segments with the same stream_id and different first_seq are legal and order by first_seq — this supersedes the at-most-one-segment-per-stream rule of foray-abh-serialization-v0_2.md §4.1, which the amendment's ruling replaced when it ruled the tiebreak; the v0_2 document remains the ratified authority for everything the amendment did not re-rule. Sorted order means the header does not preserve segment arrival sequence — no loss; intra-stream ordering lives in the segments' own seq_no ranges.
+
+Decode rejections (A4), exhaustive at this layer: illegal escape_flag byte; header_version 0x00; declared segment_count with fewer than count × 64 bytes following (truncation); trailing bytes after prev_header_hash (the format has no trailer); segment order violation; duplicate (stream_id, first_seq) pair — checked independently of the sort check (two identical pairs are trivially "sorted").
+
+7. The claim a PASS makes
+7.1 What VALID attests, per class
+Class	A PASS attests	A PASS does NOT attest
+R	The record conforms structurally, semantically, and (when bytes were judged) byte-exactly to the 4.2 wire	That the record was anchored; that its content is true; that its declared amounts, dates, or parties correspond to reality
+L	The legacy record is valid against its own version's canonical shape and converts deterministically to the stated 4.2 record	Anything about the producer's conformance standing beyond the stated notice; any judgment of the record's content
+H	These bytes are the one legal encoding of this header and commit to the stated anchored_value	That the header was ever anchored
+A	Temporal + integrity proof: the exact submitted bytes existed no later than the chain block time of the anchoring transaction and have not been altered since — because SHA-256(body) ‖ salt ‖ lane ‖ header reproduce the on-chain payload byte-for-byte	Everything in §7.2
+7.2 The trust-model boundary (binding, per the Attestation and Trust Model)
+
+FORAY proves records existed unaltered from a point in time; it proves claims were made, not that claims are true. A PASS never attests: truth of the recorded assertions, physical reality, attestor competence, or data accuracy at source. FORAY makes the originating system's declarations tamper-evident; it does not make them true. Verification output that presents a PASS as proof of any of these is non-conformant regardless of its cryptography.
+
+The F-18 rider (permanent claim-discipline law, carried verbatim):
+
+no artifact may imply that salted formula IDs prove execution correctness — they prove definition retention. The hash proves which formula was declared and that it is unaltered since; it does not prove the formula ran, or ran correctly. Binds all future artifacts; the v1.8 site wording check already queued in the review register enforces it retroactively.
+
+A verifier's display of F18 findings, and any prose a conformant verifier emits about formula facts (F18/F19/F20), is bound by this rider.
+
+7.3 Mandatory display (hiding any is non-conformance)
+
+Every verification output, machine or human, MUST show: the outcome with every finding's code and named culprit; the class evaluated; all labels (legacy with source version and applied chain; the non-conformance notice when configured); for class A, the anchoring transaction id and the only time actually proven (the chain's block time — in-record timestamps are submitter assertions, v4.1.3 §7); for MATERIAL_UNAVAILABLE, the responsible custodian; for byte-level judgments, whether the submission was judged as transport or as canonical bytes. A verifier that displays ✓ without stating what the ✓ attests (§7.1) is non-conformant regardless of its cryptography.
+
+The anchor time a verifier reports is indicative. The time in a verification output comes from the verifier's chain source, which may be a block explorer, a node, or, in the reference tests, the broadcaster's own log time. The claim of §7.1 is made against the block time of the anchoring transaction, and that is public: anyone can date an anchor by looking up the transaction, with a browser, without the verifier and without the repository. Where the two differ, the block time governs, and a verifier SHOULD say which source its time came from.
+
+8. The offline conformance suite
+
+The suite lives at foray-api/conformance/ — vectors, manifest, runner, reference adapter, and broken-verifier variants. It runs offline: one command, no network, no DUNIN7 service. Its on-chain expectations (ANCHOR family) are recorded values from the live custody population, checkable against the public chain independently but not fetched at run time.
+
+8.1 Vector families (corrected at v0.4 to the suite as it exists: seven families, 91 vectors)
+
+v0.5 pin note (2026-11-04): the counts in this heading and the table below are as of v0.4. The foray-api conformance suite at the v0.4 revision runs 121 vectors in nine families at wire 4.3; this section's table has not yet been updated to that suite. A conformance claim (§8.5) names the suite version it was run against.
+
+(v0.3 listed five families totaling 66 vectors — a count stale since Brief 07 delivered ANCHOR-BATCH and Brief 17 delivered ANCHOR-ATTRIB. Corrected against conformance/manifest.json, counted directly.)
+
+Family	Vectors	Contents
+CS	19	Canonical serialization: decimal accept/reject sets with the 15-digit boundary and tiny-magnitude plain-notation catchers; member-order goldens (numeric-vs-lexicographic F-order, envelope tail, id-last, F25 lexicographic interior, optional-envelope omission); string encoding (JCS escaping, non-ASCII, the sha256: F3 form); the golden record → bytes → SHA-256; idempotence; ordering negatives; exact-decimal allocation sums (JPY, BHD, the float trap)
+ABH	13	Golden direct-mode header; multi-segment goldens including the same-stream-two-segments tiebreak; decode negatives: bad escape_flag, header_version 0, truncation, trailer, order violation, duplicate pair, wrong-endian probe
+MIG	10	The byte-golden migration set — including the v0.5 (description scope), v0.6 (currency scope), and v0.7 (dependencies scope) correction vectors — plus the named-error failure set (D5 types, condition, unknown keys) and the 4.0 two-hop chain
+VAL	21	Structural/semantic positives and negatives with named culprits; the register-leak probe; legacy acceptance with byte-equal conversion; the post-terminus notice case
+ANCHOR	4	The real anchored population: record-a/b v2 bodies + salts + lane + header context → recomputed commitments → the actual on-chain payloads (provenance live-anchored-evidence); designed negatives (wrong salt, tampered body)
+ANCHOR-BATCH (added Brief 07; listed at v0.4)	8	Batch-tree law (§6 of the amendment): duplicate-last-leaf padding, 0x01 internal-node domain separation, inclusion-proof generation and independent re-verification, the A3 padding-slot refusal at generation (throw) and at verification (false, never throw), count binding
+ANCHOR-ATTRIB (added Briefs 17/39; listed at v0.4)	16	Two-level composition (amendment §5.5): header-hash-as-leaf binding, the two-proof verification chain, per-level counts and count-crossing rejection, padding rejection at both levels, COUNTED-SUB-COMMITMENT bare-sub-root refusal, level commitment and substitution, the single-client degenerate case (AA-11), and the §5.5.9 participating-lane no-match rule (AA-16)
+8.2 Manifest
+
+conformance/manifest.json lists every vector: id, family/class, runner mode, file(s), expected outcome, and provenance — designed | golden-from-migration | live-anchored-evidence — with source citations for the live-evidence entries (custody sheet, Kaspa transaction id).
+
+8.3 Runner and candidate interface
+
+node conformance/run-conformance.mjs executes the full suite against the reference implementation; --verifier <module.mjs> executes any candidate implementing the documented interface (conformance/README.md): canonicalize, validateDual, migrateChain, abhEncode, abhDecode, abhAnchoredValue, directCommitment, and — for the ANCHOR-BATCH family (listed at v0.4; part of the interface since Brief 07) — batchTreeRoot, generateInclusionProof, verifyInclusionProof, ten methods in all. The runner reads vectors, invokes the candidate, and emits a per-vector PASS/FAIL report with a non-zero exit on any failure. A candidate needs no DUNIN7 code: the interface is semantic, the vectors are data, and this specification defines every behavior tested. A finding worth restating from the ANCHOR-ATTRIB build (amendment §5.5.8): the two-level attribution family required no new candidate method — every composition vector exercises the ten methods above. Two-level verification is the one-level machinery run twice.
+
+8.4 Test-the-tests
+
+At least one deliberately broken verifier variant MUST fail the suite before the suite is trusted. The shipped mutation set (conformance/broken/, fourteen variants — corrected at v0.4 from v0.3's eight, counted on disk) demonstrates, per mutation, which vectors catch it: a stock number-formatter, a lexicographic member sort, a binary-float allocation sum, a little-endian ABH encoder, a decoder without the duplicate-pair check, an F8-materializing migration, a domain-separation-free leaf, a pre-v0.5 Arrangement-only description scope, a zero-padding tree builder, a proof generator without the A3 padding-slot check, a parent-count-crossing acceptor, a Tier-2-padding acceptor, a bare-sub-root acceptor (the COUNTED-SUB-COMMITMENT violation), and a level-uncommitted encoder. A suite change that stops catching any shipped mutation is a regression.
+
+8.5 Conformance claim rule (carried from v0.1; version pin added at v0.5)
+
+Only implementations passing the complete suite — positives and negatives, all families — at a named suite version (repository commit and vector count) may describe output as "FORAY verified." The claim states that version. Partial implementations must use different words. For the bundle class, the WP-1 N-vector suite additionally applies (§4.5).
+
+9. Carried v0.1 open items — dispositions at v0.2
+Canonical ABH byte layout (v0.1 item 1) — CLOSED: ratified at amendment §7.2, restated as procedure in §6.3, tested by the ABH family.
+Registry-stream snapshot semantics for offline verifiers (v0.1 item 2) — carried, still open. Bundle-class machinery; not needed by classes R/L/A/H. Remains a defect to report, not silently resolve, wherever the bundle class is deployed offline from cached registry state.
+Legacy-class vector set from real pre-fix envelopes (v0.1 item 3) — superseded in spirit by the ANCHOR family: the live-evidence vectors are now real anchored population, not demo envelopes.
+§-reference verification (v0.1 item 4) — this document cites the ACCEPTED amendment v0.7 by its own section numbers, verified against the in-force text at authoring time.
+10. Findings at v0.2 — reported, not resolved
+
+The incident-probe and 2026-07-14 anchors are deliberately outside the ANCHOR family. The auth-probe anchor (0f86f45b…) has full custody material except window_id (recorded for the demonstration records only); f23d499a… is NOT RECOVERABLE (terminal); d6d704ed… is body-only. The suite's live-evidence family therefore holds exactly the two fully-custodied demonstration anchors. Their sheets record window_id values recovered by brute force; the suite treats them as custody inputs, which is the F-2 model's own position.
+
+window_id semantics. v4.1.3 §4 says "monotonic per lane"; the deployed direct-mode path draws window_id from request time. This specification treats it as opaque custody material for class A. Whether a verifier should validate monotonicity is bundle-class stream machinery, unruled for the direct lane — carried as an open observation, not enforced.
+
+F5 interiors are structurally open (schema-stage finding §4.1, carried): no byte-level or structural check exists inside F5 party entries beyond JCS-lexicographic interior order. Protected-party forms await catalog cadence.
+
+attestations elements. The envelope enumeration admits an optional attestations array; no 4.2 structural definition of its elements exists (the trust-model's exhibit is 4.1-era foray_core shape). The suite carries no attestations vector; a 4.2 record carrying one is judged by the schema's actual constraint for that member. Catalog/Stele-cadence work per the ruled sequencing; reported here so the silence is inspected.
+
+Bundle-class vectors remain in WP-1 form (4.1-era bundle format, canned contexts). Re-issuing them against 4.2-era bundles is future work sequenced with the machine-reader/GEO release; the crosswalk (§4.5) is the bridge until then.
+
+Stream history on the bundle class (register W-01, W-02; fixed in the reference code by A9). v0.4's continuity walk read only the history it was given: it did not read header_echo.stream_segments or stream_context.prev_tx_hash, and treated an empty history as clean. A9 closes this. Open: the producer writes no stream segments or numbered streams (register W-03), so no production anchor carries an extent for the extent check to read, and until it does only constructed (synthetic) vectors can carry an anchored extent. Closed at v0.6 (register W-04): the anchored 16-byte stream id is derived from the stream name, §4.4.1; conformance vectors with an anchored extent ship in verifier/vectors: registered-stream-extent, extent-history-short, extent-head-mismatch and seq-outside-anchored-segment. A skipped sequence number inside the supplied history remains GAP (INVALID), as v4.1.3 §7.4 defines it; whether it should instead be A9 is a separate ruling.
+
+Stream inventory (register W-03; finding A10, §4.4.2). The reviewer proposed on 4 November 2026 that an entity publish an anchored list of its streams, so that "is this stream continuous" becomes "is this inventory complete for this entity". Adopted at v0.8 in a form that holds nothing at DUNIN7: client-made, anchored as an ordinary record, optional context. Conformance vectors: inventory-lists-stream, inventory-omits-stream, inventory-document-altered and inventory-not-anchored. Not covered, and stated in §4.4.2: a signature (no client key model is ruled), completeness of the entity's own list, an audit of listed streams across anchored headers, and time ordering between inventory and bundle.
+
+Producer scope for streams, stated exactly (register W-05; added at v0.10). The reference producer (foray-api worker v0.37) writes stream_segments in a Tier-1 batch cut when the record names a stream. Today no external client can use that: every external client lane is registered with a client:lane:<lane> binding, which means the lane feeds the Tier-2 aggregate, and the aggregate re-serializes each client header without segments. The producer therefore refuses a stream record on such a lane (P1: HTTP 400, error: "Rejected", message beginning "stream records are not supported on lanes that feed the Tier-2 aggregate"). The refusal is a producer response, not a verifier finding. The live /api/anchor path takes one record per batch and carries no stream. Updated at v0.11. Worker v0.38 adds a lane registered with participates: false, which signs and anchors its own batches and does not feed the aggregate, so its stream segments reach the anchored header (item 9). The Operator enables this per client (standaloneLanes), because each window of such a lane is its own chain write. P1 is unchanged and is tested by a pair of requests identical except for the stream fields: one is accepted, the other receives the exact refusal body. Updated at v0.12. Worker v0.39 retires P1: the Tier-2 aggregate now hashes each client header with its segments, so a stream record on a lane that feeds the aggregate is accepted, and the segments are carried in the client header the aggregate commits. The verifier reads such a bundle by §4.4.4. The paired test now asserts the refusal text is gone and a stream record is accepted on a lane that feeds the aggregate (test files w05-tier2-segments-v0_1.test.mjs and w03-worker-wiring.test.mjs). (Updated at v0.13: a live Tier-2 aggregate carrying a stream segment is now on chain; see item 12. What remains true is that the vectors and tests above are built from the producer's own code.)
+
+First anchor of a non-zero segment range through a client lane (register W-05; added at v0.11). On 2026-11-10 a client lane registered with participates: false anchored one batch of three stream records on Kaspa mainnet. Stream name live-anchor-test-v1, stream_id a0e41660508ca3f0cc03b21fd4510dba (§4.4.1), segment first_seq 0, last_seq 2, head_hash 22d4608c1bd578120db39aae8e610222bad4596026fcfc344e13597a3fcd3101. Anchored value 3b8f2d15a1bf6426a57704e5307075511ef220c32d18480d7db3fad94a67ea2e; Kaspa transaction 6ca065b965716a58097d0671a2308874b3aeb15a551e8fe7dd76c23e4214e684, whose payload is that value and nothing else. Recomputed from the custody material without the verifier: each record's tx_hash is the SHA-256 of its body, the three inclusion paths reach the header's tree root, SHA-256(0x02 ‖ serialized header) equals the anchored value, and the serialized header carries one 64-byte segment. The reference verifier returns VALID for each of the three records with the history supplied, and INVALID (finding A8, check 10) if the history carries the chain transaction id in place of the record hash (§4.4.3). What this shows: a real producer, through a lane a client can register (Operator-enabled), wrote a segment into an anchored header, and the verifier reads that segment back. What it does not show: (a) that any stream is continuous: a per-batch anchor shows that a batch existed, and an extent covering several batches would be needed for continuity; this is one batch. (Updated at v0.12: item 11 anchors a second batch of the same stream and joins the two.) (b) That the production anchor path carries streams: POST /api/anchor still takes one record per batch and carries none. (c) That a lane feeding the Tier-2 aggregate can carry a stream: it cannot (P1). (d) That the anchor time in the verifier's chain source is a block time: the test used the broadcaster's log time. (Updated at v0.14: the block time of this transaction, read from the public chain, is 12:20:15 UTC on 10 November 2026 (1794313215128 ms). That is the date of this anchor; see §7.3.) The records are test data.
+
+Where the producer's stream numbers come from, and what the verifier does not check (register W-05; added at v0.12). The producer takes seq_no and prev_tx_hash from the request, out of band. It does not read them out of the record body, and the verifier does not either: the body is client-defined, and no field of it is declared to carry the stream position. So the anchored extent proves that a producer, given those numbers by the client, committed records in that order with those hashes. It does not prove that the numbers match anything inside the records. A client who wants that binding must put the position in its record body under its own schema and check it itself. This is a limit of what is anchored, not a defect to be fixed in the producer. Separately, amendment v0.25 §5.5.4, item 2 and its "Consequence for conformance" sentence say serializeBatchHeaderNoSegments is correct and that the full segments serializer "stays unbuilt". That sentence is out of date: the segments serializer exists and Tier-2 uses it to hash a client header that carries segments (§4.4.4). The ruling in item 2 itself (segments are not the mechanism for client attribution or cumulative counters) is not affected. (Superseded wording, preserved at v0.14: "The amendment needs its own revision to say so; this specification does not edit it.") Corrected at v0.14: Batch Anchoring Amendment v0.26 (ACCEPTED 2026-11-12) makes that revision. It replaces the sentence in §5.5.4 with the true one, keeps the old wording as superseded, and leaves the ruling in item 2 unchanged. It is served at /spec/FORAY_Protocol_v4_1_3_Batch_Anchoring_Amendment-v0_26.md. This specification still does not edit the amendment.
+
+Second live batch: a real two-batch extent (register W-05; added at v0.12). On 2026-11-10 the lane of item 9 anchored a second batch of the same stream live-anchor-test-v1 on Kaspa mainnet: records seq_no 3, 4 and 5, window 2. Segment first_seq 3, last_seq 5, head_hash c6d1113371424e2f59011c6aa4235629fc44e214ce1a761de01aaeeddfc3e145. Anchored value 32a656672d6b4aed6130793e25bf2689ffd2db061ff98645666c1b27fac4424f; Kaspa transaction 17f8ce56028053ec84644a39e4bd98917fd0ac7fde8d005878281c809f3738cb, accepted, whose payload is that value and nothing else. Recomputed from the custody material without the verifier: each record's tx_hash is the SHA-256 of its body, the three inclusion paths reach the header's tree root, SHA-256(0x02 ‖ serialized header) equals the on-chain payload, and the header's prev_header_hash equals the header hash of the batch in item 9, which is the lane's own header chain. The record at seq_no 3 has prev_tx_hash 22d4608c…3101, which is the anchored head_hash of item 9's segment. The reference verifier, given the two batches as a stream proof (§4.4.5), returns VALID for the extent seq_no 0 to 5 in two batches, head c6d11133…e145. What this shows: the join rule on real anchors, not only on constructed vectors. What it does not show: (a) that a lane feeding the Tier-2 aggregate carries a segment on chain (item 8) (Updated at v0.13: item 12 shows it); (b) that the stream has no record after seq_no 5; (c) that the anchor time in the verifier's chain source is a block time: the test used the broadcaster's log time, as in item 9. (Updated at v0.13: that is a limit of the verifier's reported time, not of the claim. The block time is public and anyone can read it; see §7.3.) (Updated at v0.14: the block time of this transaction is 15:17:42 UTC on 10 November 2026 (1794323862986 ms).) The transaction spends the output of item 9's transaction, so items 9 and 11 are joined at the transaction level as well as in the header. The records are test data.
+
+A Tier-2 aggregate that carries a stream segment, on chain (register W-05; added at v0.13). On 2026-11-12 a lane registered to feed the Tier-2 aggregate (participates left at its default, true) accepted three records of the stream live-anchor-test-v1, seq_no 6, 7 and 8, with prev_tx_hash of the first being the head of item 11's segment. The lane anchored nothing itself. Its level-0 header, carrying the segment first_seq 6, last_seq 8, head_hash d053ca3351573dd69e005369ee773bad39633f7e04ddbc1d725a77ecbb9c14c4, became one leaf of a level-2 aggregate, window 4 of the aggregate lane. Anchored value 9ca34d90aee5a0237125d9906f9e3b12e5e0733e86264f4a95f69caa1724cfb3; Kaspa transaction 6944db124ca819ec355713a1556640ae80843316394d56c1b72f495e11c03c12, accepted, whose payload is that value and nothing else. Recomputed from the custody material without the verifier: each record's tx_hash is the SHA-256 of its body; the three inclusion paths reach the client header's tree root; the client header serializes to 157 bytes (93 + one 64-byte segment) and its SHA-256 is 4e9100e1174dd4fcc27941d79b59eb6d3da4eddd6e1773a6fdda582f37890be4; the aggregate leaf, SHA-256(0x00 ‖ that hash ‖ the parent salt), is the aggregate's tree root. The reference verifier reads the bundle by §4.4.4 and returns VALID. Given the three batches (items 9, 11 and this one) as one stream proof (§4.4.5), it returns VALID for the extent seq_no 0 to 8 in three batches, head d053ca33…14c4: two batches anchored through a standalone lane and one through the aggregate. Two controls: a wrong parent salt returns INVALID at check 6, and the same proof without the second batch returns MATERIAL_UNAVAILABLE naming seq_no 3 to 5. The three-batch proof is now a conformance vector, verifier/vectors/stream-proof/live-three-batch.json. What this shows: the path that was only reachable and tested on 9 November is exercised on mainnet, and the segment survives the aggregate. What it does not show: (a) that a multi-leaf aggregate carrying a segment has been anchored: this aggregate had one leaf, so the inclusion path from the client header to the aggregate root is empty on chain; a path with siblings is covered by the vector set (§4.4.4); (b) that the stream has no record after seq_no 8; (c) the limit of item 10, unchanged: the positions are supplied by the client. The anchor time in the vector is the broadcaster's log time, not the block time (§7.3). (Updated at v0.14: the block time of this transaction is 16:28:25 UTC on 12 November 2026 (1794500905637 ms).) (d) Transaction-level lineage. Unlike item 11's transaction, this one does not spend item 11's output: its single input is the output of transaction a4edda51ff38165b9f8754c2a52274f0898575245b7357c9fb878c20f62a6d63. All three transactions pay the same address, which is consistent with one operator and is not lineage. The join of this batch to the first two is therefore carried by the proof bundle: the client header inside the aggregate leaf (§4.4.4), which is not in the on-chain payload. What a holder with a browser can check alone is each anchor's payload and block time. The extent seq_no 0 to 8 is checked with the proof bundle. (Raised by the independent reviewer; confirmed against the public chain on 2026-11-12.) The records are test data.
+
+Acknowledgement
+
+Olusanya Timothy, independent reviewer. Named for two things and no others: the class A verification of Record A from published material alone, and the stream-walk findings (register W-01 to W-04). He is not an auditor, this is not a security audit, it is not an endorsement of FORAY, and it implies no affiliation with DUNIN7. linkedin.com/in/olusanya-timothy
+
+Finding W-01c was made by the author, Marvin Percival, during his own reproduction.
+
+Contact
+Author: Marvin Percival (specification drafted by Claude Code, FORAY project)
+Email: marvinp@dunin7.com
+GitHub: github.com/DUNIN7/foray
+
+← Specification · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

@@ -1,0 +1,110 @@
+SOURCE: https://foray.dunin7.com/docs/custody-receiver-example.mjs
+CAPTURED: 2026-12-05
+TITLE: 
+DESCRIPTION: 
+
+// FORAY custody receiver — REFERENCE IMPLEMENTATION.
+//
+// Adapted from the receiver used in FORAY's own production verification
+// runs (real mainnet anchors, real deliveries, real acknowledgments).
+// ADAPT BEFORE PRODUCTION USE — NO WARRANTY OF FITNESS. At minimum,
+// change: PORT, OUT (your durable storage root), BEARER handling (a
+// secret manager, not a file path argument), and add the redundancy
+// your stakes require (this example writes to one directory on one
+// disk; the Evidence Custody Model's retention doctrine asks for more).
+//
+// The contract this file implements (Custody Receiver Implementation
+// Guide v1.0; Evidence Custody Model §8.3):
+//
+//   DURABLY WRITE FIRST, ACKNOWLEDGE SECOND.
+//
+// The 2xx acknowledgment — { received: true, headerHashHex } — is what
+// authorizes FORAY to delete its copy of your proof material. A receiver
+// that acks before its write is durable can satisfy the contract and
+// destroy the material in the same call. So: write + fsync the file +
+// fsync the directory, THEN respond.
+//
+// Usage:  node custody-receiver-example.mjs <path-to-bearer-token-file>
+
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const PORT = 8799;                     // ADAPT: your port (serve behind TLS!)
+const OUT = './foray-custody';         // ADAPT: your durable storage root
+const BEARER = fs.readFileSync(process.argv[2], 'utf8').trim(); // ADAPT: secret manager
+
+fs.mkdirSync(OUT, { recursive: true });
+
+let n = 0;
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+
+function durableWrite(file, text) {
+  // write -> fsync the FILE -> fsync the DIRECTORY. The directory fsync
+  // is the step naive implementations skip: the file's NAME lives in the
+  // directory entry, and until that entry is durable, a crash can leave
+  // bytes no filename reaches.
+  const fd = fs.openSync(file, 'w');
+  fs.writeSync(fd, text);
+  fs.fsyncSync(fd);
+  fs.closeSync(fd);
+  const dfd = fs.openSync(path.dirname(file), 'r');
+  fs.fsyncSync(dfd);
+  fs.closeSync(dfd);
+}
+
+http.createServer((req, res) => {
+  const chunks = [];
+  req.on('data', (c) => chunks.push(c));
+  req.on('end', () => {
+    const body = Buffer.concat(chunks).toString('utf8');
+    const auth = req.headers.authorization || '';
+
+    const send = (code, obj) => {
+      res.writeHead(code, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(obj));
+      log(`${req.method} ${req.url} -> ${code}${obj.headerHashHex ? ` (echoed ${obj.headerHashHex.slice(0, 16)}…)` : ''}`);
+    };
+
+    // Refusals are honest non-2xx. Never answer 200 to anything you did
+    // not durably store.
+    if (req.method !== 'POST') return send(405, { error: 'method not allowed' });
+    if (auth !== `Bearer ${BEARER}`) return send(401, { error: 'unauthorized' });
+
+    let payload;
+    try { payload = JSON.parse(body); }
+    catch (e) { return send(400, { error: `body must be JSON: ${e.message}` }); }
+
+    // The value to echo. FORAY sends it twice: in the X-Foray-Header-Hash
+    // request header and as the payload's own headerHashHex. Read the
+    // header, cross-check the payload; a mismatch means this delivery is
+    // not what it claims to be — refuse, never guess.
+    const fromHeader = req.headers['x-foray-header-hash'];
+    const fromBody = payload.headerHashHex;
+    const hh = typeof fromHeader === 'string' && /^[0-9a-f]{64}$/.test(fromHeader) ? fromHeader : fromBody;
+    if (typeof hh !== 'string' || !/^[0-9a-f]{64}$/.test(hh)) {
+      // Cannot name the value -- so cannot honestly acknowledge it.
+      return send(400, { error: 'delivery carries no header hash; refusing to acknowledge what it cannot name' });
+    }
+    if (typeof fromHeader === 'string' && typeof fromBody === 'string' && fromHeader !== fromBody) {
+      return send(400, { error: 'X-Foray-Header-Hash does not match the payload headerHashHex; refusing' });
+    }
+
+    const kind = payload.kind === 'tier2-opening' ? 'opening' : 'batch';
+    const file = path.join(OUT, `${String(++n).padStart(4, '0')}-${kind}-${hh.slice(0, 16)}.json`);
+
+    // ---- DURABLE FIRST ----
+    try {
+      durableWrite(file, JSON.stringify(payload, null, 2) + '\n');
+    } catch (e) {
+      // A failed write is a refusal, never an ack: FORAY retains and
+      // retries; nothing is lost by saying no.
+      return send(500, { error: `durable write failed: ${e.message}` });
+    }
+    log(`  durably wrote ${path.basename(file)} (${Buffer.byteLength(body)} B) BEFORE acking`);
+
+    // ---- ACK SECOND, echoing the value ----
+    send(200, { received: true, headerHashHex: hh });
+  });
+}).listen(PORT, '127.0.0.1', () => log(`receiver listening on 127.0.0.1:${PORT}, writing to ${OUT}`));
+

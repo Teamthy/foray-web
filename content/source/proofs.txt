@@ -1,0 +1,174 @@
+SOURCE: https://foray.dunin7.com/proofs
+CAPTURED: 2026-12-05
+TITLE: Proof Material — FORAY
+DESCRIPTION: FORAY's own anchored records — including a live batched aggregate opened record by record — published with everything needed to check them, so any reader can verify independently.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Proof Material
+
+Check it yourself: real records, anchored on a public chain — including one public entry covering many records at once — with everything you need to verify them published on this page.
+
+CHECK IT YOURSELF
+
+What this page shows
+
+Two of our own records sit anchored on the Kaspa public blockchain: a routine vendor payment, and an AI agent acting under a granted authority. Everything needed to check them is on this page — the record files, the anchoring entries, and even the proof material a record’s owner would normally keep private. We publish them whole, on purpose.
+
+WHY WE PUBLISH THEM
+
+Checkable, not taken on faith
+
+So you can check the claims rather than take them on faith. Anyone — you, your auditor, a stranger — can confirm two things. These exact records existed when we say they did. And nobody has altered them since. No trust in us required; no permission needed.
+
+Want to see for yourself? If you or your technical staff want to verify one, the step-by-step recipe is in the technical edition of this page (technical — for specialists). It takes two commands and a few minutes.
+
+DEMONSTRATION EXHIBIT — FINANCE
+
+The vendor payment, fact by fact
+
+Each entry below is one fact from the record. Tap or click it to see the detail — the value, and the column it came from in the source accounting system.
+
+F1foray_record_id
+F2foray_source_ref
+F3foray_record_owner
+F4foray_component_type
+F5foray_parties
+F6foray_counterparty
+F7foray_amount
+F8foray_currency
+F9foray_settled_amount
+F10foray_expected_amount
+F11foray_effective_date
+F12foray_occurrence_date
+F13foray_period_start
+F14foray_period_end
+F15foray_status
+F16foray_payment_method
+F17foray_computation_method
+F18foray_formula_id
+F19foray_formula_inputs
+F20foray_formula_output
+F21foray_allocations
+F22foray_arrangement_refs
+F23foray_accrual_refs
+F24foray_anticipation_refs
+F26foray_transaction_type
+F27foray_expected_date
+F28foray_probability_factor
+
+DEMONSTRATION EXHIBIT — GOVERNANCE
+
+The agent’s action, fact by fact
+
+The governance record reads the same way: a granted authority, a policy check, an expected action, and the action itself — fact by fact below.
+
+F1foray_record_id
+F2foray_source_ref
+F3foray_record_owner
+F4foray_component_type
+F5foray_parties
+F6foray_counterparty
+F7foray_amount
+F8foray_currency
+F9foray_settled_amount
+F10foray_expected_amount
+F11foray_effective_date
+F12foray_occurrence_date
+F13foray_period_start
+F14foray_period_end
+F15foray_status
+F17foray_computation_method
+F18foray_formula_id
+F19foray_formula_inputs
+F20foray_formula_output
+F22foray_arrangement_refs
+F23foray_accrual_refs
+F24foray_anticipation_refs
+F26foray_transaction_type
+F27foray_expected_date
+F28foray_probability_factor
+F29foray_artifact_refs
+
+THE BATCHED ERA — LIVE SINCE 2026-08-24
+
+Three production anchors, and an aggregate opened record by record
+
+Records A and B above are direct-mode anchors: one record, one public entry. On 2026-08-24, FORAY's production service armed batched anchoring permanently, and the anchors below are its first products — each verified against the chain by two independent acquisition paths, and each spending the previous anchor's output, so the sequence itself is on the ledger:
+
+Direct anchor — one record.
+269cd2016ee9c8041af009f2e13ecdf49e8823d964824801c0f50f96409c406c
+
+Aggregate anchor, window 1 — one public entry covering three clients' batch windows at once, each client's own record count sealed inside its own header before it left that client's lane.
+5845c5ce2692d50a98c0184789da9978769d8e37f38adf7d333a1ed17ac3d063
+
+Aggregate anchor, window 2 — the next window; its header chains to window 1's, which is how a cumulative count is derived rather than asserted.
+2bc4806abfed9690ecbca708baef2daf272db39480724c3f538bcc85dde906ee
+
+The exhibit: opening the aggregate for one client. Everything below is published proof material for client leaf 0 of window 1 (a custody-transparency exhibit — a real client keeps these values private). With it, anyone can reproduce the on-chain payload:
+
+client header hash  69a0ce3c39ce827ec2627748f0d4682f40abf18cefaec52e8080bfdd37a920f3
+parent salt        1a4f68f0396a8b71aed960f12c2f852b34e3518de2611b3e34074f8519fe515d
+leaf = SHA-256(0x00 ‖ header hash ‖ salt) = 2d4271afd7b3b5b06fe3a7fd4a17dbecd9b36bb449d701c1a2bbdc2445bfb11c
+proof path (right, right): 1c5ed37a3a87882a…, 9c05e7799f35fb2a… → tree root d73636bcdede5b1f…
+aggregate header (level 2, count 3, window 1) → SHA-256(0x02 ‖ header) = 0ced009dc7e6fa508591183cda3ab89aeee8043acb881c52a0d5c883538d53fe
+on-chain payload of 5845c5ce… = 0ced009d… — byte-identical. PASS.
+
+A claimed position at or past the anchored count of 3 must be refused — padding slots are not members, and the refusal is part of the verification rules. The client's own header carries its record count (4), sealed before aggregation: attributable volume rests on arithmetic the client controls, not on anyone's say-so. The step-by-step procedure, with this exact example worked through, is the Auditor Verification Walk; the complete rules are the Verifier Specification §5–§6.
+
+What this page promises to keep reproducible now includes this exhibit: the values above are frozen, committed evidence, and the chain entries they resolve to are permanent.
+
+A THIRD EXHIBIT — 2026-08-26
+
+A permission, a change to it, and what the agent did next
+
+The two records above each stand alone. This one is a story in three parts, and the parts are in order on the public chain because each entry was paid for out of the one before it.
+
+A person gives an AI agent permission to pay vendors from an approved list. Three minutes later the list is changed and one vendor is taken off it. Three minutes after that, the agent pays the vendor that was taken off.
+
+When the agent acted, it wrote down which version of the list it was working from. That note is part of its record. It points at the old list, not the new one. Anyone can check that for themselves — the files are published below and the check is a matter of arithmetic, not opinion.
+
+What the evidence does not say is whether the payment should have gone through. Maybe the agent was never told the list had changed. Maybe it was, and ignored it. Maybe the change had not taken effect yet. The record shows exactly what happened and what the agent relied on; deciding what that means is a job for the people in charge, not for the chain.
+
+The permission is granted.
+264f737e59f6ea3dea2d7e2ee6e338d952dbc9349df37ef33ec977ec8db6fa8a
+
+The approved list is changed — one vendor removed.
+f25e036e3f2ad4d9d6ef2539d21a81cb94e3b9c9f163f8563023093db59e9799
+
+The agent pays the removed vendor — noting, in its own record, the older list it worked from.
+e15d831f96da48bbd5346a3692602a5e13bdfcd40c978d53a3305bf966445a27
+
+And the whole exhibit is sealed. All three records, the two versions of the vendor list, the payment policy, and the working papers behind each anchor are bundled into one file. That file’s hash was then anchored in a fourth entry of its own — so the bundle you download today can be shown to be the same bundle we sealed on 2026-08-26, unchanged.
+eefb4e2e57efa4dcad854af143ec93cf3da4e2d2c404d16746a60f08f144e1a7
+
+All four entries were checked twice over, by two independent routes to the chain, and both agreed. Everything is here: the records, the lists, the proof material — download the sealed bundle, or read the sealing statement that names its hash.
+
+Two things to keep straight. Anchoring makes a change detectable, not impossible — nobody is stopped from editing their own copy, but an edited copy no longer matches what is on the chain, and that shows. And the links between these three records are written down rather than enforced: FORAY records what the agent said it relied on, and the order the entries were made in. It does not police the connection between one record and another. Said plainly so nobody reads more into it than is there.
+
+PUBLISHED ON PURPOSE
+
+Why even the private material is here
+
+A record’s owner normally keeps its proof material private — the public entry alone reveals nothing about the record. For these demonstrations we are the owner, and the whole point is that you can check. So we publish everything, deliberately. What a real holder keeps, and how, is the Evidence Custody Model (technical — for specialists).
+
+Terms used on this page → Glossary
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+Proofs page v0.3 — 2026-08-26
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

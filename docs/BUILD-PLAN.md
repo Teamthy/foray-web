@@ -98,7 +98,7 @@ Each section uses the words of the matching part of the current home page, in th
 | T-02 | Design spec and tokens | Lead | Human |
 | T-03 | Replace `CLAUDE.md`, clean starter files | Builder | Lead |
 | T-04 | CI: lint, typecheck, build, link check | Builder | Lead |
-| T-05 | Content model: typed files, source tag on every claim, `GAPS.md`. Verbatim site text is not committed until the owner approves it; use `[BRACKET]` placeholders | Builder | Lead |
+| T-05 | Content model: typed files, source tag on every claim, `GAPS.md`. The site text is in `content/source/` (committed 5 December by the owner's decision). Fill items from it word for word; `[BRACKET]` stays only where no source exists | Builder | Lead |
 | T-06 | Layout shell: header, footer, menus | Builder | Lead |
 | T-07 | Component library (buttons, cards, code block, tabs, callouts, tables) | Builder | Lead |
 | T-08 | The six page templates in the design spec (home, article, reference, example, index, legal). Done only when `components/StubPage.tsx` is deleted, no file imports it, and a test fails if it comes back | Builder | Lead |

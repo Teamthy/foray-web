@@ -1,6 +1,6 @@
 # Content gaps
 
-All entries await permission to reuse the current site text and approval of the wording. Replace each placeholder with approved verbatim text and remove its row. Source tags in `pages.ts` identify the source page and capture date. The licence source is the home page footer.
+The owner approved committing the site text on 2026-12-05 (`content/source/`). These entries now await filling from that text, and Marvin's approval of the wording. Replace each placeholder with approved verbatim text and remove its row. Source tags in `pages.ts` identify the source page and capture date. The licence source is the home page footer.
 
 | Route | Item ID | Placeholder |
 | --- | --- | --- |

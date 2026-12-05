@@ -1,0 +1,92 @@
+SOURCE: https://foray.dunin7.com/docs/FORAY_Custody_Payload_Example-v1_0
+CAPTURED: 2026-12-05
+TITLE: FORAY Custody Payload — Synthetic Worked Example — v1.0
+DESCRIPTION: 
+
+FORAY Custody Payload — Synthetic Worked Example — v1.0
+
+Version: 1.0 · Date: 2026-08-25 Status: SYNTHETIC — NOT ANCHORED. The two records below are marked as synthetic in their own bodies, the salts were drawn for this example, and no commitment derived from this payload exists on any chain. It exists to teach the format. Real payloads are private custody material delivered only to their own client; a real worked example (from an anchored window) is available for integration testing through your onboarding contact. Companion to: the Custody Receiver Implementation Guide.
+
+What this is
+
+Exactly what your receiver gets when a two-record batch window cuts: the complete closed-batch custody payload, built by the same production code path that builds real ones — so every hash below is real arithmetic (you can recompute txHashHex from bodyHex, the leaves from salt+hash, the root from the proofs, the header hash and anchored value from the header) — while the content is unmistakably synthetic and the commitment was never broadcast.
+
+The delivery arrives as POST with headers X-Foray-Lane: synthetic-example-lane, X-Foray-Window: 1, X-Foray-Header-Hash: the headerHashHex below, plus your bearer if you configured one.
+
+The payload
+{
+  "laneName": "synthetic-example-lane",
+  "windowId": 1,
+  "cutReason": "timer",
+  "openedAtMs": 1756150000000,
+  "closedAtMs": 1756150002000,
+  "header": {
+    "headerVersion": 1,
+    "level": 0,
+    "treeRootHex": "17e2a811fe8304a46bb959d16762dac34f6f556f70cdf6ac2fd658dacc3ca578",
+    "trueLeafCount": 2,
+    "laneIdHex": "1aeb3c8623a75e77",
+    "windowId": 1,
+    "escapeFlag": false,
+    "prevHeaderHashHex": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "headerHashHex": "6881250dcb236e83a825572e4a2da9f4675e625e8058c531a40e192c83511446",
+  "anchoredValueHex": "bbb035c86c26e9c28c3af686a56ce5f467e394b5a7eecc68db2b24f555e0f2e0",
+  "records": [
+    {
+      "bodyHex": "53594e544845544943204558414d504c45205245434f52442031202d2d204e4f542041205245414c20464f524159205245434f52442c204e4556455220414e43484f5245442e20466f726d61742d7465616368696e67206f6e6c792e",
+      "txHashHex": "b276118b2f28019ae399dd704d90e3d22d38b1c29888e6acb75160739de33cbd",
+      "leafSaltHex": "4ff9a125eb47e8d80a706d0254bbae5f3f130fd7ceba3b4c4720e24a6b218294",
+      "addedAtMs": 1756150000000
+    },
+    {
+      "bodyHex": "53594e544845544943204558414d504c45205245434f52442032202d2d204e4f542041205245414c20464f524159205245434f52442c204e4556455220414e43484f5245442e20466f726d61742d7465616368696e67206f6e6c792e",
+      "txHashHex": "695a6c3adc039f0e7824a9980b8e28991b00564a77849082140c2729997d9b93",
+      "leafSaltHex": "089a68b83b60b16bfb0ea35e62640e842d14658201e5d8b146d2a7c6ffc177b0",
+      "addedAtMs": 1756150001000
+    }
+  ],
+  "proofs": [
+    {
+      "leafIndex": 0,
+      "path": [
+        {
+          "hash": "f1dcef5f8958cc53a898b0fd7bed9b8ff1e6eaf0eb61dfc79ab4a506571b9319",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "leafIndex": 1,
+      "path": [
+        {
+          "hash": "5f9510bb990de9db0502613716905c97a862e007a5773358fc892b8965c6d5c6",
+          "position": "left"
+        }
+      ]
+    }
+  ]
+}
+
+The acknowledgment your receiver must return
+
+2xx with exactly this body — after the durable write, never before:
+
+{
+  "received": true,
+  "headerHashHex": "6881250dcb236e83a825572e4a2da9f4675e625e8058c531a40e192c83511446"
+}
+
+What you can check from this file alone
+SHA-256(bodyHex bytes) == txHashHex for each record.
+SHA-256(0x00 ‖ txHash ‖ leafSalt) gives each leaf; each proof path recomputes to header.treeRootHex.
+SHA-256(0x02 ‖ serialize(header)) == anchoredValueHex (the serialization rules are Verifier Specification §6.3).
+A claimed leafIndex at or past trueLeafCount must be refused — try it.
+
+What you cannot check — deliberately: there is no on-chain payload to compare against, because this window was never anchored. For a real end-to-end walk against the public chain, see the exhibit on /proofs.
+
+DUNIN7 — Done In Seven LLC — Miami, Florida FORAY — Custody Payload Synthetic Example — v1_0 — 2026-08-25
+
+← Implementers · This document as markdown
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

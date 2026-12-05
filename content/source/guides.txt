@@ -1,0 +1,54 @@
+SOURCE: https://foray.dunin7.com/guides
+CAPTURED: 2026-12-05
+TITLE: Industry guides — FORAY
+DESCRIPTION: Where FORAY applies, sector by sector: what the evidence problem looks like in each domain, how FORAY records carry it, what a holder keeps, and how checking works.
+
+FORAY Protocol
+Start here
+Home
+Trust model
+Proofs
+Guides
+About
+Technical
+Plain English
+Industry guides
+
+Four sectors, one approach — the problem, the records, the custody, the check. Every guide cites worked examples.
+
+Each guide answers the same four questions for its sector. What is the evidence problem? How do FORAY records carry it? What does a holder keep? And what does checking a record look like? Every guide links to worked examples — each one produced by FORAY's published tools, none hand-written. What a holder keeps is stated in full in the Evidence Custody Model (technical — for specialists). The trust model governs every claim in every guide. What tamper-evident means, in plain English, is the companion's first section.
+
+Defense contractors
+
+Incurred-cost audits arrive years later. Labor, cost roll-ups, and contract chains become tamper-evident records — records that stand without trusting the system that produced them.
+
+Read the guide →
+
+Financial services
+
+Control evidence and valuation history for regimes that ask: prove that was the number, then. Every cent lands exactly where it should. The method behind every number is on record.
+
+Read the guide →
+
+Manufacturing & supply chain
+
+Work-order cost truth, inventory moves, supplier payments — and the provenance boundary stated honestly, never stretched.
+
+Read the guide →
+
+Energy
+
+PPAs run for decades and settle monthly from meter readings. The records carry the term, each computed settlement, and every curtailment — with custody planned on the asset's horizon.
+
+Read the guide →
+
+DUNIN7
+Home
+Trust model
+Proofs
+Guides
+About
+Glossary
+FORAY Information — foray@dunin7.com
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.

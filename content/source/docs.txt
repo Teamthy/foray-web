@@ -1,0 +1,295 @@
+SOURCE: https://foray.dunin7.com/docs
+CAPTURED: 2026-12-05
+TITLE: Documentation — FORAY
+DESCRIPTION: How a FORAY record is structured, how components reference each other, and how the anchoring layer carries the evidence to the chain.
+
+FORAY Protocol
+Start here
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+Technical
+Plain English
+Documentation
+
+How a FORAY record is structured, how components reference each other, and how the anchoring layer carries the evidence to the chain. For the normative text, read the specification; for complete transactions, see the worked examples.
+
+Specification
+Worked examples
+
+Try it: describe a transaction and see it as a FORAY record, checked by the live validator and, if you choose, anchored on Kaspa. try-foray.dunin7.com
+
+THE FOUR COMPONENTS
+
+Every transaction decomposes into up to four parts
+
+Every FORAY transaction decomposes into up to four components. None is mandatory on its own — at least one component of any type is required, not specifically an Arrangement.
+
+COMPONENT	PURPOSE	CONTAINS
+Arrangements	Contractual setup	Party objects, terms, effective dates, legal docs
+Accruals	Economic obligations	Flat formula fields, computed amounts, periods
+Anticipations	Expected future flows	Expected dates and amounts, probability factors
+Actions	Executed settlements	Settled amounts, settlement dates, allocations
+
+ENTRY POINTS
+
+Not every transaction starts with a contract
+
+Any component can be the entry point:
+
+ENTRY POINT	TYPICAL CASES
+Arrangement	Contracts, agreements, orders
+Accrual	Adjusting entries, depreciation, estimates
+Anticipation	Contingent liabilities (rare)
+Action	Cash receipts, tips, donations
+
+A cash sale can be a single Action. A depreciation entry can be a single Accrual. The grammar requires at least one component, of any type.
+
+REFERENCE CHAINS
+
+Components point back to what created them
+
+Components reference their predecessors through _refs[] arrays — always arrays, even when they hold a single ID:
+
+COMPONENT	CAN REFERENCE
+Arrangement	Nothing (entry point)
+Accrual	F22 (arrangement references)
+Anticipation	F22 (arrangement references), F23 (accrual references)
+Action	F22, F23, F24 (arrangement / accrual / anticipation references)
+
+References are many-to-many. When one Action settles several Anticipations — one payment clearing three invoices — the allocations fact (F21, register name foray_allocations) attributes the amount across them. Each allocation entry carries four required keys — ref, ref_type, amount, and currency — and the entry amounts sum exactly to the settled amount (F9), compared as decimal values with no tolerance; zero-decimal and three-decimal currencies need no special casing. That is how a payment traces back through the obligations it settles to the agreements that created them.
+
+THE TRANSACTION SHAPE
+
+What a record looks like
+
+A FORAY record is flat, F-coded JSON — wire format 4.2. Every Root-substance key is a catalog code: the record identifier (F1), source record reference (F2, required — equal to F1 when a record originates natively), record owner (F3), amount (F7), asset type (F8), transaction type (F26), and so on through the published catalog. Everything else is envelope apparatus: schema_version: "4.2", timestamp, the four component arrays, and the anchoring fields component_hashes, merkle_root, and blockchain_anchor. The readable names in this page's prose are the implementer register (foray_amount, foray_asset, …) — the vocabulary of field-map sheets and adaptor code, compiled to F-codes at emission and never present in hashed bytes. The record itself is never written to the blockchain — it stays in the enterprise's custody. What reaches the chain is a 32-byte commitment derived from the record; blockchain_anchor is the receipt, null in unanchored and example records.
+
+ANNOTATED EXAMPLE — THE FULL FOUR-COMPONENT CHAIN
+
+{
+  "F1": "CONSULT_2026_Q3_RETAINER_014",
+  "F2": "CONSULT_2026_Q3_RETAINER_014",
+  "F3": "Bright Harbor Advisory LLC",
+  "F7": 12500,
+  "F8": "USD",
+  "F26": "consulting_retainer_settlement",
+  "schema_version": "4.2",
+  "timestamp": "2026-07-24T09:00:00Z",
+  "arrangements": [
+    {
+      "F4": "master_service_agreement",
+      "F5": [
+        {
+          "jurisdiction": "US-MA",
+          "name": "Bright Harbor Advisory LLC",
+          "role": "Provider"
+        },
+        {
+          "jurisdiction": "US-NJ",
+          "name": "Stonebridge Logistics Inc",
+          "role": "Client"
+        }
+      ],
+      "F7": 12500,
+      "F11": "2026-07-01T00:00:00Z",
+      "F14": "2027-06-30T23:59:59Z",
+      "F25": {
+        "engagement_summary": "Monthly advisory retainer, July 2026 service period"
+      },
+      "F29": [],
+      "id": "ARR_MSA_BH_2026"
+    }
+  ],
+  "accruals": [
+    {
+      "F4": "service_revenue",
+      "F7": 12500,
+      "F13": "2026-07-01T00:00:00Z",
+      "F14": "2026-07-31T23:59:59Z",
+      "F17": "FixedAmount",
+      "F18": "hash_4f1a9c2e7b3d8065a1c4e7f0b2d5a8c1",
+      "F19": {
+        "monthly_retainer": 12500
+      },
+      "F20": 12500,
+      "F22": [
+        "ARR_MSA_BH_2026"
+      ],
+      "id": "ACC_RETAINER_2026_07"
+    }
+  ],
+  "anticipations": [
+    {
+      "F4": "expected_client_payment",
+      "F10": 12500,
+      "F22": [
+        "ARR_MSA_BH_2026"
+      ],
+      "F23": [
+        "ACC_RETAINER_2026_07"
+      ],
+      "F27": "2026-08-15T00:00:00Z",
+      "F28": 0.97,
+      "id": "ANT_JULY_INVOICE"
+    }
+  ],
+  "actions": [
+    {
+      "F4": "client_payment",
+      "F6": "Stonebridge Logistics Inc",
+      "F9": 12500,
+      "F12": "2026-08-12T15:45:00Z",
+      "F15": "completed",
+      "F16": "ach",
+      "F21": [
+        {
+          "amount": 12500,
+          "currency": "USD",
+          "ref": "ANT_JULY_INVOICE",
+          "ref_type": "anticipation"
+        }
+      ],
+      "F22": [
+        "ARR_MSA_BH_2026"
+      ],
+      "F23": [
+        "ACC_RETAINER_2026_07"
+      ],
+      "F24": [
+        "ANT_JULY_INVOICE"
+      ],
+      "id": "ACT_JULY_PAYMENT"
+    }
+  ],
+  "component_hashes": {
+    "accruals": "sha256:PLACEHOLDER",
+    "actions": "sha256:PLACEHOLDER",
+    "anticipations": "sha256:PLACEHOLDER",
+    "arrangements": "sha256:PLACEHOLDER"
+  },
+  "merkle_root": "sha256:PLACEHOLDER",
+  "blockchain_anchor": {
+    "anchored_at": null,
+    "block_height": null,
+    "confirmation_time_ms": null,
+    "kaspa_tx_id": null
+  }
+}
+
+This record is generator-emitted (template arrangement-led-full-chain), shown in canonical member order. Canonical-bytes SHA-256: 4d933c29bb4e86ff379df4f0c5d00487e588ad042d5887e9a6878b64c333c227. Notes on the shape: reference facts (F22/F23/F24) are always arrays, present even when empty; free context rides only in the residue fact (F25); blockchain_anchor is the anchor receipt — the record itself never goes on-chain.
+
+Check a record
+
+Three traps the validator catches:
+
+Never add an extension object to transaction JSON (E10). The reserved extension object belongs to the anchoring envelope — a structure built by the anchoring pipeline, not by the transaction author. Injecting it into transaction JSON is a conformance error, not forward-compatibility.
+Retired spellings are named errors (E11). The pre-4.2 English wire spellings — wrapper blocks, terms, description, singular reference fields, and the rest — are rejected with the specific culprit named. Legacy 4.1 and 4.0 records are still accepted permanently: the validator converts them through the frozen migration chain and labels the result legacy.
+Every Action carries all three reference arrays, even when empty (E3). An Action must include F22, F23, and F24 — as empty arrays where unused, never omitted.
+
+There is no compliance field in the catalog, deliberately. Compliance flags, when the record's author supplies them, ride as residue inside the transaction-level F25 (for example "F25": {"compliance_flags": ["SOX_404"]}) — recorded and hashed with everything else, as the author's own assertions.
+
+ACCRUAL COMPUTATION TYPES
+
+How an obligation's amount is determined
+
+An Accrual's computation method (F17, register name foray_computation_method) takes one of four values:
+
+Calculated
+Formula-based: interest, taxes, allocations.
+Valuation
+Oracle or external source: market prices, FX rates.
+FixedAmount
+Static: flat fees, fixed deductions.
+Estimated
+Approximations pending final figures.
+
+The formula facts are flat on the Accrual element: the formula identifier (F18, a salted hash — hash_ + 32 hex characters), the named inputs (F19, an object keyed by input name), and the numeric output (F20). A formula identifier proves definition retention — the declared formula is fixed at origination and provable unaltered years later. The formula logic itself never appears on the wire.
+
+THE ANCHORING LAYER
+
+Below the transaction
+
+Anchoring operates below the transaction: record hashes are bound into commitments and written to Kaspa. Under the v4.1.3 batch-anchoring amendment, anchoring runs in direct mode (one transaction, one write — demonstrations and low-frequency streams) or batched mode (one write per window per lane — the production design, in continuous short windows). The transaction JSON is identical either way; the anchoring envelope, its two-tier aggregation, and the reserved extension field live entirely at this layer.
+
+What an anchor proves — and what it doesn't — is covered on the home page; the trust model is normative: anchors carry assertions, and origination is the assurance target.
+
+PRIVACY LAYER
+
+What reaches the chain
+
+The chain discloses nothing about the record. The anchored commitment is derived through fresh random proof material, so even someone who guesses a record's exact contents cannot confirm the guess against the chain without that material. What the chain reveals is existence and cadence — that something was anchored, when, and from which wallet — never content.
+
+Within the record, the grammar supports opaque identifiers: parties and formulas can be referenced by salted hashes, so formula logic need never appear in a record. How an implementing system applies this is implementation practice.
+
+WHERE TO GO NEXT
+
+Read on
+Specification
+
+The normative text.
+
+Read →
+
+Worked examples
+
+Complete transactions across domains.
+
+Read →
+
+For implementers
+
+Emitting FORAY-structured events from your system.
+
+Read →
+
+API Reference
+
+Every endpoint: auth, limits, shapes, refusals.
+
+Read →
+
+Credential Guide
+
+The frk_ credential: issued once, rotated, revoked.
+
+Read →
+
+Custody Receiver Guide
+
+The component every client builds, with a working example.
+
+Read →
+
+Onboarding Path
+
+From yes to a verified first anchor, in seven steps.
+
+Read →
+
+Auditor Verification Walk
+
+Evidence to chain, offline, with a real worked example.
+
+Read →
+
+DUNIN7
+Home
+Documentation
+Specification
+Trust model
+Proofs
+Examples
+Implementers
+Guides
+About
+FORAY Information — foray@dunin7.com
+Site copy v2.3 — 2026-07-26
+
+The FORAY rules (the specification, the wire 4.3 schema and the generator skill) are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): anyone may use them, with credit to DUNIN7. The code of DUNIN7's validator and anchoring service is © DUNIN7, all rights reserved.
