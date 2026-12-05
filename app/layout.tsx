@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import "./shell.css";
+import "./components.css";
 
 const display = localFont({ src: "./fonts/display.ttf", variable: "--font-loaded-display", display: "swap" });
 const body = localFont({ src: "./fonts/body.ttf", variable: "--font-loaded-body", display: "swap" });

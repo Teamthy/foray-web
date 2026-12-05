@@ -1,5 +1,6 @@
 "use client";
 
+import { ui } from "@/content/ui";
 import { useSyncExternalStore } from "react";
 
 const themeKey = "foray-theme";
@@ -16,7 +17,7 @@ function subscribeTheme(update: () => void) {
   window.addEventListener("foray-theme-change", update);
   return () => { window.removeEventListener("storage", update); window.removeEventListener("foray-theme-change", update); };
 }
-export function ThemeSwitch() {
+export function ThemeSwitch({ preview }: { preview?: "hover" | "focus" | "active" } = {}) {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "system");
   function change(value: Theme) {
     fallbackTheme = value;
@@ -25,5 +26,5 @@ export function ThemeSwitch() {
     else document.documentElement.dataset.theme = value;
     window.dispatchEvent(new Event("foray-theme-change"));
   }
-  return <label className="theme-switch">Theme <select value={theme} onChange={(e) => change(e.target.value as Theme)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>;
+  return <label className="theme-switch">{ui.theme} <select data-preview={preview} value={theme} onChange={(e) => change(e.target.value as Theme)}><option value="system">{ui.system}</option><option value="light">{ui.light}</option><option value="dark">{ui.dark}</option></select></label>;
 }

@@ -1,165 +1,45 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/PageIntro";
-import { Section } from "@/components/Section";
-import { ButtonLink } from "@/components/ButtonLink";
-import { site } from "@/content/site";
-import "./design-system.css";
+import type { ReactNode } from "react";
+import { designSystem as ds } from "@/content/design-system";
+import { Button } from "@/components/Button";
+import { TextLink } from "@/components/TextLink";
+import { Card } from "@/components/Card";
+import { CodeBlock } from "@/components/CodeBlock";
+import { InlineCode } from "@/components/InlineCode";
+import { Callout } from "@/components/Callout";
+import { Table } from "@/components/Table";
+import { Fingerprint } from "@/components/Fingerprint";
+import { StatusBadge } from "@/components/StatusBadge";
+import { Tabs } from "@/components/Tabs";
+import { TableOfContents } from "@/components/TableOfContents";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { CopyButton } from "@/components/CopyButton";
 
-export const metadata: Metadata = {
-  title: `${site.designSystem.title} | ${site.name}`,
-};
-
-const colours = [
-  "--color-bg",
-  "--color-surface",
-  "--color-text",
-  "--color-muted",
-  "--color-accent",
-  "--color-on-accent",
-  "--color-border",
-];
-
-const steps = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"];
-const spaces = [1, 2, 3, 4, 5, 6, 7, 8];
+export const metadata: Metadata = { title: ds.title, robots: { index: false, follow: false } };
+type State = (typeof ds.states)[number];
+const interactive = ds.states.slice(0, 4) as readonly Exclude<State, "disabled">[];
+function preview(state: State): "hover" | "focus" | "active" | undefined { return state === "hover" || state === "focus" || state === "active" ? state : undefined; }
+function Example({ label, children }: { label: string; children: ReactNode }) { return <div className="ds-example"><span>{label}</span>{children}</div>; }
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) { return <section className="ds-library-section" aria-labelledby={id}><h2 id={id}>{title}</h2>{children}</section>; }
 
 export default function DesignSystemPage() {
-  const ds = site.designSystem;
-
-  return (
-    <main id="main">
-      <PageIntro title={ds.title} intro={ds.intro} />
-
-      <Section labelledBy="ds-colour">
-        <h2 id="ds-colour">{ds.colour.heading}</h2>
-        <p className="hint">{ds.colour.intro}</p>
-        <ul className="ds-swatches">
-          {colours.map((token) => (
-            <li key={token} className="ds-swatch">
-              <span
-                className="ds-swatch__chip"
-                style={{ background: `var(${token})` }}
-                aria-hidden="true"
-              />
-              <span>
-                <code>{token}</code>
-                <br />
-                <span className="hint">{ds.colour.hexNote}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="surface" labelledBy="ds-type">
-        <h2 id="ds-type">{ds.type.heading}</h2>
-        <p className="hint">{ds.type.intro}</p>
-        <div className="grid ds-type-pair">
-          <div className="card">
-            <p className="hint">{ds.type.displayLabel}</p>
-            <p className="ds-display">{ds.type.sample}</p>
-          </div>
-          <div className="card">
-            <p className="hint">{ds.type.bodyLabel}</p>
-            <p>{ds.type.sample}</p>
-          </div>
-        </div>
-        <h3>{ds.type.scaleLabel}</h3>
-        <ul className="ds-scale">
-          {steps.map((step) => (
-            <li key={step}>
-              <code className="hint">--text-{step}</code>
-              <span style={{ fontSize: `var(--text-${step})` }}>{ds.type.scaleSample}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section labelledBy="ds-spacing">
-        <h2 id="ds-spacing">{ds.spacing.heading}</h2>
-        <p className="hint">{ds.spacing.intro}</p>
-        <ul className="ds-spaces">
-          {spaces.map((n) => (
-            <li key={n}>
-              <code className="hint">--space-{n}</code>
-              <span className="ds-space__bar" style={{ width: `var(--space-${n})` }} />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="surface" labelledBy="ds-shape">
-        <h2 id="ds-shape">{ds.shape.heading}</h2>
-        <p className="hint">{ds.shape.intro}</p>
-        <div className="grid grid--3">
-          <div>
-            <div className="ds-shape ds-shape--radius" />
-            <p className="hint">{ds.shape.radiusLabel}</p>
-          </div>
-          <div>
-            <div className="ds-shape ds-shape--border" />
-            <p className="hint">{ds.shape.borderLabel}</p>
-          </div>
-          <div>
-            <div className="ds-shape ds-shape--dash" />
-            <p className="hint">{ds.shape.dashLabel}</p>
-          </div>
-        </div>
-      </Section>
-
-      <Section labelledBy="ds-components">
-        <h2 id="ds-components">{ds.components.heading}</h2>
-        <p className="hint">{ds.components.intro}</p>
-        <div className="stack">
-          <p>
-            <ButtonLink href="/design-system">{ds.components.primary}</ButtonLink>
-            <ButtonLink href="/design-system" variant="secondary">
-              {ds.components.secondary}
-            </ButtonLink>
-          </p>
-          <div className="card text-width">
-            <h3>{ds.components.cardTitle}</h3>
-            <p>{ds.components.cardText}</p>
-          </div>
-          <div className="field text-width">
-            <label htmlFor="ds-field">{ds.components.fieldLabel}</label>
-            <input id="ds-field" type="text" />
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="surface" labelledBy="ds-voice">
-        <h2 id="ds-voice">{ds.voice.heading}</h2>
-        <p className="hint">{ds.voice.intro}</p>
-        <div className="note text-width">
-          <p>{ds.voice.sounds}</p>
-          <p>{ds.voice.never}</p>
-          <p>{ds.voice.words}</p>
-          <p className="hint">{ds.voice.note}</p>
-        </div>
-      </Section>
-
-      <Section labelledBy="ds-imagery">
-        <h2 id="ds-imagery">{ds.imagery.heading}</h2>
-        <p className="hint">{ds.imagery.intro}</p>
-        <div className="split split--top">
-          <div>
-            <h3>{ds.imagery.rulesHeading}</h3>
-            <ul>
-              {ds.imagery.rules.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3>{ds.imagery.neversHeading}</h3>
-            <ul>
-              {ds.imagery.nevers.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-    </main>
-  );
+  const toc = [{ id: "button", label: ds.sections.button }, { id: "card", label: ds.sections.card }];
+  return <main id="main" className="container ds-library">
+    <h1>{ds.title}</h1><p>{ds.intro}</p>
+    <Section id="button" title={ds.sections.button}><div className="ds-examples">{(["primary", "secondary"] as const).flatMap((variant) => ds.states.map((state) => <Example key={`${variant}-${state}`} label={`${variant} / ${state}`}><Button variant={variant} disabled={state === "disabled"} preview={preview(state)}>{ds.button}</Button></Example>))}</div></Section>
+    <Section id="link" title={ds.sections.link}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><TextLink href="/" preview={preview(state)}>{ds.link}</TextLink></Example>)}<Example label={ds.inlineLabel}><TextLink href="/" inline>{ds.link}</TextLink></Example></div></Section>
+    <Section id="card" title={ds.sections.card}><div className="ds-examples"><Example label={ds.defaultLabel}><Card>{ds.card}</Card></Example>{(["default", "hover", "focus"] as const).map((state) => <Example key={state} label={`${ds.linkCardLabel} / ${state}`}><Card href="/" preview={state === "default" ? undefined : state}>{ds.card}</Card></Example>)}</div></Section>
+    <Section id="code" title={ds.sections.code}><p>{ds.sample}</p><div className="ds-examples"><CodeBlock samples={ds.codeSamples.slice(0, 1)} /><CodeBlock samples={ds.codeSamples} /></div></Section>
+    <Section id="inline-code" title={ds.sections.inlineCode}><InlineCode>{ds.inlineCode}</InlineCode></Section>
+    <Section id="callout" title={ds.sections.callout}><div className="ds-examples"><Callout>{ds.note}</Callout><Callout variant="caution">{ds.caution}</Callout></div></Section>
+    <Section id="table" title={ds.sections.table}><Table caption={ds.tableCaption} headers={ds.tableHeaders} rows={ds.tableRows} /></Section>
+    <Section id="fingerprint" title={ds.sections.fingerprint}><p>{ds.sample}</p><Fingerprint value={ds.fingerprint} /></Section>
+    <Section id="status" title={ds.sections.status}><p>{ds.sample}</p><div className="ds-examples">{(["pending", "committed", "anchored", "failed"] as const).map((status) => <StatusBadge key={status} status={status} />)}</div></Section>
+    <Section id="tabs" title={ds.sections.tabs}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><Tabs label={ds.sections.tabs} tabs={ds.tabs} preview={preview(state)} /></Example>)}</div></Section>
+    <Section id="contents" title={ds.sections.contents}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><TableOfContents items={toc} label={ds.tocLabel} preview={preview(state)} /></Example>)}</div></Section>
+    <Section id="theme" title={ds.sections.theme}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><ThemeSwitch preview={preview(state)} /></Example>)}</div></Section>
+    <Section id="breadcrumb" title={ds.sections.breadcrumb}><div className="ds-examples">{interactive.map((state) => <Example key={state} label={state}><Breadcrumb path="/docs/client-credentials" preview={preview(state)} /></Example>)}</div></Section>
+    <Section id="copy" title={ds.sections.copy}><div className="ds-examples">{ds.states.map((state) => <Example key={state} label={state}><CopyButton value={ds.inlineCode} label={ds.copySampleLabel} disabled={state === "disabled"} preview={preview(state)} /></Example>)}</div></Section>
+  </main>;
 }

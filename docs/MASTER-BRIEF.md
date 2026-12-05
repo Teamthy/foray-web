@@ -39,7 +39,7 @@ If two of these disagree, stop and ask the lead agent. Do not pick one.
 
 - No gradients, glow, glass, emoji, sparkle icons, stock photos, fake testimonials or invented numbers.
 - No new dependency unless the lead agent approves it in the task. Fonts load through `next/font`. No external scripts.
-- Pages are server components. Client code only for the theme switch, the mobile menu, tabs and copy buttons.
+- Pages are server components. Client code only for the theme switch, the mobile menu, tabs and the shared copy control used by code blocks and fingerprints.
 - Accessibility: one h1 per page, skip link, visible focus, 44 px targets, no horizontal scroll at 360 px, `prefers-reduced-motion` respected.
 - Never call FORAY's anchor route from dev, tests or CI. The free validator and reads are allowed.
 - No secrets in code, tests, logs or chat. Never invent a fingerprint, transaction ID or API response and present it as real. A sample is allowed only when labelled as a sample.
