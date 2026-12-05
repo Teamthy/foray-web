@@ -78,6 +78,8 @@ Edges and markers are decoration only and disappear below 768 px.
 FOOTER: 4 columns of links, licence line, information address
         outlined FORAY wordmark behind the columns, bottom right, cropped by the edge
 ```
+Every section is edge to edge and at least one screen tall (`min-height: 100svh`), content centred, on desktop and phone. Separators and ledger rules run the full screen width. Only the content sits in the 1200 px column.
+
 At 768 px: two-column rows keep two columns until 768, then stack. In section 7 the tabs sit above the panel below 1024 px. At 375 px: everything stacks, one column, 16 px gutters, frame edges removed.
 
 ## Product panel (section 7)
