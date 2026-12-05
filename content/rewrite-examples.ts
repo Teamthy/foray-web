@@ -18,7 +18,11 @@ function example(route: string, sub: string, scenario: string, model: string[]):
   modelIds.forEach((id, i) => { edits[id] = model[i] ?? null; });
   if (model.length > modelIds.length) throw new Error(`Too many model paragraphs for ${route}`);
   edits[idOf((t) => t.startsWith("Wire 4.3 record"))!] = "The record (wire 4.3)";
-  edits[idOf((t) => t.startsWith("This record is a teaching example"))!] = "A teaching example made by the FORAY generator, not by hand. It has not been anchored, and the anchor fields are placeholders. Parties, amounts and dates are made up. Keys are catalog codes. The readable names above never appear in the hashed bytes.";
+  // The extracted page text glues the next label onto the end of the formatted record. Drop it.
+  const label = "\nCanonical form — the hashed bytes";
+  const json = base.find((item) => item.text.startsWith("{\n") && item.text.endsWith(label));
+  if (json) edits[json.id] = json.text.slice(0, -label.length);
+  edits[idOf((t) => t.startsWith("This record is a teaching example"))!] = "A teaching example made by the FORAY generator, not by hand. It has not been anchored, and the anchor fields are placeholders. Parties, amounts and dates are made up. Every key in the record is a catalog code, such as F7. In the explanation above we also gave each code a plain name, such as amount, so you can follow along. Those names are only for reading. The record and the bytes that get hashed contain the codes alone.";
   edits[idOf((t) => t.startsWith("The canonical byte form"))!] = "The canonical form is one line: coded keys in number order, envelope keys in their set order, one spelling per number. The hash below is over exactly these bytes. Paste the line into any SHA-256 tool to reproduce it.";
   edits[idOf((t) => t.startsWith("Validated against"))!] = "Checked by the FORAY 4.3 validator: 0 errors, 0 warnings.";
   edits[idOf((t) => t === "All examples" || t.startsWith("All examples\n"))!] = null;
