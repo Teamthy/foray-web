@@ -1,0 +1,93 @@
+/* Design system page. Tokens only: nothing here names a colour or a font. */
+
+.ds-swatches,
+.ds-scale,
+.ds-spaces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-swatches {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.ds-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.ds-swatch__chip {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.ds-type-pair {
+  margin-bottom: var(--space-6);
+}
+
+.ds-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-size: var(--text-xl);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+.ds-scale li {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.ds-scale li > span {
+  font-family: var(--font-display);
+  line-height: var(--line-height-display);
+  overflow-wrap: anywhere;
+}
+
+.ds-spaces li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.ds-spaces code {
+  flex: none;
+  width: 8rem;
+}
+
+.ds-space__bar {
+  display: block;
+  height: var(--space-4);
+  background: var(--color-accent);
+}
+
+.ds-shape {
+  height: 6rem;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius);
+}
+
+.ds-shape--dash {
+  border: var(--border-dash) dashed var(--color-border);
+}
+
+@media (min-width: 48rem) {
+  .ds-scale li {
+    grid-template-columns: 8rem 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+}

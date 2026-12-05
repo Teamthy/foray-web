@@ -1,0 +1,76 @@
+/*
+  tokens.css: every design decision lives here.
+
+  This is the file you (or Claude) rewrite in move 03 of the framework.
+  Nothing else in the project may hard-code a colour, a font name or a
+  size. Change a value here and the whole site changes.
+
+  The values below are a deliberate grey wireframe. They are not a design.
+*/
+
+:root {
+  /* ---------- Colour ---------- */
+  /* Page background. */
+  --color-bg: #ffffff;
+  /* Cards, image boxes, bands that sit on the page background. */
+  --color-surface: #f0f0f0;
+  /* Body text and headings. */
+  --color-text: #1a1a1a;
+  /* Secondary text, captions, hints. Keep contrast of 4.5:1 or more on bg and surface. */
+  --color-muted: #595959;
+  /* Links, buttons, the one colour that says "act here". Grey until you decide. */
+  --color-accent: #333333;
+  /* Text on top of the accent colour. */
+  --color-on-accent: #ffffff;
+  /* Lines, dividers, dashed image boxes. */
+  --color-border: #a6a6a6;
+  /* Keyboard focus outline. Must stand out on bg and surface. */
+  --color-focus: #000000;
+
+  /* ---------- Fonts ---------- */
+  /* Headings. One strong typographic idea goes here. */
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Everything else. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-weight-body: 400;
+  --font-weight-display: 700;
+  --line-height-body: 1.6;
+  --line-height-display: 1.15;
+  --letter-spacing-display: 0;
+
+  /* ---------- Type scale (fluid, 360px to 1440px wide) ---------- */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --text-xl: clamp(1.3125rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2rem, 1.4rem + 3vw, 3.75rem);
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* ---------- Shape ---------- */
+  --radius: 0;
+  --border-width: 1px;
+  --border-dash: 2px;
+
+  /* ---------- Layout ---------- */
+  --max-width: 68rem;
+  --max-width-text: 40rem;
+  --gutter: var(--space-4);
+  /* Smallest size for anything you tap. Do not go below 44px. */
+  --touch-target: 44px;
+
+  /* ---------- Motion ---------- */
+  --motion-duration: 150ms;
+  --motion-ease: ease-out;
+}
