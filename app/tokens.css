@@ -23,6 +23,8 @@
   --on-accent: #ffffff;
   --ok: #15803d;
   --bad: #b91c1c;
+  --rule-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --rule-strong: color-mix(in srgb, var(--accent) 40%, transparent);
   color-scheme: light;
 
   /* Old starter names, kept so the starter pages still build. Remove in T-06 to T-08. */
