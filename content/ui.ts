@@ -51,6 +51,19 @@ export const homeUi = {
     pending: "Pending",
     viewAll: "View all records",
   },
+  tamper: {
+    textLabel: "Record text (edit it)",
+    anchoredLabel: "Anchored fingerprint (SHA-256)",
+    currentLabel: "Fingerprint of the text above",
+    computing: "Computing...",
+    matchMessage: "This is the record that was anchored.",
+    alertShout: "Alert, alert, alert.",
+    alertMessage: "This text is not the record that was anchored.",
+    error: "This browser could not compute the fingerprint.",
+    reset: "Restore original",
+    viewAnchor: "View the anchor on Kaspa",
+    note: "The names and amounts in these records are made up. The anchors are real. The chain holds a sealed commitment to each fingerprint, and the Proofs page shows the full check. Your edits stay in your browser.",
+  },
   // The two demonstration records on foray.dunin7.com/proofs (Record A finance, Record B governance).
   // Transaction ids are copied from that public page. Links open the Kaspa explorer.
   proofRecords: [

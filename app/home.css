@@ -287,3 +287,31 @@
 .home-link { text-decoration: none; transition: background-color var(--motion-duration) var(--motion-ease); }
 .home-link h3 { display: flex; justify-content: space-between; gap: var(--space-3); color: var(--text); }
 .home-link:hover, .home-link:focus-visible { background: var(--surface-2); }
+
+/* Try it: edit a real record and watch its fingerprint. */
+.tamper-demo { display: grid; gap: var(--space-5); padding: var(--space-5) var(--gutter) var(--space-7); }
+.tamper-demo__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.tamper { text-align: left; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-5); border: var(--ui-line) solid var(--line-strong); border-radius: var(--ui-control-radius); background: var(--surface-2); }
+.tamper--alert { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--surface-2)); }
+.tamper--match { border-color: var(--ok); }
+.tamper__head h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg, 1.125rem); }
+.tamper__head p, .tamper__label { margin: 0; color: var(--text-muted); font-size: var(--ui-font-label); }
+.tamper label { color: var(--text-muted); font-size: var(--ui-font-label); }
+.tamper textarea { display: block; width: 100%; min-height: 14rem; padding: var(--space-3); border: var(--ui-line) solid var(--line-strong); border-radius: var(--ui-control-radius); background: var(--bg); color: var(--text); font: var(--ui-font-code)/var(--ui-line-code) var(--font-mono); resize: vertical; }
+.tamper__row { display: grid; gap: var(--space-1); }
+.tamper__hash { display: block; font-family: var(--font-mono); font-size: var(--ui-font-code); overflow-wrap: anywhere; }
+.tamper__hash--anchored { color: var(--ok); }
+.tamper--match .tamper__hash--current { color: var(--ok); }
+.tamper--alert .tamper__hash--current { color: var(--bad); }
+.tamper__row a { font-size: var(--ui-font-label); color: var(--accent); text-underline-offset: 0.2em; }
+.tamper__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: 2.5rem; }
+.tamper__status p { margin: 0; }
+.tamper--alert .tamper__status strong { color: var(--bad); text-transform: uppercase; letter-spacing: 0.08em; }
+.tamper__reset { align-self: flex-start; padding: var(--space-2) var(--space-4); border: var(--ui-line) solid var(--line-strong); border-radius: var(--ui-control-radius); background: transparent; color: var(--text); cursor: pointer; }
+.tamper__reset:disabled { opacity: 0.45; cursor: default; }
+.tamper-demo__note { margin: 0; max-width: 60ch; color: var(--text-muted); font-size: var(--ui-font-label); }
+@media (prefers-reduced-motion: no-preference) {
+  .tamper--alert { animation: tamper-flash 0.6s ease-out 1; }
+  @keyframes tamper-flash { 0% { box-shadow: 0 0 0 0 var(--bad); } 100% { box-shadow: 0 0 0 0.75rem transparent; } }
+}
+@media (max-width: 47.999rem) { .tamper-demo__grid { grid-template-columns: 1fr; } }
