@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pages } from "./pages.ts";
+import { pages, textHash } from "./pages.ts";
 import { loadPage } from "./loader.ts";
 import type { ContentItem } from "./types.ts";
 
@@ -26,7 +26,7 @@ function validateItem(item: ContentItem) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date, `Invalid capture date: ${item.id}`);
   if (item.status === "placeholder") assert.match(item.text, /^\[[^\[\]\n]+\]$/);
   else {
-    assert.ok(item.status === "approved" || item.status === "draft");
+    assert.ok(["approved", "signed-off", "draft"].includes(item.status));
     assert.ok(item.text.trim());
     // Real text may hold brackets (code, arrays). It must not look like a [PLACEHOLDER].
     assert.doesNotMatch(item.text, /^\[[^\[\]\n]+\]$/);
@@ -62,4 +62,15 @@ test("GAPS.md lists every placeholder and no others", () => {
     .map((match) => `${match[1]} | ${match[2]} | ${match[3]}`).sort();
   console.log(`Open placeholders (${actual.length}):\n${actual.join("\n")}`);
   assert.deepEqual(listed, actual);
+});
+
+test("rewritten copy Marvin approved is served as signed-off, unless changed after approval", () => {
+  const all = Object.values(pages).flat();
+  assert.ok(all.filter((item) => item.status === "draft").length < 50, "Only a few items should await sign-off");
+  assert.ok(all.filter((item) => item.status === "signed-off").length > 400);
+});
+
+test("a text fingerprint changes when one character changes", () => {
+  assert.equal(textHash("The anchor stays."), textHash("The anchor stays."));
+  assert.notEqual(textHash("The anchor stays."), textHash("The anchor stays!"));
 });

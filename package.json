@@ -12,6 +12,7 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:source": "node scripts/check-source.mjs",
+    "signoff": "node --experimental-strip-types scripts/make-signoff.ts",
     "check": "npm run lint && npm run typecheck && npm run check:tokens && npm run check:contrast && npm run check:links && npm run check:source",
     "test": "node --test \"content/**/*.test.ts\""
   },

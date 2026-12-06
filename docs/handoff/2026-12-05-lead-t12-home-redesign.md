@@ -180,3 +180,54 @@ Done (branch feat/t24-proofs-simple, not yet merged):
 Next:
 - Marvin: read the new /proofs wording. The "made up" and "real anchors" wording is from his own page.
 - Open the PR, merge and deploy when the owner says so.
+
+## T-26 Content audit, sign-off and Batch 1 (2026-12-06)
+
+- Audit of the main site is in a Claude Doc, "FORAY Website Content Audit (main site)". On current main: 36 pages, 1,145 items, 559 approved (verbatim source), 586 draft, none placeholder. (The first audit counted a slightly older branch.)
+- Marvin approved all rewritten copy on every page (relayed by the owner, 2026-12-06).
+- New status "signed-off" (content/types.ts). The approval covers the text as it stood on 2026-12-06: content/signoff-baseline.ts holds a fingerprint of each approved item (586). content/pages.ts serves an item as "signed-off" only if its text still matches. Changed or new copy stays "draft" until Marvin approves it and someone runs `npm run signoff` (all pages, or `npm run signoff -- /route`). Run it only for approved text.
+- Batch 1 (Home, Companion, About, Proofs, Trust model) edits, all now "draft" and awaiting Marvin:
+  - Home: "It stays tied to its maker for good." now ends at "maker." (removes a forever claim). who-4 now says "Finance, defense, manufacturing and energy records" (matches About and the Guides). ex-title now "Worked business records, in one common form." (the examples are generated, not real).
+  - Companion: "The anchor is permanent." now "The anchor stays on the public chain." Heading "Old records verify forever" now "Old records still verify". Removed "and always will".
+  - Trust model: "writes a permanent entry" now "writes an entry".
+  - About and Proofs: no change needed.
+- Left alone on purpose, waiting on Marvin: "real records" on Home (tamper-sub, proof-6 "Real today", start-3) against the Proofs page, which says names and amounts are made up. About p3 "real, verified records". These need his answer on real vs demonstration.
+- Batch 2 is next (Glossary, License, Guides). The four Guides still say "The anchor is permanent."
+
+### Batch 2: Glossary, License, Guides (2026-12-06)
+
+All changed items are "draft" and await Marvin (16 items: 6 changed, 5 new glossary or license lines, 4 guide edits and one guides index line).
+- Glossary: "Anchor" no longer says "permanent". "Mainnet" now ends "real, not a test" in place of "real and permanent". New entries: 4A (the four parts), PASS, Tamper-evident. These terms are used on the plain pages but were missing.
+- License: added a plain-terms line (copy, share and build on the rules with credit, say if changed) and a line saying what CC and BY mean. This answers Marvin's earlier "What is CC?" comment.
+- Guides: "The anchor is permanent." is now "The anchor stays on the public chain." in all four guides. Energy: "Old records stay checkable for good." is now "Old records stay checkable." Guides index, Financial services: "Every cent lands where it should." is now "A settlement's parts must add up to the total, to the cent." (the old line sounded like FORAY checks the money, which it does not).
+- Not changed: the approved source sentences inside the guides. Batch 3 is next: Docs index, Implementers, Onboarding, Client credentials, Custody receiver.
+
+### Batch 3: developer entry points (2026-12-06)
+
+Docs index, Implementers, Onboarding, Client credentials and Custody receiver. Most of this text was already plain and accurate. Four items changed, all "draft" and awaiting Marvin:
+- Docs index: "still accepted for good" is now "still accepted".
+- Onboarding step 6: "Acknowledgment is permanent." is now "Acknowledgment cannot be undone."
+- Onboarding step 7: "evidence anyone can check, for good, without asking anyone" is now "evidence anyone can check without asking anyone".
+- Home strip (found while checking pricing): "Nothing to buy." is now "The rules are free to use." Onboarding says anchoring is a paid service, so "Nothing to buy" was not accurate. Marvin to confirm the wording and how he wants pricing described.
+- Left alone on purpose: "for good" and "permanent" where they describe deleting FORAY's copy after acknowledgment, or a chain entry that stays on the chain. Those are accurate. Implementers, Client credentials and Custody receiver needed no change.
+- Batch 4 is next: Examples index and the 11 example pages.
+
+### Batch 4: Examples (2026-12-06)
+
+Examples index and the 11 example pages. No copy change was needed, so nothing new goes to Marvin from this batch.
+- All 11 pages have the same structure: scenario, how FORAY models it, the record, the canonical form and hash, and the validator result. Each carries the notice that it is a teaching example made by the generator, not anchored, with made-up parties, amounts and dates.
+- No "permanent", "forever", "for good", "always" or "real" claims in the draft text. The few hits for "never" and "prove" are accurate (for example "a code is never read without its vocabulary").
+- Page titles are Marvin's source text in title case. Left as they are.
+- The Home heading that said "Real business records" was fixed in Batch 1. It now matches these pages.
+- Batch 5 is next: Specification, Custody model, Verifier and API reference. These are Marvin's approved source text, so the plan is to list wording points for him, not edit.
+
+### Batch 5: source pages (2026-12-06)
+
+Specification, Custody model, Verifier and API reference are Marvin's approved source text. Not edited. A list of wording points for him is in the audit doc ("Batch 5: wording points for Marvin"):
+1. Mixed spelling: 41 US "-ize" forms and 6 British "-ise" forms (authorised, authorises, canonicalisation, serialised, reorganisation). Suggest US.
+2. "LICENCE" label on the Specification page. Suggest "LICENSE".
+3. "The anchor is permanent" and "permanently mute" in the Custody model. Suggest matching the Companion and Guides.
+4 to 6. "kept forever", "irrevocably", "permanently illegal", "permanent legacy arm" and "permanently" about deletion of FORAY's copy: keep, they are accurate technical statements.
+- One edit of our own: Specification "Older formats stay accepted for good" is now "Older formats stay accepted" (draft, awaiting Marvin).
+- If Marvin approves points 1 to 3, edit the source text in content/page-text.ts and content/source/*.txt together so check:source still passes.
+- Next: Finish pass (site-wide US spelling, a short voice guide, final count of signed-off items).

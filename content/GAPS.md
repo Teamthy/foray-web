@@ -2,7 +2,7 @@
 
 The owner approved committing the site text on 2026-12-05 (`content/source/`). These entries now await filling from that text, and Marvin's approval of the wording. Replace each placeholder with approved verbatim text and remove its row. Source tags in `pages.ts` identify the source page and capture date. The licence source is the home page footer.
 
-No placeholders remain. Every page carries text. Edited copy is marked "draft" in `content/rewrite*.ts` and awaits Marvin's approval.
+No placeholders remain. Every page carries text. Edited copy is written as "draft" in `content/rewrite*.ts`. Marvin approved all of it on 2026-12-06, so `content/pages.ts` serves it as "signed-off" (see `signOff`). New copy stays "draft" until he approves it.
 
 ## Pages not built
 

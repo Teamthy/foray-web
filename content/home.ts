@@ -18,7 +18,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("hero-sub", "paragraph", "FORAY gives every business record a public fingerprint. Change one character in any copy and it shows, so anyone can check it."),
 
   // Strip
-  draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),
+  draft("strip", "paragraph", "Open rules. Public proof. The rules are free to use."),
   draft("chip-1", "label", "Published specification", "/specification"),
   draft("chip-2", "label", "Free to use with credit (CC BY 4.0)"),
   draft("chip-3", "label", "Anchored on Kaspa"),
@@ -70,7 +70,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("who-3-title", "heading", "Oversee AI agents"),
   draft("who-3", "paragraph", "Each agent action, and the authority it acted under, becomes a record anyone can check afterward."),
   draft("who-4-title", "heading", "Speak your sector's language"),
-  draft("who-4", "paragraph", "Finance, supply chain, health and public sector records use the terms your people already use, in the same common form.", "/guides"),
+  draft("who-4", "paragraph", "Finance, defense, manufacturing and energy records use the terms your people already use, in the same common form.", "/guides"),
 
   // Where to start
   draft("start-label", "label", "Where to start"),
@@ -94,7 +94,7 @@ export const homeItems: readonly ContentItem[] = [
 
   // Worked examples
   draft("ex-label", "label", "Worked examples"),
-  draft("ex-title", "heading", "Real business records, in one common form."),
+  draft("ex-title", "heading", "Worked business records, in one common form."),
   draft("ex-sub", "paragraph", "Eleven worked records, from a cash sale to an AI agent's activity. Every one made by the FORAY generator and validated with zero findings.", "/examples"),
   draft("ex-cta", "link", "Explore examples"),
 
@@ -103,7 +103,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("proof-title", "heading", "Proof you can check, not promises you trust"),
   draft("proof-1", "paragraph", "An anchor proves who asserted what, and when. And that it has not changed since."),
   draft("proof-1-by", "label", "The anchor"),
-  draft("proof-2", "paragraph", "A false record must be born false, complete from the start. It stays tied to its maker for good."),
+  draft("proof-2", "paragraph", "A false record must be born false, complete from the start. It stays tied to its maker."),
   draft("proof-2-by", "label", "The economics of lying"),
   draft("proof-3", "paragraph", "A product's evidence dies with its vendor. A protocol's evidence survives, because the rules are public."),
   draft("proof-3-by", "label", "Why a protocol"),
