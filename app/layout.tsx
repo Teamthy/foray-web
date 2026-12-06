@@ -15,7 +15,7 @@ const display = localFont({ src: "./fonts/display.ttf", weight: "100 900", varia
 const body = localFont({ src: "./fonts/body.ttf", variable: "--font-loaded-body", display: "swap" });
 const mono = localFont({ src: "./fonts/mono.ttf", variable: "--font-loaded-mono", display: "swap" });
 
-export const metadata: Metadata = { title: "FORAY" };
+export const metadata: Metadata = { title: "FORAY (voice draft)", robots: { index: false, follow: false } };
 
 const themeScript = `(function(){document.documentElement.dataset.theme='dark';try{var t=localStorage.getItem('foray-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){}})();`;
 
