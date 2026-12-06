@@ -185,7 +185,7 @@ Next:
 
 The favicon was a gray placeholder square. New brand mark and favicon (branch feat/t25-logo-favicon, not yet merged).
 
-- The mark: a 4A tile, redrawn from the owner's reference image. A square, a bar near the left edge, and a bold 4A cut out of it. 4A are the four kinds of record parts. Black and white only. The reference used teal; if the owner wants teal, change the bar and letters in scripts/make-brand.py and the --accent token. On the site it follows the text colour; in the files it is white on black or black on white.
+- The mark: "Ledger F", chosen from the owner's favicon sheet (Four Blocks, Quad Ring, Rising Fours, Ledger F). Four bars of falling length on a rounded tile. They read as an F and stand for the four kinds of record parts. Black and white only. On the site it follows the text colour; in the files it is white on black or black on white. Earlier tries (ridges, a 4A tile) were dropped.
 - Wordmark: Outfit SemiBold (SIL Open Font License), converted to outlines in the logo files.
 - Favicon: app/icon.svg (dark rounded square), app/favicon.ico (16, 32, 48) and app/apple-icon.png (180).
 - Logo files in public/brand/: foray-logo.svg and foray-logo-dark.svg (mark plus name), foray-mark.svg and foray-mark-dark.svg (mark only), foray-icon.svg.
