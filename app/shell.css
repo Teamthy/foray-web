@@ -39,6 +39,7 @@
 
 /* T-12: logo, header and footer to match the home page. */
 .site-logo { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--ui-control-weight); letter-spacing: var(--letter-spacing-display); text-decoration: none; }
+.site-logo__mark { width: auto; height: 1.5em; flex: none; }
 .header-try { border-radius: var(--home-button-radius); font-size: var(--text-sm); }
 .site-footer { padding-block: 0; }
 .site-footer__top { display: grid; gap: var(--space-7); padding-block: var(--space-8); }
