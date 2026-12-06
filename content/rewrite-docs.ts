@@ -113,7 +113,7 @@ export const rewriteDocs: Readonly<Record<string, PageContent>> = {
     s6: "Open rules change who you have to trust",
     p7: "Because the rules are public, any system can implement them, and any party can check any record and reach the same verdict. Your auditor does not have to take your software's word for anything. No vendor owns the format, so the records stand on their own.",
     s9: "Evidence that outlives systems",
-    p10: "A record made today does not depend on the software that made it, on any vendor, or on DUNIN7. Older formats stay accepted for good. Every code in a record has a published name and meaning in a public catalog.",
+    p10: "A record made today does not depend on the software that made it, on any vendor, or on DUNIN7. Older formats stay accepted. Every code in a record has a published name and meaning in a public catalog.",
     s12: "The rules are open. The code is held.",
     p14: null,
   }),

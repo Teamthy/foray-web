@@ -220,3 +220,14 @@ Examples index and the 11 example pages. No copy change was needed, so nothing n
 - Page titles are Marvin's source text in title case. Left as they are.
 - The Home heading that said "Real business records" was fixed in Batch 1. It now matches these pages.
 - Batch 5 is next: Specification, Custody model, Verifier and API reference. These are Marvin's approved source text, so the plan is to list wording points for him, not edit.
+
+### Batch 5: source pages (2026-12-06)
+
+Specification, Custody model, Verifier and API reference are Marvin's approved source text. Not edited. A list of wording points for him is in the audit doc ("Batch 5: wording points for Marvin"):
+1. Mixed spelling: 41 US "-ize" forms and 6 British "-ise" forms (authorised, authorises, canonicalisation, serialised, reorganisation). Suggest US.
+2. "LICENCE" label on the Specification page. Suggest "LICENSE".
+3. "The anchor is permanent" and "permanently mute" in the Custody model. Suggest matching the Companion and Guides.
+4 to 6. "kept forever", "irrevocably", "permanently illegal", "permanent legacy arm" and "permanently" about deletion of FORAY's copy: keep, they are accurate technical statements.
+- One edit of our own: Specification "Older formats stay accepted for good" is now "Older formats stay accepted" (draft, awaiting Marvin).
+- If Marvin approves points 1 to 3, edit the source text in content/page-text.ts and content/source/*.txt together so check:source still passes.
+- Next: Finish pass (site-wide US spelling, a short voice guide, final count of signed-off items).
