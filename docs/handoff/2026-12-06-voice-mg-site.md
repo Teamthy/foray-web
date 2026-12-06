@@ -18,5 +18,6 @@ Specification, custody model, verifier, docs, API reference, implementers, gloss
 
 ## Open
 - The closing line does not claim a "match break" demo in Try it. Marvin to confirm the tool does that before we add it.
-- "Real today" has no record links yet. Marvin to send the two real record addresses.
+- "Real today" now links the two records from foray.dunin7.com/proofs (Record A finance, tx 1bd7bfc6..., Record B governance, tx 375f4468...). The page calls both "fabricated" demonstration exhibits, so the card says the contents are made up and the anchors are real. Marvin to confirm that wording.
+- Try it: the page checks a record's format against the live validator and has a "Check an anchor" tab. It does not say it shows a match breaking. The closing line stays without that claim until Marvin confirms.
 - Glossary still says "permanent" in two entries.

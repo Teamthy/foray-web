@@ -106,7 +106,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("proof-4-by", "label", "How it spreads"),
   draft("proof-5", "paragraph", "Entries go to Kaspa, fast and cheap enough to record business as it happens. The first home, not the only one."),
   draft("proof-5-by", "label", "Why Kaspa first"),
-  draft("proof-6", "paragraph", "Two real records sit anchored on Kaspa right now, one finance, one decision record. Pick one. Fingerprint your copy and compare it with the public entry. If a single character differs, the match breaks."),
+  draft("proof-6", "paragraph", "Two demonstration records sit anchored on Kaspa right now, one finance, one decision record. Their contents are made up. The anchors are real. Pick one. Fingerprint your copy and compare it with the public entry. If a single character differs, the match breaks."),
   draft("proof-6-by", "label", "Real today"),
 
   // FAQ
