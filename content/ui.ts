@@ -62,7 +62,7 @@ export const homeUi = {
     error: "This browser could not compute the fingerprint.",
     reset: "Restore original",
     viewAnchor: "View the anchor on Kaspa",
-    note: "The names and amounts in these records are made up. The anchors are real. The chain holds a sealed commitment to each fingerprint, and the Proofs page shows the full check. Your edits stay in your browser.",
+    note: "The names and amounts in these records are made up. The anchors are real. The chain holds a sealed commitment to each fingerprint. The full check is on the Proofs in detail page. Your edits stay in your browser.",
   },
   // The two demonstration records on foray.dunin7.com/proofs (Record A finance, Record B governance).
   // Transaction ids are copied from that public page. Links open the Kaspa explorer.

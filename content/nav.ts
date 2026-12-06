@@ -8,6 +8,7 @@ export const routes: Readonly<Record<string, Route>> = {
   "/companion": { label: "Companion", template: "article" },
   "/trust-model": { label: "Trust model", template: "article" },
   "/proofs": { label: "Proofs", template: "article" },
+  "/proofs/technical": { label: "Proofs in detail", template: "reference" },
   "/about": { label: "About", template: "article" },
   "/glossary": { label: "Glossary", template: "reference" },
   "/specification": { label: "Specification", template: "reference" },
@@ -49,7 +50,7 @@ function items(paths: string[]) {
 export const navigation = [
   { label: "Understand", items: items(["/companion", "/trust-model", "/proofs", "/about", "/glossary"]) },
   { label: "Standard", items: items(["/specification", "/specs/custody-model", "/specs/verifier"]) },
-  { label: "Docs", items: items(["/docs", "/implementers", "/docs/api-reference", "/docs/client-credentials", "/docs/custody-receiver", "/docs/onboarding", "/docs/auditor-verification-walk", "/docs/custody-payload-example", "/docs/custody-receiver-example"]) },
+  { label: "Docs", items: items(["/docs", "/implementers", "/proofs/technical", "/docs/api-reference", "/docs/client-credentials", "/docs/custody-receiver", "/docs/onboarding", "/docs/auditor-verification-walk", "/docs/custody-payload-example", "/docs/custody-receiver-example"]) },
   { label: "Examples", items: items(["/examples", "/examples/cash-sale", "/examples/depreciation", "/examples/batch-payment", "/examples/auto-loan", "/examples/energy-p-p-a", "/examples/fx-spot", "/examples/manufacturing", "/examples/overnight-repo", "/examples/salesforce-opportunity", "/examples/payroll", "/examples/governance-agent-activity"]) },
   { label: "Guides", items: items(["/guides", "/guides/defense-contractors", "/guides/financial-services", "/guides/manufacturing-supply-chain", "/guides/energy"]) },
 ] as const;

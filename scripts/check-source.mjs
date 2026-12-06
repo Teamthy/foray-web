@@ -24,7 +24,8 @@ for (const e of manifest.entries) {
 }
 
 const { pages } = await import(new URL("content/pages.ts", root).href);
-const NO_PAGE_OF_ITS_OWN = new Set(["/licence"]);
+// /licence and /proofs/technical have no page of their own on the old site. Their approved items quote /proofs or the home page.
+const NO_PAGE_OF_ITS_OWN = new Set(["/licence", "/proofs/technical"]);
 for (const route of Object.keys(pages)) {
   if (!texts.has(route) && !NO_PAGE_OF_ITS_OWN.has(route)) fail(`${route}: no source file in the manifest`);
 }

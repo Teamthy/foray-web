@@ -6,7 +6,7 @@ import { loadPage } from "./loader.ts";
 import type { ContentItem } from "./types.ts";
 
 const routes = [
-  "/", "/companion", "/trust-model", "/proofs", "/about", "/glossary",
+  "/", "/companion", "/trust-model", "/proofs", "/proofs/technical", "/about", "/glossary",
   "/specification", "/specs/custody-model", "/specs/verifier", "/docs",
   "/docs/api-reference", "/docs/client-credentials", "/docs/custody-receiver",
   "/docs/onboarding", "/docs/auditor-verification-walk", "/docs/custody-payload-example",
@@ -33,8 +33,8 @@ function validateItem(item: ContentItem) {
   }
 }
 
-test("all 36 routes have content and the loader rejects unknown routes", () => {
-  assert.equal(routes.length, 36);
+test("all 37 routes have content and the loader rejects unknown routes", () => {
+  assert.equal(routes.length, 37);
   assert.deepEqual(Object.keys(pages).sort(), [...routes].sort());
   for (const route of routes) assert.equal(loadPage(route), pages[route]);
   assert.throws(() => loadPage("/not-a-route"), /unknown route/i);
