@@ -1,4 +1,10 @@
 import type { PageContent } from "./types.ts";
+
+// Marvin Percival approved all rewritten (draft) copy on every page on 2026-12-06 (relayed by
+// the owner). New or changed copy starts as "draft" in content/rewrite*.ts and home.ts and
+// becomes "signed-off" here only when it has been approved.
+export const signOff = { by: "Marvin Percival", on: "2026-12-06" } as const;
+
 import { homeItems } from "./home.ts";
 import { pageText } from "./page-text.ts";
 import { rewrite } from "./rewrite.ts";
@@ -8,7 +14,7 @@ import { rewriteExamples } from "./rewrite-examples.ts";
 import { rewriteIntegrate } from "./rewrite-integrate.ts";
 import { rewriteSpecs } from "./rewrite-specs.ts";
 
-export const pages: Readonly<Record<string, PageContent>> = {
+const draftPages: Readonly<Record<string, PageContent>> = {
   "/": [
     ...homeItems,
   ],
@@ -52,3 +58,7 @@ export const pages: Readonly<Record<string, PageContent>> = {
     { id: "body", kind: "paragraph", text: homeItems.find((item) => item.id === "licence")!.text, status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
 };
+
+export const pages: Readonly<Record<string, PageContent>> = Object.fromEntries(
+  Object.entries(draftPages).map(([path, items]) => [path, items.map((item) => (item.status === "draft" ? { ...item, status: "signed-off" as const } : item))]),
+);

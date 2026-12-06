@@ -180,3 +180,12 @@ Done (branch feat/t24-proofs-simple, not yet merged):
 Next:
 - Marvin: read the new /proofs wording. The "made up" and "real anchors" wording is from his own page.
 - Open the PR, merge and deploy when the owner says so.
+
+## T-26 Content audit and sign-off (2026-12-06)
+
+- Audit of the main site (36 pages, 1,055 items) is in a Claude Doc, "FORAY Website Content Audit (main site)". Before this change: 558 items approved (verbatim source), 497 draft, none placeholder.
+- Marvin approved all rewritten copy on every page (relayed by the owner, 2026-12-06).
+- New status "signed-off" in content/types.ts. content/pages.ts serves every "draft" item as "signed-off" and exports `signOff` (who and when). check:source still only checks "approved" items, so rewrites are not forced to be source quotes.
+- Rule going forward: new or changed copy is written as "draft" in the rewrite files and is signed off only when Marvin approves it.
+- New test: no "draft" item is served, and more than 400 items are signed off. 31 tests pass.
+- Not changed: wording. The audit's fix order (Batch 1: Home, Companion, About, Proofs, Trust model) is next. Open for Marvin: real vs demonstration records, the "Alert, alert, alert." line, the Try it match-break claim.

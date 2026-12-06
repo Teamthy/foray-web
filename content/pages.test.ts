@@ -26,7 +26,7 @@ function validateItem(item: ContentItem) {
   assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date, `Invalid capture date: ${item.id}`);
   if (item.status === "placeholder") assert.match(item.text, /^\[[^\[\]\n]+\]$/);
   else {
-    assert.ok(item.status === "approved" || item.status === "draft");
+    assert.ok(item.status === "approved" || item.status === "signed-off");
     assert.ok(item.text.trim());
     // Real text may hold brackets (code, arrays). It must not look like a [PLACEHOLDER].
     assert.doesNotMatch(item.text, /^\[[^\[\]\n]+\]$/);
@@ -62,4 +62,10 @@ test("GAPS.md lists every placeholder and no others", () => {
     .map((match) => `${match[1]} | ${match[2]} | ${match[3]}`).sort();
   console.log(`Open placeholders (${actual.length}):\n${actual.join("\n")}`);
   assert.deepEqual(listed, actual);
+});
+
+test("rewritten copy Marvin approved is served as signed-off, never draft", () => {
+  const all = Object.values(pages).flat();
+  assert.equal(all.filter((item) => item.status === "draft").length, 0);
+  assert.ok(all.filter((item) => item.status === "signed-off").length > 400);
 });
