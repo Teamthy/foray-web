@@ -20,7 +20,7 @@ export const homeItems: readonly ContentItem[] = [
   // Strip
   draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),
   draft("chip-1", "label", "Published specification", "/specification"),
-  draft("chip-2", "label", "Rules under CC BY 4.0"),
+  draft("chip-2", "label", "Free to use with credit (CC BY 4.0)"),
   draft("chip-3", "label", "Anchored on Kaspa"),
   draft("chip-4", "label", "Live validator"),
   draft("chip-5", "label", "Wire 4.3 schema"),
@@ -39,6 +39,11 @@ export const homeItems: readonly ContentItem[] = [
   draft("prob-3", "paragraph", "Problems surface months or years later, at the next audit. By then the record may have moved, been archived or quietly changed."),
   draft("prob-4-title", "heading", "Privacy against transparency"),
   draft("prob-4", "paragraph", "Full transparency exposes business secrets. Full privacy prevents checking. Most systems pick one and give up the other."),
+
+  // Try it: change one character
+  draft("tamper-label", "label", "Try it"),
+  draft("tamper-title", "heading", "Change one character and watch the fingerprint break"),
+  draft("tamper-sub", "paragraph", "These are two real records from the Proofs page. Their fingerprints are anchored on Kaspa. Edit the text of either one. The fingerprint is recomputed in your browser as you type.", "/proofs"),
 
   draft("how-label", "label", "How FORAY works"),
   draft("how-title", "heading", "From a business event to evidence anyone can check"),

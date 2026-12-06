@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ButtonLink";
 import { HomeGrid, HomeHead, HomeSection } from "@/components/HomeSection";
+import { TamperDemo } from "@/components/TamperDemo";
 import { HomeUseCases } from "@/components/HomeUseCases";
 import { LedgerRules } from "@/components/LedgerRules";
 import { ProductDashboard } from "@/components/ProductDashboard";
@@ -64,6 +65,11 @@ export default function HomePage() {
             <p>{h(`how-${i + 1}`)}</p>
           </div>)}
         </HomeGrid>
+      </HomeSection>
+
+      <HomeSection id="tamper" labelledBy="tamper-title" variant="grid">
+        <HomeHead label={h("tamper-label")} id="tamper-title" title={h("tamper-title")}><p className="home-sub">{h("tamper-sub")}</p></HomeHead>
+        <TamperDemo />
       </HomeSection>
 
       <HomeSection id="where" labelledBy="start-title" variant="grid">

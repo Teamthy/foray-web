@@ -150,3 +150,19 @@ Done (branch feat/t22-anchor-links, not yet merged):
 Note for Marvin: the original page calls both records fabricated demonstration exhibits that are really anchored. "Real today" says "real records". Confirm the wording.
 
 Next: open the PR, merge and deploy when the owner says so.
+
+## T-23: Try it, edit a real record (Marvin's idea)
+
+Done (branch feat/t23-tamper-demo, not yet merged):
+- New home section "Change one character and watch the fingerprint break", after "The problem".
+- Two real records from foray.dunin7.com/proofs (Record A finance, Record B governance) sit in editable text boxes. Their text is copied byte for byte. content/tamper-records.test.ts checks each against the published SHA-256 (5b106984... and 99c28389...).
+- The fingerprint is recomputed in the browser (Web Crypto) as you type. Anchored fingerprint is green. The text's fingerprint is green on a match and red with "Alert, alert, alert." on any change. "Restore original" resets. Each record links to its Kaspa anchor.
+- Nothing is sent anywhere. Edits stay in the browser.
+- Wording note: the chain holds a sealed commitment to the fingerprint (Marvin's Proofs page), not the bare fingerprint. The note under the demo says so.
+
+Next:
+- Marvin: confirm the wording, the "Alert, alert, alert." line, and that the demo belongs on the home page.
+- The MG-voice branch does not have this section yet.
+- Open the PR, merge and deploy when the owner says so.
+
+Also in T-23: the strip chip "Rules under CC BY 4.0" now reads "Free to use with credit (CC BY 4.0)", because a reader asked what CC means. Creative Commons Attribution 4.0 lets anyone use, share and adapt the rules with credit to DUNIN7.
