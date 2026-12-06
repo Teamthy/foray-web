@@ -116,6 +116,7 @@ export default function HomePage() {
           {[1, 2, 6].map((n) => <figure className="home-cell home-quote" key={n}>
             <span className="home-quote__marks">{h(`proof-${n}-by`)}</span>
             <blockquote>{h(`proof-${n}`)}</blockquote>
+            {n === 6 && <p className="home-quote__links">{homeUi.proofRecords.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}</p>}
           </figure>)}
         </HomeGrid>
       </HomeSection>

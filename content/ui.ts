@@ -51,6 +51,12 @@ export const homeUi = {
     pending: "Pending",
     viewAll: "View all records",
   },
+  // The two demonstration records on foray.dunin7.com/proofs (Record A finance, Record B governance).
+  // Transaction ids are copied from that public page. Links open the Kaspa explorer.
+  proofRecords: [
+    ["Finance record", "https://explorer.kaspa.org/txs/1bd7bfc63ee77ea877ee30f0033a4b3e1a7a335422deaeed29c08af98a34eb45"],
+    ["Decision record", "https://explorer.kaspa.org/txs/375f4468e358a27bf64d0cd61356400aedb16be722a1f389855b26590157edd5"],
+  ] as [string, string][],
   record: {
     aria: "Sample business record with its fingerprint",
     kind: "Invoice",

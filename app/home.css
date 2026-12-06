@@ -74,6 +74,8 @@
 .home-quote__avatar { display: grid; place-items: end center; width: 2.75rem; height: 2.75rem; flex: none; overflow: hidden; border: var(--ui-line) solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--text-faint); }
 .home-quote__avatar svg { width: 100%; height: 100%; fill: currentColor; }
 .home-quote__marks { text-transform: uppercase; }
+.home-quote__links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; font-size: var(--ui-font-label); }
+.home-quote__links a { color: var(--signal); text-underline-offset: 0.2em; }
 
 /* ---------- Who relies on it: list and product window ---------- */
 .home-wide { display: grid; gap: var(--space-7); width: 100%; max-width: var(--home-frame); text-align: left; }

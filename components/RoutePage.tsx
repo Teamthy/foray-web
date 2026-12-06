@@ -19,12 +19,14 @@ function Band({ title }: { title: string }) {
 }
 
 // A whole JSON record, formatted or on one line.
+const kaspaTx = (text: string) => (/^[0-9a-f]{64}$/.test(text) ? `https://explorer.kaspa.org/txs/${text}` : null);
 const isRecord = (text: string) => /^\{\s*"F\d/.test(text) && text.trimEnd().endsWith("}");
 
 function BodyItem({ item, caption, terms }: { item: ContentItem; caption: string; terms: boolean }) {
   switch (item.kind) {
     case "heading": return <h2 id={item.id}>{item.text}</h2>;
     case "code": case "paragraph": if (isRecord(item.text)) return <RecordBox text={item.text} label={item.text.includes("\n") ? ui.recordFormatted : ui.recordCanonical} />;
+      if (item.kind === "paragraph" && item.id.startsWith("h") && kaspaTx(item.text)) return <p className="page-anchor"><a href={kaspaTx(item.text)!} target="_blank" rel="noopener noreferrer">{item.text}</a></p>;
       if (item.kind === "paragraph") return <p><CodeText text={item.text} idPrefix={item.id} terms={terms} /></p>;
       return <CodeBlock samples={[{ language: ui.codeLanguage, code: item.text }]} />;
     case "table": {
