@@ -18,7 +18,7 @@ export const homeItems: readonly ContentItem[] = [
   draft("hero-sub", "paragraph", "FORAY gives every business record a public fingerprint. Change one character in any copy and it shows, so anyone can check it."),
 
   // Strip
-  draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),
+  draft("strip", "paragraph", "Open rules. Public proof. The rules are free to use."),
   draft("chip-1", "label", "Published specification", "/specification"),
   draft("chip-2", "label", "Free to use with credit (CC BY 4.0)"),
   draft("chip-3", "label", "Anchored on Kaspa"),

@@ -201,3 +201,13 @@ All changed items are "draft" and await Marvin (16 items: 6 changed, 5 new gloss
 - License: added a plain-terms line (copy, share and build on the rules with credit, say if changed) and a line saying what CC and BY mean. This answers Marvin's earlier "What is CC?" comment.
 - Guides: "The anchor is permanent." is now "The anchor stays on the public chain." in all four guides. Energy: "Old records stay checkable for good." is now "Old records stay checkable." Guides index, Financial services: "Every cent lands where it should." is now "A settlement's parts must add up to the total, to the cent." (the old line sounded like FORAY checks the money, which it does not).
 - Not changed: the approved source sentences inside the guides. Batch 3 is next: Docs index, Implementers, Onboarding, Client credentials, Custody receiver.
+
+### Batch 3: developer entry points (2026-12-06)
+
+Docs index, Implementers, Onboarding, Client credentials and Custody receiver. Most of this text was already plain and accurate. Four items changed, all "draft" and awaiting Marvin:
+- Docs index: "still accepted for good" is now "still accepted".
+- Onboarding step 6: "Acknowledgment is permanent." is now "Acknowledgment cannot be undone."
+- Onboarding step 7: "evidence anyone can check, for good, without asking anyone" is now "evidence anyone can check without asking anyone".
+- Home strip (found while checking pricing): "Nothing to buy." is now "The rules are free to use." Onboarding says anchoring is a paid service, so "Nothing to buy" was not accurate. Marvin to confirm the wording and how he wants pricing described.
+- Left alone on purpose: "for good" and "permanent" where they describe deleting FORAY's copy after acknowledgment, or a chain entry that stays on the chain. Those are accurate. Implementers, Client credentials and Custody receiver needed no change.
+- Batch 4 is next: Examples index and the 11 example pages.
