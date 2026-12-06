@@ -64,7 +64,7 @@ const PAIRS = [
   ["line-strong", "surface", 3],
 ];
 
-// Composite the 40% signal rule (the green ledger colour) over the page background, quantized to sRGB bytes.
+// Composite the 40% signal rule (the ledger colour) over the page background, quantized to sRGB bytes.
 function compositeRule(background, accent) {
   const channel = (hex, offset) => parseInt(hex.slice(offset, offset + 2), 16);
   const channels = [1, 3, 5].map((offset) => Math.round(channel(background, offset) * 0.6 + channel(accent, offset) * 0.4));

@@ -269,20 +269,20 @@
 .flow__box strong { color: var(--text); }
 .flow__box span { color: var(--text-muted); font-size: var(--ui-font-label); }
 .flow__box--entry { border-color: var(--accent); }
-.flow__box--bad { border-color: var(--bad); }
+.flow__box--bad { border-color: var(--text); }
 .flow__row > li + li::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-5)); height: var(--space-5); border-left: var(--ui-line) solid var(--line-strong); }
-.flow__row--change > li:first-child::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-5)); height: var(--space-5); border-left: var(--ui-line) dashed var(--bad); }
+.flow__row--change > li:first-child::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-5)); height: var(--space-5); border-left: var(--ui-line) dashed var(--text); }
 .flow__verdict { position: relative; display: grid; place-items: center; }
 .flow__badge { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius); font-weight: 600; }
-.flow__badge--bad { color: var(--bad); border: var(--ui-line) dashed var(--bad); }
-.flow__note { color: var(--bad); font-weight: 600; }
+.flow__badge--bad { color: var(--text); border: var(--ui-line) dashed var(--text); }
+.flow__note { color: var(--text); font-weight: 600; }
 @media (min-width: 48rem) {
   .flow__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .flow__row--change { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .flow__row--change > :first-child { grid-column: 2; }
   .flow__row > li + li::before { left: calc(-1 * var(--space-5)); top: 50%; width: var(--space-5); height: 0; border-left: 0; border-top: var(--ui-line) solid var(--line-strong); }
-  .flow__row--change > li:first-child::before { left: 50%; top: calc(-1 * var(--space-5)); width: 0; height: var(--space-5); border-top: 0; border-left: var(--ui-line) dashed var(--bad); }
-  .flow__row--change > .flow__verdict::before { border-top-style: dashed; border-top-color: var(--bad); }
+  .flow__row--change > li:first-child::before { left: 50%; top: calc(-1 * var(--space-5)); width: 0; height: var(--space-5); border-top: 0; border-left: var(--ui-line) dashed var(--text); }
+  .flow__row--change > .flow__verdict::before { border-top-style: dashed; border-top-color: var(--text); }
 }
 .home-link { text-decoration: none; transition: background-color var(--motion-duration) var(--motion-ease); }
 .home-link h3 { display: flex; justify-content: space-between; gap: var(--space-3); color: var(--text); }

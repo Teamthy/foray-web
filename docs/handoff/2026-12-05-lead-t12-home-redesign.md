@@ -194,3 +194,10 @@ The favicon was a gray placeholder square. New brand mark and favicon (branch fe
 - Ideas tried and dropped: a pixel-grid "f" (read as a "T"), a plain rounded "f" with a dot (generic) and a ringed "f". A first version had one green ridge. It was changed to black and white.
 
 Next: Marvin approves the mark. If he wants a different idea, the script makes a new one quickly.
+
+Also in T-25: the whole site is now black and white (owner's choice).
+- app/tokens.css: accent and signal are black on light and white on dark. All greys are neutral. Background is pure white in light, pure black in dark.
+- The red in the fingerprint diagram, the caution callout and the status badges is now black and white.
+- Green and red remain only inside the "change a record" demo (.tamper), because Marvin asked for a green match and a red alert. To remove them too, set --ok and --bad to the text colour; one line each in app/tokens.css.
+- contrast.test.ts expected ratios updated (7.37 light, 5.74 dark) because they were measured with the old green.
+- Checked 15 pages in both themes: no coloured element outside the demo.

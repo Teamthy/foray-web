@@ -11,19 +11,19 @@
 :root {
   /* ---------- Colour (design spec section 3.1) ---------- */
   /* Light is the default. Dark is applied by data-theme or the system setting, see below. */
-  --bg: #fafaf8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f2f2ee;
-  --line: #d9d9d2;
-  --line-strong: #7c828c;
-  --text: #14161a;
-  --text-muted: #4b515c;
-  --text-faint: #656b76;
-  --accent: #0f766e;
+  --surface-2: #f5f5f5;
+  --line: #d4d4d4;
+  --line-strong: #737373;
+  --text: #000000;
+  --text-muted: #525252;
+  --text-faint: #666666;
+  --accent: #000000;
   --on-accent: #ffffff;
   --ok: #15803d;
   --bad: #b91c1c;
-  --signal: #15803d;
+  --signal: #000000;
   --rule-soft: color-mix(in srgb, var(--signal) 18%, transparent);
   --rule-strong: color-mix(in srgb, var(--signal) 40%, transparent);
   color-scheme: light;
@@ -180,16 +180,16 @@
 :root[data-theme="dark"] {
   --bg: #000000;
   --surface: #0a0a0a;
-  --surface-2: #121212;
-  --line: #2a2a2a;
-  --line-strong: #6b7280;
-  --text: #eceef1;
-  --text-muted: #a3a9b3;
-  --text-faint: #8a909b;
-  --accent: #5eead4;
+  --surface-2: #141414;
+  --line: #2e2e2e;
+  --line-strong: #737373;
+  --text: #ffffff;
+  --text-muted: #a3a3a3;
+  --text-faint: #8c8c8c;
+  --accent: #ffffff;
   --on-accent: #000000;
   --ok: #4ade80;
-  --signal: #22c55e;
+  --signal: #ffffff;
   --bad: #f87171;
   color-scheme: dark;
 }
@@ -198,16 +198,16 @@
   :root:not([data-theme]) {
     --bg: #000000;
     --surface: #0a0a0a;
-    --surface-2: #121212;
-    --line: #2a2a2a;
-    --line-strong: #6b7280;
-    --text: #eceef1;
-    --text-muted: #a3a9b3;
-    --text-faint: #8a909b;
-    --accent: #5eead4;
+    --surface-2: #141414;
+    --line: #2e2e2e;
+    --line-strong: #737373;
+    --text: #ffffff;
+    --text-muted: #a3a3a3;
+    --text-faint: #8c8c8c;
+    --accent: #ffffff;
     --on-accent: #000000;
     --ok: #4ade80;
-  --signal: #22c55e;
+  --signal: #ffffff;
     --bad: #f87171;
     color-scheme: dark;
   }
