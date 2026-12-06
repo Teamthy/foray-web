@@ -1,10 +1,4 @@
 import type { PageContent } from "./types.ts";
-
-// Marvin Percival approved all rewritten (draft) copy on every page on 2026-12-06 (relayed by
-// the owner). New or changed copy starts as "draft" in content/rewrite*.ts and home.ts and
-// becomes "signed-off" here only when it has been approved.
-export const signOff = { by: "Marvin Percival", on: "2026-12-06" } as const;
-
 import { homeItems } from "./home.ts";
 import { pageText } from "./page-text.ts";
 import { rewrite } from "./rewrite.ts";
@@ -13,8 +7,29 @@ import { rewriteGuides } from "./rewrite-guides.ts";
 import { rewriteExamples } from "./rewrite-examples.ts";
 import { rewriteIntegrate } from "./rewrite-integrate.ts";
 import { rewriteSpecs } from "./rewrite-specs.ts";
+import { signedOffHashes } from "./signoff-baseline.ts";
 
-const draftPages: Readonly<Record<string, PageContent>> = {
+// Marvin Percival approved all the rewritten (draft) copy on every page on 2026-12-06 (relayed by
+// the owner). The approval covers the text as it stood then: content/signoff-baseline.ts holds a
+// fingerprint of each approved item. An item whose text still matches is served as "signed-off".
+// New or changed copy no longer matches, so it stays "draft" until Marvin approves it and
+// `npm run signoff` records it. Run that only for text he has approved.
+export const signOff = { by: "Marvin Percival", on: "2026-12-06" } as const;
+
+export function textHash(text: string): string {
+  // cyrb53: a small, fast, non-secret fingerprint. It spots a changed text; it is not security.
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+export const draftPages: Readonly<Record<string, PageContent>> = {
   "/": [
     ...homeItems,
   ],
@@ -60,5 +75,8 @@ const draftPages: Readonly<Record<string, PageContent>> = {
 };
 
 export const pages: Readonly<Record<string, PageContent>> = Object.fromEntries(
-  Object.entries(draftPages).map(([path, items]) => [path, items.map((item) => (item.status === "draft" ? { ...item, status: "signed-off" as const } : item))]),
+  Object.entries(draftPages).map(([path, items]) => [
+    path,
+    items.map((item) => (item.status === "draft" && signedOffHashes[`${path}#${item.id}`] === textHash(item.text) ? { ...item, status: "signed-off" as const } : item)),
+  ]),
 );
