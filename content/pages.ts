@@ -71,6 +71,8 @@ export const draftPages: Readonly<Record<string, PageContent>> = {
   "/licence": [
     { id: "title", kind: "heading", text: "License", status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
     { id: "body", kind: "paragraph", text: homeItems.find((item) => item.id === "licence")!.text, status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
+    { id: "plain", kind: "paragraph", text: "In plain terms: you may copy, share and build on the FORAY rules, as long as you give credit to DUNIN7 and say if you changed them.", status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
+    { id: "cc", kind: "paragraph", text: "CC stands for Creative Commons, a non-profit that publishes standard open licenses. BY means you must give credit.", status: "draft", source: { page: "/", capturedAt: "2026-12-05" } },
   ],
 };
 

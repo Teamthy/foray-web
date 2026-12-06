@@ -193,3 +193,11 @@ Next:
   - About and Proofs: no change needed.
 - Left alone on purpose, waiting on Marvin: "real records" on Home (tamper-sub, proof-6 "Real today", start-3) against the Proofs page, which says names and amounts are made up. About p3 "real, verified records". These need his answer on real vs demonstration.
 - Batch 2 is next (Glossary, License, Guides). The four Guides still say "The anchor is permanent."
+
+### Batch 2: Glossary, License, Guides (2026-12-06)
+
+All changed items are "draft" and await Marvin (16 items: 6 changed, 5 new glossary or license lines, 4 guide edits and one guides index line).
+- Glossary: "Anchor" no longer says "permanent". "Mainnet" now ends "real, not a test" in place of "real and permanent". New entries: 4A (the four parts), PASS, Tamper-evident. These terms are used on the plain pages but were missing.
+- License: added a plain-terms line (copy, share and build on the rules with credit, say if changed) and a line saying what CC and BY mean. This answers Marvin's earlier "What is CC?" comment.
+- Guides: "The anchor is permanent." is now "The anchor stays on the public chain." in all four guides. Energy: "Old records stay checkable for good." is now "Old records stay checkable." Guides index, Financial services: "Every cent lands where it should." is now "A settlement's parts must add up to the total, to the cent." (the old line sounded like FORAY checks the money, which it does not).
+- Not changed: the approved source sentences inside the guides. Batch 3 is next: Docs index, Implementers, Onboarding, Client credentials, Custody receiver.
