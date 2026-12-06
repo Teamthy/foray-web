@@ -140,3 +140,13 @@ Done (all text is a draft for Marvin, taken from his comments):
 Next:
 - Marvin: other British spellings remain (authorised, canonicalisation, serialised, reorganisation, Summarised). Ask whether to change them too.
 - Open PR, merge, deploy when the owner says so.
+
+## T-22: Kaspa explorer links for the anchors
+
+Done (branch feat/t22-anchor-links, not yet merged):
+- The seven 64-character anchor ids on /proofs are now links to explorer.kaspa.org/txs/<id>. Each id was checked against the original page, where every one is an explorer link.
+- "Real today" on the home page links the two demonstration records from foray.dunin7.com/proofs: Finance record (Record A, tx 1bd7bfc6...) and Decision record (Record B, tx 375f4468...).
+
+Note for Marvin: the original page calls both records fabricated demonstration exhibits that are really anchored. "Real today" says "real records". Confirm the wording.
+
+Next: open the PR, merge and deploy when the owner says so.
