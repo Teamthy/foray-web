@@ -211,3 +211,12 @@ Docs index, Implementers, Onboarding, Client credentials and Custody receiver. M
 - Home strip (found while checking pricing): "Nothing to buy." is now "The rules are free to use." Onboarding says anchoring is a paid service, so "Nothing to buy" was not accurate. Marvin to confirm the wording and how he wants pricing described.
 - Left alone on purpose: "for good" and "permanent" where they describe deleting FORAY's copy after acknowledgment, or a chain entry that stays on the chain. Those are accurate. Implementers, Client credentials and Custody receiver needed no change.
 - Batch 4 is next: Examples index and the 11 example pages.
+
+### Batch 4: Examples (2026-12-06)
+
+Examples index and the 11 example pages. No copy change was needed, so nothing new goes to Marvin from this batch.
+- All 11 pages have the same structure: scenario, how FORAY models it, the record, the canonical form and hash, and the validator result. Each carries the notice that it is a teaching example made by the generator, not anchored, with made-up parties, amounts and dates.
+- No "permanent", "forever", "for good", "always" or "real" claims in the draft text. The few hits for "never" and "prove" are accurate (for example "a code is never read without its vocabulary").
+- Page titles are Marvin's source text in title case. Left as they are.
+- The Home heading that said "Real business records" was fixed in Batch 1. It now matches these pages.
+- Batch 5 is next: Specification, Custody model, Verifier and API reference. These are Marvin's approved source text, so the plan is to list wording points for him, not edit.
