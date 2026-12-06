@@ -185,13 +185,13 @@ Next:
 
 The favicon was a gray placeholder square. New brand mark and favicon (branch feat/t25-logo-favicon, not yet merged).
 
-- The mark: three ridges of a fingerprint, in one colour. Black and white only, no green (owner's choice). On the site it follows the text colour; in the files it is white on black or black on white.
+- The mark: a 4A tile, redrawn from the owner's reference image. A square, a bar near the left edge, and a bold 4A cut out of it. 4A are the four kinds of record parts. Black and white only. The reference used teal; if the owner wants teal, change the bar and letters in scripts/make-brand.py and the --accent token. On the site it follows the text colour; in the files it is white on black or black on white.
 - Wordmark: Outfit SemiBold (SIL Open Font License), converted to outlines in the logo files.
 - Favicon: app/icon.svg (dark rounded square), app/favicon.ico (16, 32, 48) and app/apple-icon.png (180).
 - Logo files in public/brand/: foray-logo.svg and foray-logo-dark.svg (mark plus name), foray-mark.svg and foray-mark-dark.svg (mark only), foray-icon.svg.
 - The header and footer logo now show the mark beside the name (components/Logo.tsx).
 - scripts/make-brand.py rebuilds the SVG files (needs fonttools). The PNG and ICO files were made from the SVG with a browser and Pillow.
-- Ideas tried and dropped: a pixel-grid "f" (read as a "T"), a plain rounded "f" with a dot (generic) and a ringed "f". A first version had one green ridge. It was changed to black and white.
+- Ideas tried and dropped: a pixel-grid "f" (read as a "T"), a plain rounded "f" with a dot (generic), a ringed "f", and fingerprint ridges (replaced by the 4A tile on request).
 
 Next: Marvin approves the mark. If he wants a different idea, the script makes a new one quickly.
 

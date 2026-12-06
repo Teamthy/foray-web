@@ -1,61 +1,87 @@
 """Builds the FORAY mark, favicon and logo files.
 
-The mark is three ridges of a fingerprint, in one colour: white on black, or black on white.
-The wordmark is Outfit SemiBold (SIL Open Font
-License), converted to outlines so the logo files need no font.
+The mark is a "4A" tile: a square, a bar down the left edge and a bold 4A. The name comes
+from 4A, the four kinds of parts a record can carry (Arrangements, Accruals, Anticipations,
+Actions). Black and white only, no accent colour. The letters and the wordmark are Outfit
+SemiBold (SIL Open Font License) converted to outlines, so the files need no font.
 
-Run: python3 scripts/make-brand.py   (needs fonttools and pillow; PNG and ICO need playwright)
-Black and white only. No accent colour.
+Run: python3 scripts/make-brand.py   (needs fonttools)
+It writes the SVG files and components/logo-paths.ts. The PNG and ICO files are made from
+app/icon.svg with a browser and Pillow (see docs/handoff).
 """
-import io, pathlib, subprocess, sys
+import pathlib
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DARK = dict(bg="#000000", fg="#ffffff")
-LIGHT = dict(bg="#ffffff", fg="#000000")
+FONT = TTFont(ROOT / "app/fonts/wordmark-semibold.ttf")
+GS, CMAP, HMTX, UPM = FONT.getGlyphSet(), FONT.getBestCmap(), FONT["hmtx"], FONT["head"].unitsPerEm
+CAP = FONT["OS/2"].sCapHeight
+WHITE, BLACK = "#ffffff", "#000000"
 
-def ridges(fg):
-    return (f'<g fill="none" stroke-width="5.5" stroke-linecap="round">'
-            f'<path d="M17 54V33a21 21 0 0 1 21-21h8" stroke="{fg}"/>'
-            f'<path d="M27 54V33a11 11 0 0 1 11-11h8" stroke="{fg}"/>'
-            f'<path d="M37 54V30" stroke="{fg}"/></g>')
+def fmt(v):
+    return f"{v:.2f}".rstrip("0").rstrip(".")
 
-def tile(c, rad=14):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>FORAY</title>'
-            f'<rect width="64" height="64" rx="{rad}" fill="{c["bg"]}"/>{ridges(c["fg"])}</svg>\n')
-
-def mark(c):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 4 46 58"><title>FORAY</title>{ridges(c["fg"])}</svg>\n')
-
-def wordmark_path(text, size, x, baseline, fill):
-    font = TTFont(ROOT / "app/fonts/wordmark-semibold.ttf")
-    gs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
-    s = size / font["head"].unitsPerEm
+def text_path(text, scale, x, baseline):
+    """Outlines for text, left edge at x, baseline at y. Returns (d, right edge x)."""
     pen_x, parts = x, []
     for ch in text:
-        name = cmap[ord(ch)]
-        pen = SVGPathPen(gs)
-        gs[name].draw(TransformPen(pen, (s, 0, 0, -s, pen_x, baseline)))
+        name = CMAP[ord(ch)]
+        pen = SVGPathPen(GS, ntos=fmt)
+        GS[name].draw(TransformPen(pen, (scale, 0, 0, -scale, pen_x, baseline)))
         parts.append(pen.getCommands())
-        pen_x += hmtx[name][0] * s
-    return f'<path fill="{fill}" d="{" ".join(parts)}"/>', pen_x
+        pen_x += HMTX[name][0] * scale
+    return " ".join(parts), pen_x
 
-def lockup(c):
-    path, end = wordmark_path("foray", 62, 64, 54.5, c["fg"])
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 4 {end - 8 + 4:.1f} 58"><title>FORAY</title>'
-            f'{ridges(c["fg"])}{path}</svg>\n')
+def centred_text(text, cap_height, cx, cy):
+    """Outlines for text whose ink is centred on (cx, cy) with the given cap height."""
+    scale = cap_height / CAP
+    bp = BoundsPen(GS); x = 0
+    for ch in text:
+        name = CMAP[ord(ch)]
+        tp = TransformPen(bp, (scale, 0, 0, scale, x, 0)); GS[name].draw(tp); x += HMTX[name][0] * scale
+    xmin, ymin, xmax, ymax = bp.bounds
+    left = cx - (xmin + xmax) / 2
+    baseline = cy + (ymin + ymax) / 2  # y grows down in SVG
+    return text_path(text, scale, left, baseline)[0]
+
+# Layout in a 64 x 64 square, taken from the reference: the bar is 1/8 of the width, the
+# letters are centred in the space to its right.
+LOGO = dict(bar=8, cap=20)        # for the logo and header
+ICON = dict(bar=6, cap=26)        # for small sizes: bigger letters
+def parts(layout):
+    bar, cap = layout["bar"], layout["cap"]
+    d = centred_text("4A", cap, bar + (64 - bar) / 2, 32)
+    return bar, d
+
+def tile(bg, fg, layout, rad=0):
+    bar, d = parts(layout)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>FORAY</title>'
+            f'<rect width="64" height="64" rx="{rad}" fill="{bg}"/>'
+            f'<rect x="{bar-3}" width="3" height="64" fill="{fg}"/><path fill="{fg}" d="{d}"/></svg>\n')
+
+def lockup_on(page_bg, ink):
+    """Logo for a page background: tile in the ink colour with the letters knocked out, then the name in ink."""
+    bar, d = parts(LOGO)
+    WS = 34 / UPM
+    word, end = text_path("foray", WS, 64 + 10, 32 + CAP * WS / 2)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {fmt(end)} 64"><title>FORAY</title>'
+            f'<rect width="64" height="64" fill="{ink}"/><rect x="{bar-3}" width="3" height="64" fill="{page_bg}"/>'
+            f'<path fill="{page_bg}" d="{d}"/><path fill="{ink}" d="{word}"/></svg>\n')
 
 def write(path, text):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
 
-write("app/icon.svg", tile(DARK))
-write("public/brand/foray-mark.svg", mark(LIGHT))
-write("public/brand/foray-mark-dark.svg", mark(DARK))
-write("public/brand/foray-logo.svg", lockup(LIGHT))
-write("public/brand/foray-logo-dark.svg", lockup(DARK))
-write("public/brand/foray-icon.svg", tile(DARK))
-print("svg files written")
+bar, d = parts(LOGO)
+write("components/logo-paths.ts", f'// Generated by scripts/make-brand.py. Do not edit by hand.\nexport const logoBar = {bar};\nexport const logoFourA = "{d}";\n')
+write("app/icon.svg", tile(BLACK, WHITE, ICON))
+write("public/brand/foray-icon.svg", tile(BLACK, WHITE, ICON))
+write("public/brand/foray-mark.svg", tile(BLACK, WHITE, LOGO))            # for light backgrounds
+write("public/brand/foray-mark-dark.svg", tile(WHITE, BLACK, LOGO))       # for dark backgrounds
+write("public/brand/foray-logo.svg", lockup_on(WHITE, BLACK))             # for light backgrounds
+write("public/brand/foray-logo-dark.svg", lockup_on(BLACK, WHITE))        # for dark backgrounds
+print("brand files written")
