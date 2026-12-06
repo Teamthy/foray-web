@@ -164,3 +164,5 @@ Next:
 - Marvin: confirm the wording, the "Alert, alert, alert." line, and that the demo belongs on the home page.
 - The MG-voice branch does not have this section yet.
 - Open the PR, merge and deploy when the owner says so.
+
+Also in T-23: the strip chip "Rules under CC BY 4.0" now reads "Free to use with credit (CC BY 4.0)", because a reader asked what CC means. Creative Commons Attribution 4.0 lets anyone use, share and adapt the rules with credit to DUNIN7.

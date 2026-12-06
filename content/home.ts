@@ -20,7 +20,7 @@ export const homeItems: readonly ContentItem[] = [
   // Strip
   draft("strip", "paragraph", "Open rules. Public proof. Nothing to buy."),
   draft("chip-1", "label", "Published specification", "/specification"),
-  draft("chip-2", "label", "Rules under CC BY 4.0"),
+  draft("chip-2", "label", "Free to use with credit (CC BY 4.0)"),
   draft("chip-3", "label", "Anchored on Kaspa"),
   draft("chip-4", "label", "Live validator"),
   draft("chip-5", "label", "Wire 4.3 schema"),
