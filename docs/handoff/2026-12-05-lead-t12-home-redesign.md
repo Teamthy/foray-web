@@ -166,3 +166,17 @@ Next:
 - Open the PR, merge and deploy when the owner says so.
 
 Also in T-23: the strip chip "Rules under CC BY 4.0" now reads "Free to use with credit (CC BY 4.0)", because a reader asked what CC means. Creative Commons Attribution 4.0 lets anyone use, share and adapt the rules with credit to DUNIN7.
+
+## T-24: Proofs page made simple, technical detail moved
+
+Marvin said the Proofs page looked out of date and should be simpler, with the technical explanation elsewhere.
+
+Done (branch feat/t24-proofs-simple, not yet merged):
+- /proofs is now short and plain: what you can check, the live "change a record" demo (the same component as the home page), what it shows and does not show, the AI agent story, and a link to the detail page.
+- New page /proofs/technical ("Proofs in detail", in the Docs menu). It keeps everything from the old Proofs page (batched anchors, agent exhibit, downloads) and adds Records A and B: body SHA-256, Kaspa transaction ids (linked), the note about the older wire format, and the two body files.
+- scripts/check-source.mjs: /proofs/technical added to the routes with no page of their own (like /licence). Its approved items still quote /proofs.
+- pages.test.ts route count 36 to 37.
+
+Next:
+- Marvin: read the new /proofs wording. The "made up" and "real anchors" wording is from his own page.
+- Open the PR, merge and deploy when the owner says so.

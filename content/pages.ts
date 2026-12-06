@@ -15,6 +15,7 @@ export const pages: Readonly<Record<string, PageContent>> = {
   "/companion": rewrite["/companion"],
   "/trust-model": rewrite["/trust-model"],
   "/proofs": rewrite["/proofs"],
+  "/proofs/technical": rewrite["/proofs/technical"],
   "/about": rewrite["/about"],
   "/glossary": rewrite["/glossary"],
   "/specification": rewriteDocs["/specification"],

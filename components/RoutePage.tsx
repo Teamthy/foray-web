@@ -10,6 +10,7 @@ import { CodeBlock } from "./CodeBlock";
 import { Table } from "./Table";
 import { CodeText } from "./CodeText";
 import { RecordBox } from "./RecordBox";
+import { TamperDemo } from "./TamperDemo";
 import { TableOfContents } from "./TableOfContents";
 
 function Band({ title }: { title: string }) {
@@ -23,6 +24,7 @@ const kaspaTx = (text: string) => (/^[0-9a-f]{64}$/.test(text) ? `https://explor
 const isRecord = (text: string) => /^\{\s*"F\d/.test(text) && text.trimEnd().endsWith("}");
 
 function BodyItem({ item, caption, terms }: { item: ContentItem; caption: string; terms: boolean }) {
+  if (item.id === "demo") return <TamperDemo />;
   switch (item.kind) {
     case "heading": return <h2 id={item.id}>{item.text}</h2>;
     case "code": case "paragraph": if (isRecord(item.text)) return <RecordBox text={item.text} label={item.text.includes("\n") ? ui.recordFormatted : ui.recordCanonical} />;
